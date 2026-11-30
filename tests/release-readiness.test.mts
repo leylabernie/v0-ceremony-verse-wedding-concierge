@@ -10,6 +10,8 @@ import sitemapMod from "../app/sitemap"
 import FaqPageMod from "../app/faq/page"
 import PricingPageMod from "../app/pricing/page"
 import FeasibilityPlanPageMod from "../app/destination-wedding-feasibility-plan/page"
+import BudgetTrackerPageMod from "../app/planning-tools/budget-tracker/page"
+import CateringTrackerPageMod from "../app/planning-tools/catering-deadline-tracker/page"
 
 const robots = (robotsMod as { default?: typeof robotsMod }).default ?? robotsMod
 const sitemap = (sitemapMod as { default?: typeof sitemapMod }).default ?? sitemapMod
@@ -18,6 +20,12 @@ const PricingPage = (PricingPageMod as { default?: typeof PricingPageMod }).defa
 const DestinationWeddingFeasibilityPlanPage =
   (FeasibilityPlanPageMod as { default?: typeof FeasibilityPlanPageMod }).default ??
   FeasibilityPlanPageMod
+const BudgetTrackerPage =
+  (BudgetTrackerPageMod as { default?: typeof BudgetTrackerPageMod }).default ??
+  BudgetTrackerPageMod
+const CateringTrackerPage =
+  (CateringTrackerPageMod as { default?: typeof CateringTrackerPageMod }).default ??
+  CateringTrackerPageMod
 import {
   BLOG_FEASIBILITY_CREDIT_STATEMENT,
   BlogFeasibilityInvitation,
@@ -57,8 +65,20 @@ test("$300 feasibility CTA falls back to /pricing/ when no Stripe URL is configu
     assert.match(contactHtml, /href="\/pricing\/"/)
     assert.match(contactHtml, /Review \$300 Feasibility Plan &amp; Pricing/)
     assert.match(contactHtml, /Venmo/i)
-    assert.doesNotMatch(contactHtml, /checkout\.stripe/i)
+    assert.doesNotMatch(contactHtml, /Book the \$300 Feasibility &amp; Action Plan/)
+    assert.doesNotMatch(contactHtml, /Book &amp; Pay/i)
+    assert.doesNotMatch(contactHtml, /checkout\.stripe|buy\.stripe/i)
     assert.doesNotMatch(contactHtml, /venmo\.com/i)
+
+    for (const blankProp of ["", "   ", "\n\t "]) {
+      const contactBlankHtml = renderToStaticMarkup(
+        React.createElement(ContactPage, { stripeFeasibilityUrl: blankProp }),
+      )
+      assert.match(contactBlankHtml, /href="\/pricing\/"/)
+      assert.match(contactBlankHtml, /Review \$300 Feasibility Plan &amp; Pricing/)
+      assert.doesNotMatch(contactBlankHtml, /Book the \$300 Feasibility &amp; Action Plan/)
+      assert.doesNotMatch(contactBlankHtml, /Book &amp; Pay/i)
+    }
 
     const feasibilityPageHtml = renderToStaticMarkup(
       React.createElement(DestinationWeddingFeasibilityPlanPage),
@@ -66,7 +86,8 @@ test("$300 feasibility CTA falls back to /pricing/ when no Stripe URL is configu
     assert.match(feasibilityPageHtml, /href="\/pricing\/"/)
     assert.match(feasibilityPageHtml, /Review \$300 Feasibility Plan &amp; Pricing/)
     assert.match(feasibilityPageHtml, /Venmo/i)
-    assert.doesNotMatch(feasibilityPageHtml, /checkout\.stripe/i)
+    assert.doesNotMatch(feasibilityPageHtml, /Book &amp; Pay/i)
+    assert.doesNotMatch(feasibilityPageHtml, /checkout\.stripe|buy\.stripe/i)
     assert.doesNotMatch(feasibilityPageHtml, /venmo\.com/i)
 
     const blogInviteHtml = renderToStaticMarkup(
@@ -159,9 +180,20 @@ test("Google Calendar works without registration when no embed is configured, an
     assert.ok(contactCalHtml.includes(`href="${calFixture}"`))
     assert.ok(contactCalHtml.includes(`href="${GOOGLE_CALENDAR_BOOKING_URL}"`))
 
+    const scheduleCalHtml = renderToStaticMarkup(React.createElement(SchedulePage))
+    assert.ok(scheduleCalHtml.includes(`<iframe src="${calFixture}"`))
+    assert.ok(scheduleCalHtml.includes(`href="${calFixture}"`))
+    assert.ok(scheduleCalHtml.includes(`href="${GOOGLE_CALENDAR_BOOKING_URL}"`))
+
     delete process.env.NEXT_PUBLIC_CAL_COM_URL
     const calendlyFixture = "https://calendly.com/ceremonyverse-fixture/30min"
     process.env.NEXT_PUBLIC_CALENDLY_URL = calendlyFixture
+
+    const contactCalendlyHtml = renderToStaticMarkup(React.createElement(ContactPage))
+    assert.ok(contactCalendlyHtml.includes(`<iframe src="${calendlyFixture}"`))
+    assert.ok(contactCalendlyHtml.includes(`href="${calendlyFixture}"`))
+    assert.ok(contactCalendlyHtml.includes(`href="${GOOGLE_CALENDAR_BOOKING_URL}"`))
+
     const scheduleCalendlyHtml = renderToStaticMarkup(React.createElement(SchedulePage))
     assert.ok(scheduleCalendlyHtml.includes(`<iframe src="${calendlyFixture}"`))
     assert.ok(scheduleCalendlyHtml.includes(`href="${calendlyFixture}"`))
@@ -224,6 +256,12 @@ test("each blog post renders exactly one $300 invitation after its second H2 (in
     assert.ok(
       inviteIndex >= secondH2End && inviteIndex < thirdH2Start,
       `${relPath} must render the $300 invitation after the 2nd H2 and before the 3rd H2`,
+    )
+    const betweenSecondH2AndInvite = html.slice(secondH2End, inviteIndex)
+    assert.equal(
+      betweenSecondH2AndInvite,
+      "<aside ",
+      `${relPath} must place the $300 invitation <aside> immediately after the closing </h2> of its 2nd H2`,
     )
   }
 })
@@ -418,4 +456,19 @@ test("canonical www URLs, robots, sitemap, global service offers, and FAQ markup
   assert.match(pricingHtml, /"@type":"FAQPage"/)
   assert.match(pricingHtml, /Clear answers before you pay/)
   assert.match(pricingHtml, /Does CeremonyVerse charge a percentage of the outfit price\?/)
+})
+
+test("calculators render ungated results and optional email breakdown capture", () => {
+  const budgetHtml = renderToStaticMarkup(React.createElement(BudgetTrackerPage))
+  assert.match(budgetHtml, /Total budget/)
+  assert.match(budgetHtml, /Estimated/)
+  assert.match(budgetHtml, /Actual/)
+  assert.match(budgetHtml, /Remaining/)
+  assert.match(budgetHtml, /Budget items/)
+  assert.match(budgetHtml, /First name \(optional\)/)
+  assert.match(budgetHtml, /Email me my results/)
+
+  const cateringHtml = renderToStaticMarkup(React.createElement(CateringTrackerPage))
+  assert.match(cateringHtml, /Your target wedding date/)
+  assert.match(cateringHtml, /Pick a date/)
 })
