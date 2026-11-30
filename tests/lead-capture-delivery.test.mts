@@ -2,8 +2,12 @@ import assert from "node:assert/strict"
 import { existsSync } from "node:fs"
 import path from "node:path"
 import test from "node:test"
+import React from "react"
+import { renderToStaticMarkup } from "react-dom/server"
 import { NextRequest } from "next/server"
 import { POST } from "../app/api/lead-capture/route"
+import { CalculatorLeadCapture } from "../components/calculator-lead-capture"
+import { GOOGLE_CALENDAR_BOOKING_URL } from "../lib/consultation-booking"
 import { TOOLKIT_PDF } from "../lib/ceremony-toolkit"
 import { buildCalculatorResultsEmail, CALCULATOR_TOOLKIT_PDF_URL } from "../lib/emails/calculator-results"
 
@@ -122,4 +126,47 @@ test("identical retries preserve provider payloads and request identifiers", asy
     assert.equal((await first.json()).requestId, (await second.json()).requestId)
     assert.deepEqual(emails.slice(0, 2), emails.slice(2, 4))
   })
+})
+
+test("CalculatorLeadCapture renders pre-filled WhatsApp summary link and context-aware next-step CTAs", () => {
+  const html = renderToStaticMarkup(
+    React.createElement(CalculatorLeadCapture, {
+      calculatorType: "budget-tracker",
+      results: {
+        destination: "Cancun, Mexico",
+        guestCount: 150,
+        estimatedTotal: 85000,
+      },
+    }),
+  )
+
+  assert.match(html, /Send via WhatsApp/)
+  assert.match(html, /https:\/\/wa\.me\/12153419990\?text=/)
+  assert.match(html, /Cancun%2C%20Mexico/)
+  assert.match(html, /Guest%20Count%3A%20150/)
+  assert.match(html, /Estimated%20Total%3A%20%2485%2C000/)
+  assert.match(html, /Next step for your Cancun, Mexico wedding \(~150 guests\)/)
+  assert.match(html, /href="\/schedule\/?\?from=budget-tracker-consultation&amp;destination=Cancun%2C\+Mexico&amp;guests=150&amp;estimate=85000"/)
+  assert.match(html, /href="\/destination-wedding-feasibility-plan\/?\?from=budget-tracker-feasibility-plan&amp;destination=Cancun%2C\+Mexico&amp;guests=150&amp;estimate=85000"/)
+  assert.match(html, /href="\/pricing\/?#founding-families"/)
+  assert.match(html, /within 30 days after written plan delivery credits the full \$300/)
+})
+
+test("buildCalculatorResultsEmail includes consultation, $300 feasibility plan, Founding Families, and WhatsApp next steps", () => {
+  const email = buildCalculatorResultsEmail({
+    name: "Priya",
+    calculatorType: "catering-calculator",
+    destination: "Jamaica",
+    results: { guests: 140, totalCost: 22400 },
+  })
+
+  assert.ok(email.text.includes(GOOGLE_CALENDAR_BOOKING_URL))
+  assert.ok(email.html.includes(GOOGLE_CALENDAR_BOOKING_URL))
+  assert.match(email.text, /https:\/\/www\.ceremonyverse\.com\/destination-wedding-feasibility-plan\/\?from=catering-calculator-email-feasibility-plan&destination=Jamaica/)
+  assert.match(email.html, /https:\/\/www\.ceremonyverse\.com\/destination-wedding-feasibility-plan\/\?from=catering-calculator-email-feasibility-plan&amp;destination=Jamaica/)
+  assert.match(email.text, /https:\/\/www\.ceremonyverse\.com\/pricing\/#founding-families/)
+  assert.match(email.html, /https:\/\/www\.ceremonyverse\.com\/pricing\/#founding-families/)
+  assert.match(email.text, /https:\/\/wa\.me\/12153419990\?text=/)
+  assert.match(email.html, /https:\/\/wa\.me\/12153419990\?text=/)
+  assert.match(email.text, /within 30 days after written plan delivery credits the full \$300/)
 })
