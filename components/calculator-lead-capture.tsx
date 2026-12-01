@@ -457,10 +457,10 @@ export function CalculatorLeadCapture({
 
   return (
     <div
-      className={`rounded-2xl border border-[#e6dfd5] bg-[#f8f6f2] p-6 ${className}`.trim()}
+      id="calculator-lead-capture" className={`rounded-2xl border border-[#e6dfd5] bg-[#f8f6f2] p-6 ${className}`.trim()}
     >
       <p className="font-serif text-xl font-semibold text-[#7a6841]">
-        📩 Save your results + the 5 Decision Questions
+        📩 Want Mini to stress-test these numbers against real Mexico resort minimums?
       </p>
       <p className="mt-2 text-sm leading-6 text-[#4d453d]">
         Email yourself a copy of what you just built (plus the five questions to
@@ -516,7 +516,7 @@ export function CalculatorLeadCapture({
             disabled={status === "submitting"}
             className="inline-flex items-center justify-center rounded-full bg-[#7a6841] px-7 py-3 text-sm font-semibold text-white transition hover:bg-[#5e4a40] disabled:opacity-60"
           >
-            {status === "submitting" ? "Sending…" : "Email me my results"}
+            {status === "submitting" ? "Sending…" : "Email Me My Breakdown"}
           </button>
           <a
             href={whatsappHref}
