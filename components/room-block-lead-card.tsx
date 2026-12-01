@@ -36,7 +36,7 @@ export function RoomBlockLeadCard() {
     setError("");
 
     try {
-      const response = await fetch("/api/lead-capture", {
+      const response = await fetch("/api/lead-capture/", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -51,7 +51,10 @@ export function RoomBlockLeadCard() {
         }),
       });
 
-      if (!response.ok) throw new Error("Request failed");
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || !result.success || !result.delivery?.confirmationEmail) {
+        throw new Error(result.error || "Request failed");
+      }
 
       trackEvent("room_block_tracker_lead", { source: "blog-guide" });
       setStatus("success");

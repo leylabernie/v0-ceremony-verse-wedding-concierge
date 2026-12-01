@@ -107,8 +107,8 @@ export function StrategyMatcherClient() {
     event.preventDefault()
     if (status === "submitting") return
 
-    if (!name.trim() || !email.trim()) {
-      setError("Please add your name and email so Mini can send your strategy match.")
+    if (!email.trim()) {
+      setError("Please add your email so Mini can send your strategy match.")
       return
     }
 
@@ -116,7 +116,7 @@ export function StrategyMatcherClient() {
     setError("")
 
     try {
-      const response = await fetch("/api/lead-capture", {
+      const response = await fetch("/api/lead-capture/", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -142,7 +142,10 @@ export function StrategyMatcherClient() {
         }),
       })
 
-      if (!response.ok) throw new Error("Request failed")
+      const result = await response.json().catch(() => ({}))
+      if (!response.ok || !result.success || !result.delivery?.confirmationEmail) {
+        throw new Error(result.error || "Request failed")
+      }
 
       trackEvent("calculator_lead_capture", { calculatorType: "consultation-wizard" })
       setStatus("success")
@@ -337,10 +340,9 @@ export function StrategyMatcherClient() {
                 />
                 <div className="grid gap-4 sm:grid-cols-2">
                   <label className="block text-sm font-semibold text-[#1f1f1f]">
-                    Full name
+                    Full name <span className="font-normal text-[#5e4a40]">(optional)</span>
                     <input
                       type="text"
-                      required
                       value={name}
                       onChange={(event) => setName(event.target.value)}
                       className={fieldClass}

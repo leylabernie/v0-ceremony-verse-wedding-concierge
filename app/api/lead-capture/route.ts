@@ -132,9 +132,20 @@ async function sendBusinessHandoff(lead: LeadCapture, requestId: string, key: st
   });
 }
 
-export async function POST(request: NextRequest) {
+function safeOrigin(request: NextRequest): boolean {
   const origin = request.headers.get("origin");
-  if (origin && origin !== request.nextUrl.origin) {
+  if (!origin) return true;
+  try {
+    const forwardedHost = request.headers.get("x-forwarded-host")?.split(",")[0]?.trim();
+    const requestHost = forwardedHost || request.headers.get("host") || request.nextUrl.host;
+    return new URL(origin).host === requestHost;
+  } catch {
+    return false;
+  }
+}
+
+export async function POST(request: NextRequest) {
+  if (!safeOrigin(request)) {
     return NextResponse.json({ success: false, error: "Invalid request origin." }, { status: 403 });
   }
 
