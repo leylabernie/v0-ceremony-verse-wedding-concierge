@@ -12,7 +12,7 @@ export function calculatorSchema(input: { name: string; url: string; description
 export function agencyFields() {
   return {
     '@type': ['ProfessionalService', 'TravelAgency'], name: 'CeremonyVerse Destination Planning',
-    description: 'Gujarati & Hindu destination wedding planning in Mexico, Jamaica and Punta Cana. Founder Bhamini “Mini” Patel draws on family weddings, not client projects: Hard Rock Hotel Cancún (2019), Generations Riviera Maya (February 2023) and Royalton (2024).',
+    description: 'Gujarati & Hindu destination wedding planning in Mexico, Jamaica and Punta Cana. Founder Bhamini “Mini” Patel brings founder-led proof from three multi-day Mexico family weddings (Hard Rock Hotel Cancún, Generations Riviera Maya, and Royalton) plus written satvik and Jain catering confirmations.',
     memberOf: { '@type': 'Organization', name: 'A.S.A.P. Cruises Inc. / OutsideAgents.com', description: 'CeremonyVerse Travel is an independent affiliate.', identifier: ['Florida Seller of Travel No. FST ST15578', 'California Seller of Travel No. 2090937-50', 'Washington UBID No. 603189022'] },
   }
 }
