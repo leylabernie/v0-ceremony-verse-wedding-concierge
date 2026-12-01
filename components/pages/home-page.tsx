@@ -95,12 +95,17 @@ const faqs = [
   {
     question: "Does CeremonyVerse plan weddings?",
     answer:
-      "Yes. CeremonyVerse offers destination-wedding planning and support for Gujarati and Hindu celebrations across Mexico, Jamaica, and Punta Cana. The private written proposal defines the planning, on-site, family-support, guest, and optional India-sourcing services selected for the wedding.",
+      "Yes. CeremonyVerse offers destination-wedding planning and support for Gujarati and Hindu celebrations across Mexico, Jamaica, and Punta Cana, including mandap setups, baraat logistics, and written satvik and Jain catering confirmations. The private written proposal defines the planning, on-site, family-support, guest, and optional India-sourcing services selected for the wedding.",
   },
   {
     question: "What happens during the free consultation?",
     answer:
       "We review your destination, dates or timeframe, estimated guest count, event plan, budget scope, and the decisions that are currently unclear. The first 30-minute consultation requires no payment or contract.",
+  },
+  {
+    question: "What is included in the $300 Feasibility & Action Plan?",
+    answer:
+      "The optional $300 Destination Wedding Feasibility & Action Plan stress-tests your guest count, room-block exposure, resort contract minimums, and multi-day catering assumptions against up to two current proposals in writing before you commit to full planning. Signing an eligible CeremonyVerse destination-planning contract within 30 days after written plan delivery credits the full $300 toward the planning service fee.",
   },
   {
     question: "Who handles the work in Mexico, Jamaica, or Punta Cana?",
@@ -110,7 +115,7 @@ const faqs = [
   {
     question: "Can India wedding-outfit sourcing be added?",
     answer:
-      "Yes. India sourcing is an optional separate service for couples and families who need it. Destination planning stands on its own, and any sourcing scope and outside product or shipping costs are shown separately in writing.",
+      "Yes. India sourcing is an optional separate service—$799 Guided Sourcing or $2,499 Full Bridal Concierge—for bridalwear, groomwear, wedding-party outfits, and approved accessories. Destination planning stands on its own, and any sourcing scope and outside product or shipping costs are shown separately in writing.",
   },
   {
     question: "What can I expect when planning with CeremonyVerse?",

@@ -51,8 +51,10 @@ test("brief preview displays deliverables and credit terms without fabricating c
   }
 })
 
-test("passive contact launchers stay in document flow instead of obscuring page content", () => {
-  assert.match(source("components/MinisAssistantWidget.tsx"), /\.minis-fab \{\s*position: relative;/)
+test("chat widget launcher is visibly fixed above mobile sticky CTA while WhatsApp stays in document flow", () => {
+  const widgetCss = source("components/MinisAssistantWidget.tsx")
+  assert.match(widgetCss, /\.minis-fab \{\s*position: fixed;\s*right: 16px;\s*bottom: var\(--minis-mobile-clearance\);\s*z-index: 50;/)
+  assert.match(widgetCss, /@media \(min-width: 1280px\) \{\s*\.minis-fab \{ right: 24px; bottom: 24px; \}/)
   assert.doesNotMatch(source("components/whatsapp-button.tsx"), /className="[^"]*fixed/)
   assert.match(source("app/pricing/page.tsx"), /id="founding-families"/)
   assert.match(source("app/layout.tsx"), /href="\/pricing\/#founding-families"/)

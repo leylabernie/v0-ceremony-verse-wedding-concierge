@@ -1,4 +1,5 @@
 import { escapeHtml } from "@/lib/consultation-email"
+import { TOOLKIT_PDF } from "@/lib/ceremony-toolkit"
 
 /**
  * Automated confirmation email for the Resort Strategy Matcher
@@ -16,6 +17,7 @@ import { escapeHtml } from "@/lib/consultation-email"
 
 const PORTAL_URL = "https://ceremonyversetravel.com"
 const TRACKER_URL = "https://www.ceremonyverse.com/downloads/strategy-match-tracker.xlsx"
+const TOOLKIT_PDF_URL = `https://www.ceremonyverse.com${TOOLKIT_PDF}`
 const STRATEGY_CALL_URL = "https://www.ceremonyverse.com/schedule/?from=strategy-matcher-email"
 const LICENSING_STRING =
   "CeremonyVerse Travel is an independent affiliate of A.S.A.P. Cruises Inc., Florida Seller of Travel No. FST ST15578 - California Seller of Travel No. 2090937-50 - Washington UBID No 603189022."
@@ -97,6 +99,7 @@ export function buildStrategyMatchEmail(lead: StrategyMatchEmailInput): {
             in the table above; the tracker is where those numbers get confirmed in writing.
           </p>
           <a href="${TRACKER_URL}" style="display:inline-block;background-color:#7a6841;color:#ffffff;text-decoration:none;padding:12px 24px;border-radius:999px;font-weight:bold;font-size:14px;">Download the Tracker (Excel)</a>
+          <p style="margin:12px 0 0;font-size:13px;"><a href="${TOOLKIT_PDF_URL}" style="color:#7a6841;">Download the printable CeremonyVerse PDF toolkit &amp; checklist</a></p>
         </div>
         <p style="margin:0 0 18px;">While I finish the review, you can see which resorts currently have the outdoor
         space, room inventory, and kitchen flexibility your celebration needs:</p>
@@ -141,6 +144,7 @@ export function buildStrategyMatchEmail(lead: StrategyMatchEmailInput): {
   textLines.push(
     "Your Strategy Tracker (Excel) is ready to download — the room-block matrix, dietary deadline dates, and traveling-vendor meal count, laid out to fill in from your answers above:",
     TRACKER_URL,
+    `Printable CeremonyVerse PDF toolkit & checklist: ${TOOLKIT_PDF_URL}`,
     "",
     `See which resorts can host your celebration: ${PORTAL_URL}`,
     `Lock in your free 15-minute Strategy Call: ${STRATEGY_CALL_URL}`,

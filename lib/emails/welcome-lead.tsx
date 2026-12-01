@@ -1,4 +1,5 @@
 import { escapeHtml } from "@/lib/consultation-email"
+import { TOOLKIT_PDF } from "@/lib/ceremony-toolkit"
 
 /**
  * Automated welcome email for new leads — currently wired to the Master
@@ -12,6 +13,7 @@ import { escapeHtml } from "@/lib/consultation-email"
  */
 
 const TRACKER_URL = "https://www.ceremonyverse.com/downloads/room-block-tracker.xlsx"
+const TOOLKIT_PDF_URL = `https://www.ceremonyverse.com${TOOLKIT_PDF}`
 const CONSULT_URL = "https://www.ceremonyverse.com/schedule/?from=room-block-tracker-email"
 const MAIN_SITE = "https://www.ceremonyverse.com"
 // Deep link: this email is about room blocks, so guests land on the portal's
@@ -61,6 +63,9 @@ export function buildWelcomeLeadEmail(lead: WelcomeLeadInput): {
         <p style="margin:0 0 18px;text-align:center;">
           <a href="${TRACKER_URL}" style="display:inline-block;background-color:#7a6841;color:#ffffff;text-decoration:none;padding:13px 26px;border-radius:999px;font-weight:bold;font-size:15px;">Download the Tracker (Excel)</a>
         </p>
+        <p style="margin:0 0 18px;text-align:center;font-size:14px;">
+          <a href="${TOOLKIT_PDF_URL}" style="color:#7a6841;">Download the printable CeremonyVerse PDF toolkit &amp; checklist</a>
+        </p>
         ${dateLine}
         <p style="margin:0 0 16px;">A quick idea of what this is: guests fill one row each — building, floor, dietary
         requirement, accessibility needs — and the live counts tell you how many Jain meals and elder-accessible rooms
@@ -104,6 +109,7 @@ export function buildWelcomeLeadEmail(lead: WelcomeLeadInput): {
     "",
     `It's Mini Patel — founder of CeremonyVerse. Thank you for requesting the Master Room-Block Spreadsheet Tracker.`,
     `Download it here: ${TRACKER_URL}`,
+    `Download the printable PDF toolkit & checklist: ${TOOLKIT_PDF_URL}`,
     targetDates ? `I've noted your expected wedding date as ${targetDates} — hold it loosely until the resort confirms in writing.` : "",
     "",
     `Want a second pair of eyes? Book a free 15-minute Resort Strategy Call and I'll review your guest count and dietary needs against your resort shortlist: ${CONSULT_URL}`,

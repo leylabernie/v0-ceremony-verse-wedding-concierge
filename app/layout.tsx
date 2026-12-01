@@ -221,10 +221,10 @@ export default function RootLayout({
         {/* Mobile sticky CTA bar */}
         <MobileStickyCTA />
         <GlobalFooter />
-        {/* Contact launchers stay in document flow so they cannot cover content. */}
+        {/* Contact launchers: WhatsApp stays in footer document flow; Mini's Assistant floats in bottom-right. */}
         <WhatsAppButton />
         <ChecklistPrompt />
-        {/* The assistant panel overlays only when requested; legal pages exclude it. */}
+        {/* Mini's Assistant — AI concierge chat widget; self-excludes on legal pages. */}
         <MinisAssistantWidget />
       </body>
     </html>

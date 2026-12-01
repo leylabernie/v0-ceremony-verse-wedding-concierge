@@ -8,6 +8,7 @@ import { renderToStaticMarkup } from "react-dom/server"
 import robotsMod from "../app/robots"
 import sitemapMod from "../app/sitemap"
 import FaqPageMod from "../app/faq/page"
+import HomePageMod from "../app/page"
 import PricingPageMod from "../app/pricing/page"
 import FeasibilityPlanPageMod from "../app/destination-wedding-feasibility-plan/page"
 import BudgetTrackerPageMod from "../app/planning-tools/budget-tracker/page"
@@ -16,6 +17,7 @@ import CateringTrackerPageMod from "../app/planning-tools/catering-deadline-trac
 const robots = (robotsMod as { default?: typeof robotsMod }).default ?? robotsMod
 const sitemap = (sitemapMod as { default?: typeof sitemapMod }).default ?? sitemapMod
 const FaqPage = (FaqPageMod as { default?: typeof FaqPageMod }).default ?? FaqPageMod
+const HomeRoute = (HomePageMod as { default?: typeof HomePageMod }).default ?? HomePageMod
 const PricingPage = (PricingPageMod as { default?: typeof PricingPageMod }).default ?? PricingPageMod
 const DestinationWeddingFeasibilityPlanPage =
   (FeasibilityPlanPageMod as { default?: typeof FeasibilityPlanPageMod }).default ??
@@ -449,13 +451,20 @@ test("canonical www URLs, robots, sitemap, global service offers, and FAQ markup
   assert.ok(offers.some((o) => o.price === "2499"))
 
   const faqHtml = renderToStaticMarkup(React.createElement(FaqPage))
-  assert.match(faqHtml, /"@type":"FAQPage"/)
+  assert.equal([...faqHtml.matchAll(/"@type":"FAQPage"/g)].length, 1)
   assert.match(faqHtml, /When is the \$300 fee credited\?/)
 
   const pricingHtml = renderToStaticMarkup(React.createElement(PricingPage))
-  assert.match(pricingHtml, /"@type":"FAQPage"/)
+  assert.equal([...pricingHtml.matchAll(/"@type":"FAQPage"/g)].length, 1)
   assert.match(pricingHtml, /Clear answers before you pay/)
   assert.match(pricingHtml, /Does CeremonyVerse charge a percentage of the outfit price\?/)
+
+  const homeHtml = renderToStaticMarkup(React.createElement(HomeRoute))
+  assert.equal(
+    [...homeHtml.matchAll(/"@type":"FAQPage"/g)].length,
+    1,
+    "Homepage must emit exactly one FAQPage JSON-LD block",
+  )
 })
 
 test("calculators render ungated results and optional email breakdown capture", () => {
@@ -466,7 +475,7 @@ test("calculators render ungated results and optional email breakdown capture", 
   assert.match(budgetHtml, /Remaining/)
   assert.match(budgetHtml, /Budget items/)
   assert.match(budgetHtml, /First name \(optional\)/)
-  assert.match(budgetHtml, /Email me my results/)
+  assert.match(budgetHtml, /Email Me My Breakdown/)
 
   const cateringHtml = renderToStaticMarkup(React.createElement(CateringTrackerPage))
   assert.match(cateringHtml, /Your target wedding date/)

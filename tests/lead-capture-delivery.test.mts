@@ -170,3 +170,31 @@ test("buildCalculatorResultsEmail includes consultation, $300 feasibility plan, 
   assert.match(email.html, /https:\/\/wa\.me\/12153419990\?text=/)
   assert.match(email.text, /within 30 days after written plan delivery credits the full \$300/)
 })
+
+test("strategy-matcher and room-block-tracker emails accept email-only requests and link to the existing public PDF checklist in plain-text and HTML", async () => {
+  await withMail(() => true, async emails => {
+    const strategyRes = await POST(request({
+      email: "matcher-only@example.com",
+      source: "strategy-matcher",
+      calculatorType: "consultation-wizard",
+      results: { vision: "South Asian Destination Wedding", guestCount: "120" },
+    }))
+    assert.equal(strategyRes.status, 200)
+    const strategyCustomer = emails.find(e => e.to.includes("matcher-only@example.com"))
+    assert.ok(strategyCustomer)
+    assert.ok(strategyCustomer.text.includes(CALCULATOR_TOOLKIT_PDF_URL))
+    assert.ok(strategyCustomer.html.includes(CALCULATOR_TOOLKIT_PDF_URL))
+
+    const roomBlockRes = await POST(request({
+      email: "roomblock-only@example.com",
+      source: "room-block-tracker",
+      calculatorType: "master-room-block-spreadsheet",
+    }))
+    assert.equal(roomBlockRes.status, 200)
+    const roomBlockCustomer = emails.find(e => e.to.includes("roomblock-only@example.com"))
+    assert.ok(roomBlockCustomer)
+    assert.ok(roomBlockCustomer.text.includes(CALCULATOR_TOOLKIT_PDF_URL))
+    assert.ok(roomBlockCustomer.html.includes(CALCULATOR_TOOLKIT_PDF_URL))
+    assert.ok(existsSync(path.join(process.cwd(), "public", TOOLKIT_PDF)))
+  })
+})
