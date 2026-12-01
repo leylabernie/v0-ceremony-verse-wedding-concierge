@@ -63,7 +63,7 @@ export function BudgetTrackerClient() {
       </section>
 
       <section className="rounded-2xl border border-[#e6dfd5] bg-white p-6 sm:p-8">
-        <h2 className="font-serif text-2xl font-semibold">Budget items</h2>
+        <h2 className="font-serif text-2xl font-semibold">Budget items</h2><div className="mt-3 rounded-xl border border-[#e6dfd5] bg-[#f8f6f2] px-4 py-2.5 text-sm"><a href="#calculator-lead-capture" className="font-semibold text-[#7a6841] underline underline-offset-4 hover:opacity-80">Email or WhatsApp these numbers ↓</a></div>
         <div className="mt-5 overflow-x-auto">
           <table className="min-w-[720px] w-full text-sm">
             <thead><tr className="border-b border-[#e6dfd5] text-left text-[#5e4a40]"><th className="py-3 pr-3">Category</th><th className="py-3 pr-3">Item</th><th className="py-3 pr-3">Estimated</th><th className="py-3 pr-3">Actual</th><th className="py-3 pr-3">Difference</th><th className="py-3"></th></tr></thead>
