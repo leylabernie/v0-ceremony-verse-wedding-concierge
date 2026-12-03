@@ -78,12 +78,12 @@ const servicePillars = [
   },
   {
     label: "Optional India wedding-outfit sourcing",
-    title: "Add wedding wardrobes when your family needs them",
+    title: "$799 Guided India Sourcing",
     description:
-      "Source outfits, jewelry, approved gifts, welcome-bag pieces, and related accessories through one documented process, with remote service across the United States and Canada.",
+      "For one to several important outfits, coordinate selections and orders remotely across the United States and Canada. Full Bridal Concierge for the couple and wedding party is $2,499; products, shipping, and import charges are separate.",
     features: [
-      "Bride, groom, wedding-party, and family outfits",
-      "Jewelry, approved gifts, welcome-bag pieces, and outfit accessories",
+      "A written style, ceremony, and budget brief",
+      "Two to four live video shopping sessions",
       "Measurements, written approvals, available pre-shipping review, and delivery support",
     ],
     href: "/buy-indian-wedding-outfits-from-india/",
@@ -120,12 +120,12 @@ const faqs = [
   {
     question: "What can I expect when planning with CeremonyVerse?",
     answer:
-      "You work directly with Mini to organize your resort questions, ceremony plans, guest arrangements, and budget decisions. CeremonyVerse is a new company shaped by firsthand family-wedding experience in Mexico. Your written proposal identifies the work included, planning fees, and destination-team responsibilities. Start with a free 30-minute consultation to discuss whether the service fits your wedding.",
+      "You work directly with Mini to organize your resort questions, ceremony plans, guest arrangements, and budget decisions. Her firsthand family-wedding experience informs the questions she asks. Your written proposal identifies the work included, planning fees, and destination-team responsibilities. Start with a free 30-minute consultation to discuss whether the service fits your wedding.",
   },
   {
     question: "Are the photos on this site from real CeremonyVerse weddings?",
     answer:
-      "Today, the event photography on this site is from the family wedding Mini planned — labeled as such everywhere it appears, because that wedding is the company's origin, not its client list. Founding Family weddings will replace it over the coming year, with each family's written permission. We will never pass off a stock photo or someone else's wedding as client work.",
+      "Event photography shows Mini's family destination wedding in Mexico — the wedding that inspired CeremonyVerse. Founding Family celebrations may be featured with each family's written permission.",
   },
 ]
 
@@ -189,40 +189,36 @@ export function HomePage() {
           className="object-cover object-[62%_center]"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/65 to-black/30" />
-        <div className="relative z-10 mx-auto flex min-h-[680px] max-w-7xl items-center px-6 py-20 sm:px-8 lg:px-12">
+        <div className="relative z-10 mx-auto flex min-h-[680px] max-w-7xl items-start px-4 py-6 min-[375px]:px-6 min-[375px]:py-8 sm:items-center sm:px-8 sm:py-20 lg:px-12">
           <div className="max-w-3xl text-white">
-            <p className="mb-5 text-xs font-semibold uppercase tracking-[0.22em] text-[#e8cf9d]">
+            <p className="mb-2 text-xs font-semibold uppercase tracking-[0.22em] text-[#e8cf9d] min-[375px]:mb-4">
               Mexico, Jamaica &amp; Punta Cana · Serving families across the United States &amp; Canada
             </p>
-            <h1 className="mb-7 font-serif text-5xl font-semibold leading-[1.02] sm:text-6xl lg:text-7xl">
-              Gujarati &amp; Hindu destination weddings in Mexico, Jamaica, and Punta Cana
+            <h1 className="mb-3 font-serif text-[28px] font-semibold leading-[1.04] min-[375px]:mb-5 min-[375px]:text-4xl sm:text-5xl lg:text-6xl">
+              Gujarati &amp; Hindu Destination Weddings—Without Resort Contract Traps or Catering Guesswork.
             </h1>
-            <p className="mb-8 max-w-2xl text-lg leading-8 text-white/90 sm:text-xl">
-              Plan your multi-day celebration with someone who has actually done it: Mini planned her
-              own family&apos;s four-day Gujarati wedding in Riviera Maya — every resort proposal, every
-              ceremony, every guest — and now does the same for families across the USA and Canada.
-              Start with a free 30-minute call about your dates, guest count, and biggest planning question.
-            </p>
-            <p className="mb-6 max-w-2xl text-sm leading-6 text-white/90">Written satvik and Jain catering requirements · Mehndi to Reception event flow · Room-block risk review · Optional flat-fee India outfit sourcing</p>
-            <div className="flex flex-col gap-3 sm:flex-row">
+            <div className="grid grid-cols-2 gap-3 sm:flex sm:flex-row">
               <Link
                 href="/schedule/?from=homepage-hero"
-                className="inline-flex items-center justify-center rounded-full bg-[#c5a059] px-7 py-4 text-sm font-semibold text-[#1f1f1f] transition hover:bg-[#d6bb7d]"
+                className="inline-flex items-center justify-center rounded-full bg-[#c5a059] px-2 py-2.5 text-center text-sm font-semibold leading-5 text-[#1f1f1f] transition hover:bg-[#d6bb7d] min-[375px]:px-4 min-[375px]:py-3 sm:px-7 sm:py-4"
               >
-                Book your free 30-minute call
+                Book Free 30-Minute Consultation
               </Link>
-              <a
-                href="https://wa.me/12153419990?text=Hi%20Mini%2C%20I%20would%20like%20a%20free%20wedding%20consultation.%20Wedding%20timeframe%3A%20__.%20Destination%3A%20__.%20Estimated%20guests%3A%20__.%20My%20main%20question%3A%20__."
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center rounded-full border border-white/60 px-7 py-4 text-sm font-semibold text-white transition hover:bg-white/10"
+              <Link
+                href="/planning-tools/budget-tracker/"
+                className="inline-flex items-center justify-center rounded-full border border-white/60 px-2 py-2.5 text-center text-sm font-semibold leading-5 text-white transition hover:bg-white/10 min-[375px]:px-4 min-[375px]:py-3 sm:px-7 sm:py-4"
               >
-                WhatsApp Mini Directly
-              </a>
+                Try Free Budget Tracker
+              </Link>
             </div>
-            <p className="mt-6 text-sm leading-6 text-white/75">
-              Your first 30-minute consultation is free · No payment, contract, or prior approval required
+            <p className="mt-4 text-xs leading-5 text-white/75 sm:mt-6 sm:text-sm sm:leading-6">
+              Ready for a written plan? <Link href="/destination-wedding-feasibility-plan/" className="font-semibold text-[#e8cf9d] underline underline-offset-4">$300 Feasibility &amp; Action Plan</Link> — 100% credited toward the planning service fee when you sign an eligible CeremonyVerse destination-planning contract within 30 days of written plan delivery.
             </p>
+            <p className="mb-5 mt-5 max-w-2xl text-base leading-7 text-white/90 sm:text-xl sm:leading-8">
+              Mini planned three multi-day family destination weddings in Mexico — at Hard Rock Hotel Cancún,
+              Generations Riviera Maya, and Royalton — with written satvik &amp; Jain catering confirmations.
+            </p>
+            <p className="max-w-2xl text-xs leading-5 text-white/90 sm:text-sm sm:leading-6">Mehndi to Reception event flow · Room-block risk review · <Link href="/pricing/#india-sourcing" className="underline underline-offset-4">$799 Guided India Sourcing</Link></p>
           </div>
         </div>
       </section>
@@ -243,12 +239,13 @@ export function HomePage() {
 
       <section className="mx-auto max-w-6xl px-6 py-16">
         <h2 className="font-serif text-4xl">The family weddings behind CeremonyVerse</h2>
-        <p className="my-5">These are Mini&apos;s family weddings, not client projects.</p>
+        <p className="my-5">These family celebrations inspired a more thoughtful way to plan.</p>
         <ul className="grid gap-4 sm:grid-cols-3">{['Hard Rock Hotel Cancún · 2019','Generations Riviera Maya · February 2023','Royalton · 2024'].map(wedding=><li key={wedding} className="rounded-xl border bg-white p-5">{wedding}</li>)}</ul>
         <Link href="/real-weddings/" className="mt-5 inline-block underline">Read about the family weddings</Link>
       </section>
       <section id="founding-families" className="bg-[#f4eee4] px-6 py-12"><div className="mx-auto max-w-6xl">
-        <h2 className="font-serif text-3xl">Founding Families: plan directly with Mini</h2>
+        <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#7a6841]">Plan directly with Mini</p>
+        <h2 className="mt-3 font-serif text-3xl">Founding Families Program (5 Couples Only)</h2>
         <p className="my-4">Your written agreement names who runs each event. Mini either leads on site or coordinates your family while the contracted local team runs the events.</p>
         <Link href="/schedule/?from=founding-families" className="underline">Ask about availability and written planning fees</Link>
       </div></section>
@@ -332,22 +329,31 @@ export function HomePage() {
           </div>
 
           <article className="mb-9 rounded-3xl border border-[#7a6841] bg-[#f4eee4] p-7 shadow-sm sm:p-9">
-            <div className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-center">
+            <div className="grid gap-8 lg:grid-cols-2 lg:items-start">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#7a6841]">Paid starting plan</p>
+                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#7a6841]">Your paid starting plan</p>
                 <h3 className="mt-3 font-serif text-3xl font-semibold">{destinationFeasibilityPlan.name} — {destinationFeasibilityPlan.priceLabel}</h3>
-                <p className="mt-4 max-w-4xl leading-7 text-[#4d403a]">
+                <p className="mt-4 leading-7 text-[#4d403a]">
                   After the free consultation, turn your own guest count, event schedule, budget scope, travel obligations,
                   and current written proposals into a practical action brief.
                 </p>
-                <p className="mt-4 max-w-4xl font-semibold leading-7 text-[#7a6841]">
-                  Sign a CeremonyVerse destination-planning contract within 30 days after the written plan is delivered,
+                <p className="mt-4 font-semibold leading-7 text-[#7a6841]">
+                  Sign an eligible CeremonyVerse destination-planning contract within 30 days after the written plan is delivered,
                   and the full $300 is credited toward your CeremonyVerse planning service fee.
                 </p>
+                <Link href={destinationFeasibilityPlan.href} className="mt-6 inline-flex justify-center rounded-full bg-[#7a6841] px-7 py-3.5 text-sm font-semibold text-white">
+                  See What $300 Includes
+                </Link>
               </div>
-              <Link href={destinationFeasibilityPlan.href} className="inline-flex justify-center rounded-full bg-[#7a6841] px-7 py-3.5 text-sm font-semibold text-white">
-                See What $300 Includes
-              </Link>
+              <aside className="rounded-2xl border border-[#d9cfbf] bg-white p-6">
+                <h4 className="font-serif text-2xl font-semibold">What Happens in Your First 48 Hours</h4>
+                <p className="mt-2 text-sm leading-6 text-[#4d403a]">Get started with Mini; session and delivery dates are confirmed in your written scope.</p>
+                <ol className="mt-5 space-y-4 text-sm leading-6 text-[#4d403a]">
+                  <li><strong className="text-[#7a6841]">1. Confirm your scope.</strong> Review the written scope and payment details with Mini.</li>
+                  <li><strong className="text-[#7a6841]">2. Share what you have.</strong> Gather dates, guest count, budget worksheets, and up to two current proposals, if available.</li>
+                  <li><strong className="text-[#7a6841]">3. Prepare for your working session.</strong> Arrange your 60-minute session; the written action brief and 20-minute follow-up come next.</li>
+                </ol>
+              </aside>
             </div>
           </article>
 

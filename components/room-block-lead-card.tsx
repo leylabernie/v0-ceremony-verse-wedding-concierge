@@ -5,8 +5,8 @@ import { trackEvent } from "@/lib/analytics";
 
 /**
  * Lead-capture card for the South Asian room-block guide — offers Mini's
- * Master Room-Block Spreadsheet Tracker in exchange for first name, email,
- * and expected wedding date. POSTs to the site's lead-capture backend
+ * Master Room-Block Spreadsheet Tracker by email (first name and expected
+ * wedding date are optional). POSTs to the site's lead-capture backend
  * (/api/lead-capture), the same endpoint the calculators and chat widget use,
  * so the lead lands in the existing CRM/webhook/follow-up pipeline.
  *
@@ -27,8 +27,8 @@ export function RoomBlockLeadCard() {
     event.preventDefault();
     if (status === "submitting") return;
 
-    if (!firstName.trim() || !email.trim()) {
-      setError("Please add your first name and email.");
+    if (!email.trim()) {
+      setError("Please add your email.");
       return;
     }
 
@@ -106,11 +106,10 @@ export function RoomBlockLeadCard() {
           className="hidden"
         />
         <label className="flex flex-col text-sm font-medium text-[#4d403a]">
-          <span className="sr-only">First name</span>
+          <span className="sr-only">First name (optional)</span>
           <input
             type="text"
-            required
-            placeholder="First Name"
+            placeholder="First name (optional)"
             value={firstName}
             onChange={(event) => setFirstName(event.target.value)}
             className="rounded-lg border border-[#e6dfd5] bg-white px-3 py-2.5 text-sm text-[#2f2f2f] outline-none focus:border-[#7a6841]"

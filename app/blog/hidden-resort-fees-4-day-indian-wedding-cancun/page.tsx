@@ -209,21 +209,18 @@ export default function BlogPost() {
             Comparing resorts is easier with the{" "}
             <Link href="/destinations/cancun-indian-wedding/" className="font-semibold text-[#7a6841] underline">Cancún Indian wedding guide</Link>, the{" "}
             <Link href="/destinations/riviera-maya-indian-wedding/" className="font-semibold text-[#7a6841] underline">Riviera Maya Indian wedding guide</Link>, and the{" "}
-            <Link href="/resorts/" className="font-semibold text-[#7a6841] underline">resort profiles hub</Link>, which list the questions that reveal these fees early.
+            <Link href="/resorts/" className="font-semibold text-[#7a6841] underline">resort profiles hub</Link>, which list the questions that reveal these fees early. The{" "}
+            <Link href="/destination-wedding-feasibility-plan/" className="font-semibold text-[#7a6841] underline">Destination Wedding Feasibility &amp; Action Plan</Link> describes the scope of a written proposal review.
           </p>
 
           <div className="mt-12 rounded-2xl bg-[#1f1f1f] p-8 text-center text-white">
             <h2 className="font-serif text-3xl font-semibold">Already holding a resort proposal?</h2>
             <p className="mt-4 leading-7 text-[#e8dfd2]">
-              A line-by-line review of what a proposal is silently missing is exactly what the optional $300
-              Destination Wedding Feasibility &amp; Action Plan is for. The first conversation is always free.
+              Bring your proposal and your biggest questions to a free 30-minute consultation with Mini. You can discuss where you may need further review.
             </p>
             <div className="mt-7 flex flex-col justify-center gap-4 sm:flex-row">
               <Link href="/contact/?service=feasibility&from=hidden-fees-article" className="rounded-full bg-[#c5a059] px-7 py-3 font-semibold text-[#1f1f1f]">
                 Request a Free 30-Minute Consultation
-              </Link>
-              <Link href="/destination-wedding-feasibility-plan/" className="rounded-full border border-[#c5a059] px-7 py-3 font-semibold text-white">
-                See the $300 Feasibility Plan
               </Link>
             </div>
           </div>

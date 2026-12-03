@@ -71,7 +71,7 @@ export function buildWelcomeLeadEmail(lead: WelcomeLeadInput): {
         requirement, accessibility needs — and the live counts tell you how many Jain meals and elder-accessible rooms
         to confirm in writing <em>before</em> you sign the resort proposal. The room block is where destination weddings
         quietly hurt families; this keeps it from happening to yours.</p>
-        <h2 style="font-size:17px;margin:24px 0 10px;color:#7a6841;">Free 15-minute Resort Strategy Call</h2>
+        <h2 style="font-size:17px;margin:24px 0 10px;color:#7a6841;">Free 30-minute consultation</h2>
         <p style="margin:0 0 16px;">If you tell me your guest count and dietary needs, I&apos;ll review them against your
         resort shortlist and flag what your proposal is missing — buildings, event spaces, Jain and satvik kitchens,
         day passes for elders. No cost, no obligation.</p>
@@ -112,7 +112,7 @@ export function buildWelcomeLeadEmail(lead: WelcomeLeadInput): {
     `Download the printable PDF toolkit & checklist: ${TOOLKIT_PDF_URL}`,
     targetDates ? `I've noted your expected wedding date as ${targetDates} — hold it loosely until the resort confirms in writing.` : "",
     "",
-    `Want a second pair of eyes? Book a free 15-minute Resort Strategy Call and I'll review your guest count and dietary needs against your resort shortlist: ${CONSULT_URL}`,
+    `Want a second pair of eyes? Book a free 30-minute consultation and I'll review your guest count and dietary needs against your resort shortlist: ${CONSULT_URL}`,
     "",
     `Planning guides live at ${MAIN_SITE}. Your guests book resort rooms and cruises at ${TRAVEL_PORTAL}.`,
     "",

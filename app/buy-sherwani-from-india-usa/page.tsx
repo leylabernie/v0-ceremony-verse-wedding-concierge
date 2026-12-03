@@ -141,7 +141,7 @@ export default function SherwaniPage() {
           </h2>
 
           <p className="text-[var(--cv-muted)] mb-8">
-            Organize vendor options, measurements, approvals, complete cost inputs, and delivery responsibilities in one documented process.
+            Organize vendor options, measurements, approvals, complete cost inputs, and delivery responsibilities in one documented process. <Link href="/pricing/#india-sourcing" className="font-semibold underline underline-offset-4">$799 Guided India Sourcing</Link> is a separate service; products, shipping, and import costs are additional.
           </p>
 
           <div className="flex flex-col items-center gap-3.5">

@@ -108,7 +108,7 @@ export function buildStrategyMatchEmail(lead: StrategyMatchEmailInput): {
         </p>
         <p style="margin:0 0 8px;">And when you&apos;re ready to talk it through person-to-person:</p>
         <p style="margin:0 0 20px;text-align:center;">
-          <a href="${STRATEGY_CALL_URL}" style="font-size:15px;font-weight:bold;color:#7a6841;text-decoration:underline;">Lock in your free 15-minute Strategy Call →</a>
+          <a href="${STRATEGY_CALL_URL}" style="font-size:15px;font-weight:bold;color:#7a6841;text-decoration:underline;">Lock in your free 30-minute consultation →</a>
         </p>
         <p style="margin:0 0 8px;">Warmly,</p>
         <p style="margin:0 0 4px;"><strong>Mini Patel</strong></p>
@@ -147,7 +147,7 @@ export function buildStrategyMatchEmail(lead: StrategyMatchEmailInput): {
     `Printable CeremonyVerse PDF toolkit & checklist: ${TOOLKIT_PDF_URL}`,
     "",
     `See which resorts can host your celebration: ${PORTAL_URL}`,
-    `Lock in your free 15-minute Strategy Call: ${STRATEGY_CALL_URL}`,
+    `Lock in your free 30-minute consultation: ${STRATEGY_CALL_URL}`,
     "",
     "Warmly,",
     "Mini Patel",

@@ -11,7 +11,7 @@ export const metadata = buildMetadata({
 const breadcrumbSchema = buildBreadcrumb([{ name: "About", url: "/about/" }])
 
 const familyWeddings = [
-  ["Hard Rock Hotel Cancun", "Approximately 150 guests"],
+  ["Hard Rock Hotel Cancún", "Approximately 150 guests"],
   ["Generations Riviera Maya", "Approximately 130 guests · February 2023"],
   ["Royalton resort in Mexico", "Approximately 80 guests · 2024"],
 ]
@@ -47,7 +47,7 @@ export default function AboutPage() {
           <div className="mx-auto max-w-3xl text-center">
             <p className="mb-3 text-xs font-semibold uppercase tracking-[0.22em] text-[#7a6841]">What the experience taught us</p>
             <h2 className="font-serif text-4xl font-semibold sm:text-5xl">Turn wedding complexity into visible decisions</h2>
-            <p className="mt-5 text-lg leading-8 text-[#4d403a]">The family experience is background, not a CeremonyVerse client portfolio. It shaped the questions, safeguards, and family-side support used today without presenting private celebrations as client work.</p>
+            <p className="mt-5 text-lg leading-8 text-[#4d403a]">Mini&apos;s family experience shaped the questions, safeguards, and practical support she brings to each planning conversation.</p>
           </div>
           <div className="mt-12 grid gap-6 md:grid-cols-3">
             {[
@@ -70,15 +70,14 @@ export default function AboutPage() {
           <div className="mx-auto max-w-3xl text-center">
             <p className="mb-3 text-xs font-semibold uppercase tracking-[0.22em] text-[#7a6841]">Firsthand family experience</p>
             <h2 className="font-serif text-4xl font-semibold sm:text-5xl">Three Mexico weddings that shaped the questions we ask</h2>
-            <p className="mt-5 text-lg leading-8 text-[#4d403a]">These were family weddings—not CeremonyVerse client engagements. They are shared as truthful background, not as testimonials, reviews, or a destination-planning portfolio.</p>
+            <p className="mt-5 text-lg leading-8 text-[#4d403a]">Mini planned these three multi-day family celebrations in Mexico, including written satvik and Jain catering confirmations. Each one helped shape the careful, family-first approach she uses today.</p>
           </div>
           <div className="mt-12 grid gap-6 md:grid-cols-3">
             {familyWeddings.map(([venue, detail]) => (
               <article key={venue} className="rounded-2xl border border-[#d9cfbf] bg-white p-8">
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#7a6841]">Family wedding · not a client project</p>
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#7a6841]">Family wedding · Mexico</p>
                 <h3 className="mt-3 font-serif text-2xl font-semibold">{venue}</h3>
                 <p className="mt-4 font-semibold text-[#5e4a40]">{detail}</p>
-                <p className="mt-3 leading-7 text-[#4d403a]">Firsthand family wedding experience in Mexico</p>
               </article>
             ))}
           </div>
@@ -90,7 +89,7 @@ export default function AboutPage() {
           <div className="rounded-2xl border border-[#e6dfd5] bg-[#f4eee4] p-8 sm:p-10">
             <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#7a6841]">How the sourcing service started</p>
             <h2 className="mt-3 font-serif text-4xl font-semibold">A family wedding led to the first custom-outfit request</h2>
-            <p className="mt-5 text-lg leading-8 text-[#4d403a]">Before CeremonyVerse launched, Mini coordinated custom outfits for her son&apos;s wedding. After seeing the completed looks, another couple asked her to help organize their custom outfits. This pre-launch experience relates to outfit sourcing—not destination-planning client work.</p>
+            <p className="mt-5 text-lg leading-8 text-[#4d403a]">Before CeremonyVerse launched, Mini coordinated custom outfits for her son&apos;s wedding. After seeing the completed looks, another couple asked her to help organize their custom outfits. That experience helped shape her approach to India sourcing today.</p>
             <Link href="/buy-indian-wedding-outfits-from-india/" className="mt-7 inline-flex rounded-full border border-[#7a6841] px-7 py-3 font-semibold text-[#7a6841]">Explore India Outfit Sourcing</Link>
           </div>
           <div>

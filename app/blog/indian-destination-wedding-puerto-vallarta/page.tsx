@@ -101,10 +101,6 @@ const data: EditorialGuideData = {
           "href": "/indian-destination-wedding-planner-mexico/"
         },
         {
-          "label": "Start with the $300 Feasibility Plan",
-          "href": "/destination-wedding-feasibility-plan/"
-        },
-        {
           "label": "Compare Los Cabos",
           "href": "/destinations/los-cabos-indian-wedding/"
         }

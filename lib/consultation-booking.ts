@@ -14,14 +14,17 @@ export type ConsultationBookingResolution = {
 export function resolveConsultationBooking(
   envOrUrl: Record<string, string | undefined> | string | undefined = process.env,
 ): ConsultationBookingResolution {
-  const rawCandidate =
+  const firstNonBlank = (...values: Array<string | undefined>) =>
+    values.map((value) => value?.trim() ?? "").find((value) => value.length > 0) ?? "";
+
+  const candidate =
     typeof envOrUrl === "string"
-      ? envOrUrl
-      : envOrUrl?.NEXT_PUBLIC_CAL_COM_URL ??
-        envOrUrl?.NEXT_PUBLIC_CALENDLY_URL ??
-        envOrUrl?.NEXT_PUBLIC_CONSULTATION_BOOKING_URL ??
-        "";
-  const candidate = rawCandidate.trim();
+      ? envOrUrl.trim()
+      : firstNonBlank(
+          envOrUrl?.NEXT_PUBLIC_CAL_COM_URL,
+          envOrUrl?.NEXT_PUBLIC_CALENDLY_URL,
+          envOrUrl?.NEXT_PUBLIC_CONSULTATION_BOOKING_URL,
+        );
 
   if (candidate && /^https?:\/\/([^/]+\.)?(cal\.com|calendly\.com)\//i.test(candidate)) {
     const provider = /cal\.com/i.test(candidate) ? "cal.com" : "calendly";
