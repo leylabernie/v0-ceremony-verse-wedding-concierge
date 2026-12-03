@@ -9,15 +9,21 @@ import robotsMod from "../app/robots"
 import sitemapMod from "../app/sitemap"
 import FaqPageMod from "../app/faq/page"
 import HomePageMod from "../app/page"
+import BlogLayoutMod from "../app/blog/layout"
 import PricingPageMod from "../app/pricing/page"
 import FeasibilityPlanPageMod from "../app/destination-wedding-feasibility-plan/page"
 import BudgetTrackerPageMod from "../app/planning-tools/budget-tracker/page"
 import CateringTrackerPageMod from "../app/planning-tools/catering-deadline-tracker/page"
+import BaraatPlannerPageMod from "../app/planning-tools/baraat-event-planner/page"
+import CeremonyTimelinePageMod from "../app/planning-tools/ceremony-timeline/page"
+import StrategyMatcherPageMod from "../app/planning-tools/strategy-matcher/page"
+import RealWeddingsPageMod from "../app/real-weddings/page"
 
 const robots = (robotsMod as { default?: typeof robotsMod }).default ?? robotsMod
 const sitemap = (sitemapMod as { default?: typeof sitemapMod }).default ?? sitemapMod
 const FaqPage = (FaqPageMod as { default?: typeof FaqPageMod }).default ?? FaqPageMod
 const HomeRoute = (HomePageMod as { default?: typeof HomePageMod }).default ?? HomePageMod
+const BlogLayout = (BlogLayoutMod as { default?: typeof BlogLayoutMod }).default ?? BlogLayoutMod
 const PricingPage = (PricingPageMod as { default?: typeof PricingPageMod }).default ?? PricingPageMod
 const DestinationWeddingFeasibilityPlanPage =
   (FeasibilityPlanPageMod as { default?: typeof FeasibilityPlanPageMod }).default ??
@@ -28,12 +34,27 @@ const BudgetTrackerPage =
 const CateringTrackerPage =
   (CateringTrackerPageMod as { default?: typeof CateringTrackerPageMod }).default ??
   CateringTrackerPageMod
+const BaraatPlannerPage =
+  (BaraatPlannerPageMod as { default?: typeof BaraatPlannerPageMod }).default ??
+  BaraatPlannerPageMod
+const CeremonyTimelinePage =
+  (CeremonyTimelinePageMod as { default?: typeof CeremonyTimelinePageMod }).default ??
+  CeremonyTimelinePageMod
+const StrategyMatcherPage =
+  (StrategyMatcherPageMod as { default?: typeof StrategyMatcherPageMod }).default ??
+  StrategyMatcherPageMod
+const RealWeddingsPage =
+  (RealWeddingsPageMod as { default?: typeof RealWeddingsPageMod }).default ??
+  RealWeddingsPageMod
 import {
   BLOG_FEASIBILITY_CREDIT_STATEMENT,
   BlogFeasibilityInvitation,
 } from "../components/blog-feasibility-invitation"
 import { EditorialGuide } from "../components/editorial-guide"
+import { FeasibilityBriefPreview } from "../components/feasibility-brief-preview"
 import { GlobalFooter } from "../components/global-footer"
+import { PlanningNextStep } from "../components/planning-next-step"
+import { RoomBlockLeadCard } from "../components/room-block-lead-card"
 import { ContactPage } from "../components/pages/contact-page"
 import { SchedulePage } from "../components/pages/schedule-page"
 import {
@@ -42,10 +63,13 @@ import {
   resolveConsultationBooking,
   WARM_LEAD_FEASIBILITY_TEMPLATE,
 } from "../lib/consultation-booking"
+import { timelineText } from "../lib/ceremony-toolkit"
 import { getFeasibilityPlanCta } from "../lib/destination-feasibility-plan"
 import {
+  AUTHOR_PERSON,
   buildLocalBusinessSchema,
   buildMetadata,
+  buildOrganizationSchema,
   canonicalUrl,
   SITE_EMAIL,
   SITE_URL,
@@ -54,23 +78,54 @@ import {
 test("$300 feasibility CTA falls back to /pricing/ when no Stripe URL is configured (unset, empty, or whitespace)", () => {
   const previous = process.env.NEXT_PUBLIC_STRIPE_FEASIBILITY_URL
   try {
-    delete process.env.NEXT_PUBLIC_STRIPE_FEASIBILITY_URL
     for (const candidate of [undefined, "", "   ", "\n\t "]) {
+      if (candidate === undefined) delete process.env.NEXT_PUBLIC_STRIPE_FEASIBILITY_URL
+      else process.env.NEXT_PUBLIC_STRIPE_FEASIBILITY_URL = candidate
+
       const cta = getFeasibilityPlanCta(candidate)
       assert.equal(cta.configured, false)
       assert.equal(cta.href, "/pricing/")
       assert.equal(cta.external, false)
       assert.equal(cta.label, "Review $300 Feasibility Plan & Pricing")
-    }
 
-    const contactHtml = renderToStaticMarkup(React.createElement(ContactPage))
-    assert.match(contactHtml, /href="\/pricing\/"/)
-    assert.match(contactHtml, /Review \$300 Feasibility Plan &amp; Pricing/)
-    assert.match(contactHtml, /Venmo/i)
-    assert.doesNotMatch(contactHtml, /Book the \$300 Feasibility &amp; Action Plan/)
-    assert.doesNotMatch(contactHtml, /Book &amp; Pay/i)
-    assert.doesNotMatch(contactHtml, /checkout\.stripe|buy\.stripe/i)
-    assert.doesNotMatch(contactHtml, /venmo\.com/i)
+      const envCta = getFeasibilityPlanCta()
+      assert.equal(envCta.configured, false)
+      assert.equal(envCta.href, "/pricing/")
+
+      const contactHtml = renderToStaticMarkup(React.createElement(ContactPage))
+      assert.match(contactHtml, /href="\/pricing\/"/)
+      assert.match(contactHtml, /Review \$300 Feasibility Plan &amp; Pricing/)
+      assert.match(contactHtml, /Venmo/i)
+      assert.doesNotMatch(contactHtml, /Book the \$300 Feasibility &amp; Action Plan/)
+      assert.doesNotMatch(contactHtml, /Book &amp; Pay/i)
+      assert.doesNotMatch(contactHtml, /checkout\.stripe|buy\.stripe/i)
+      assert.doesNotMatch(contactHtml, /venmo\.com/i)
+
+      const feasibilityPageHtml = renderToStaticMarkup(
+        React.createElement(DestinationWeddingFeasibilityPlanPage),
+      )
+      assert.match(feasibilityPageHtml, /href="\/pricing\/"/)
+      assert.match(feasibilityPageHtml, /Review \$300 Feasibility Plan &amp; Pricing/)
+      assert.match(feasibilityPageHtml, /No online checkout is currently offered here\./)
+      assert.match(feasibilityPageHtml, /Venmo/i)
+      assert.doesNotMatch(feasibilityPageHtml, /Book &amp; Pay/i)
+      assert.doesNotMatch(feasibilityPageHtml, /checkout\.stripe|buy\.stripe/i)
+      assert.doesNotMatch(feasibilityPageHtml, /venmo\.com/i)
+
+      const briefPreviewHtml = renderToStaticMarkup(
+        React.createElement(FeasibilityBriefPreview),
+      )
+      assert.match(briefPreviewHtml, /No online checkout is currently offered here\./)
+      assert.doesNotMatch(briefPreviewHtml, /Book &amp; Pay/i)
+
+      const blogInviteHtml = renderToStaticMarkup(
+        React.createElement(BlogFeasibilityInvitation),
+      )
+      assert.match(blogInviteHtml, /href="\/pricing\/"/)
+      assert.match(blogInviteHtml, /Review \$300 Feasibility Plan &amp; Pricing/)
+      assert.doesNotMatch(blogInviteHtml, /Book the \$300 Feasibility &amp; Action Plan/)
+      assert.doesNotMatch(blogInviteHtml, /Book &amp; Pay/i)
+    }
 
     for (const blankProp of ["", "   ", "\n\t "]) {
       const contactBlankHtml = renderToStaticMarkup(
@@ -81,22 +136,6 @@ test("$300 feasibility CTA falls back to /pricing/ when no Stripe URL is configu
       assert.doesNotMatch(contactBlankHtml, /Book the \$300 Feasibility &amp; Action Plan/)
       assert.doesNotMatch(contactBlankHtml, /Book &amp; Pay/i)
     }
-
-    const feasibilityPageHtml = renderToStaticMarkup(
-      React.createElement(DestinationWeddingFeasibilityPlanPage),
-    )
-    assert.match(feasibilityPageHtml, /href="\/pricing\/"/)
-    assert.match(feasibilityPageHtml, /Review \$300 Feasibility Plan &amp; Pricing/)
-    assert.match(feasibilityPageHtml, /Venmo/i)
-    assert.doesNotMatch(feasibilityPageHtml, /Book &amp; Pay/i)
-    assert.doesNotMatch(feasibilityPageHtml, /checkout\.stripe|buy\.stripe/i)
-    assert.doesNotMatch(feasibilityPageHtml, /venmo\.com/i)
-
-    const blogInviteHtml = renderToStaticMarkup(
-      React.createElement(BlogFeasibilityInvitation),
-    )
-    assert.match(blogInviteHtml, /href="\/pricing\/"/)
-    assert.match(blogInviteHtml, /Review \$300 Feasibility Plan &amp; Pricing/)
   } finally {
     if (previous === undefined) delete process.env.NEXT_PUBLIC_STRIPE_FEASIBILITY_URL
     else process.env.NEXT_PUBLIC_STRIPE_FEASIBILITY_URL = previous
@@ -123,11 +162,22 @@ test("$300 feasibility CTA overrides /pricing/ when a Stripe URL is configured v
     assert.ok(contactHtml.includes(`href="${fixtureUrl}"`))
     assert.match(contactHtml, /Book the \$300 Feasibility &amp; Action Plan/)
 
+    const propFixtureUrl = "https://checkout.stripe.test/c/pay/cs_test_prop_override"
+    const contactPropHtml = renderToStaticMarkup(
+      React.createElement(ContactPage, { stripeFeasibilityUrl: propFixtureUrl }),
+    )
+    assert.ok(contactPropHtml.includes(`href="${propFixtureUrl}"`))
+
     const feasibilityPageHtml = renderToStaticMarkup(
       React.createElement(DestinationWeddingFeasibilityPlanPage),
     )
     assert.ok(feasibilityPageHtml.includes(`href="${fixtureUrl}"`))
     assert.match(feasibilityPageHtml, /Book the \$300 Feasibility &amp; Action Plan/)
+
+    const briefPreviewHtml = renderToStaticMarkup(
+      React.createElement(FeasibilityBriefPreview),
+    )
+    assert.ok(briefPreviewHtml.includes(`href="${fixtureUrl}"`))
 
     const blogInviteHtml = renderToStaticMarkup(
       React.createElement(BlogFeasibilityInvitation),
@@ -176,6 +226,7 @@ test("Google Calendar works without registration when no embed is configured, an
     assert.equal(calResolution.mode, "embed")
     assert.equal(calResolution.provider, "cal.com")
     assert.equal(calResolution.embedUrl, calFixture)
+    assert.equal(calResolution.directUrl, calFixture)
 
     const contactCalHtml = renderToStaticMarkup(React.createElement(ContactPage))
     assert.ok(contactCalHtml.includes(`<iframe src="${calFixture}"`))
@@ -187,9 +238,15 @@ test("Google Calendar works without registration when no embed is configured, an
     assert.ok(scheduleCalHtml.includes(`href="${calFixture}"`))
     assert.ok(scheduleCalHtml.includes(`href="${GOOGLE_CALENDAR_BOOKING_URL}"`))
 
-    delete process.env.NEXT_PUBLIC_CAL_COM_URL
+    // Even when NEXT_PUBLIC_CAL_COM_URL is blank/whitespace, NEXT_PUBLIC_CALENDLY_URL is honored
+    process.env.NEXT_PUBLIC_CAL_COM_URL = "   "
     const calendlyFixture = "https://calendly.com/ceremonyverse-fixture/30min"
     process.env.NEXT_PUBLIC_CALENDLY_URL = calendlyFixture
+    const calendlyResolution = resolveConsultationBooking()
+    assert.equal(calendlyResolution.mode, "embed")
+    assert.equal(calendlyResolution.provider, "calendly")
+    assert.equal(calendlyResolution.embedUrl, calendlyFixture)
+    assert.equal(calendlyResolution.directUrl, calendlyFixture)
 
     const contactCalendlyHtml = renderToStaticMarkup(React.createElement(ContactPage))
     assert.ok(contactCalendlyHtml.includes(`<iframe src="${calendlyFixture}"`))
@@ -222,33 +279,113 @@ function collectBlogPages(dir: string): string[] {
   return results.sort()
 }
 
+test("the shared next-step section retains its paid action outside the blog layout", () => {
+  const html = renderToStaticMarkup(React.createElement(PlanningNextStep))
+  assert.match(html, /Start with the \$300 Feasibility Plan/)
+  assert.match(html, /Book a Free Consultation/)
+})
+
+test("legacy outfit-blog redirects lead to landing pages that surface the $799 sourcing service", async () => {
+  const configMod = await import("../next.config.mjs")
+  const config = configMod.default?.default ?? configMod.default
+  const redirects = await config.redirects()
+  for (const [source, destination] of [
+    ["/blog/how-to-buy-bridal-lehenga-from-india-usa/", "/how-to-buy-bridal-lehenga-from-india-to-usa/"],
+    ["/blog/how-to-buy-sherwani-from-india-usa/", "/buy-sherwani-from-india-usa/"],
+  ]) {
+    assert.ok(redirects.some((rule) => rule.source === source && rule.destination === destination && rule.permanent))
+    const mod = await import(path.join(process.cwd(), "app", destination, "page.tsx"))
+    const Component = mod.default?.default ?? mod.default
+    const html = renderToStaticMarkup(React.createElement(Component))
+    assert.match(html, /\$799 Guided India Sourcing/)
+    assert.match(html, /href="\/pricing\/?#india-sourcing"/)
+    assert.match(html, /products, shipping, and import costs are (?:separate|additional)/i)
+  }
+})
+
 test("each blog post renders exactly one $300 invitation after its second H2 (including loop-rendered H2 posts), excluding index and author pages", async () => {
   const blogRoot = path.join(process.cwd(), "app", "blog")
   const pages = collectBlogPages(blogRoot)
   assert.ok(pages.length >= 31)
+
+  const relPages = pages.map((fullPath) =>
+    path.relative(process.cwd(), fullPath).replace(/\\/g, "/"),
+  )
+  // Explicitly confirm loop-generated H2 blog routes are included in the checked set
+  for (const loopPost of [
+    "app/blog/how-to-take-lehenga-measurements-at-home/page.tsx",
+    "app/blog/nri-bride-lehenga-sourcing-new-jersey-story/page.tsx",
+    "app/blog/indian-destination-wedding-mexico-complete-guide/page.tsx",
+    "app/blog/indian-destination-wedding-puerto-vallarta/page.tsx",
+  ]) {
+    assert.ok(relPages.includes(loopPost), `Expected loop-rendered post ${loopPost} in blog check`)
+  }
 
   const escapedCredit = BLOG_FEASIBILITY_CREDIT_STATEMENT.replace(
     /[.*+?^${}()|[\]\\]/g,
     "\\$&",
   )
 
+  let sourcingPostsChecked = 0
   for (const fullPath of pages) {
     const relPath = path.relative(process.cwd(), fullPath).replace(/\\/g, "/")
     const mod = await import(path.resolve(fullPath))
     const Component = mod.default?.default ?? mod.default
-    const html = renderToStaticMarkup(React.createElement(Component))
+    // Include the actual route layout: shared blocks can otherwise add a
+    // second plan CTA outside the post component itself.
+    const html = renderToStaticMarkup(
+      React.createElement(BlogLayout, { children: React.createElement(Component) }),
+    )
 
-    const inviteMatches = [...html.matchAll(/data-feasibility-invitation="true"/g)]
+    const inviteMatches = [...html.matchAll(/<aside\b[^>]*data-feasibility-invitation="true"[\s\S]*?<\/aside>/g)]
     const creditMatches = [...html.matchAll(new RegExp(escapedCredit, "g"))]
 
     if (relPath === "app/blog/page.tsx" || relPath === "app/blog/author/mini/page.tsx") {
       assert.equal(inviteMatches.length, 0, `${relPath} must not render the blog post $300 invitation`)
       assert.equal(creditMatches.length, 0, `${relPath} must not render the blog post credit statement`)
+      assert.doesNotMatch(html, /Start with the \$300 Feasibility Plan/)
       continue
     }
 
     assert.equal(inviteMatches.length, 1, `${relPath} must render exactly 1 $300 invitation`)
+    const paidActionLinks = [...html.matchAll(/<a\b[^>]*>([\s\S]*?)<\/a>/g)].filter(
+      (match) => /\$300/.test(match[1]) && /feasibility|action plan/i.test(match[1]),
+    )
+    assert.equal(paidActionLinks.length, 1, `${relPath} must have exactly one $300 feasibility action link`)
+    assert.ok(
+      paidActionLinks[0].index! > inviteMatches[0].index! &&
+        paidActionLinks[0].index! < inviteMatches[0].index! + inviteMatches[0][0].length,
+      `${relPath} must keep its $300 action inside the single invitation`,
+    )
+    const otherPlanLinks = [...html.matchAll(/<a\b(?=[^>]*href="\/destination-wedding-feasibility-plan\/?")[^>]*>([\s\S]*?)<\/a>/g)].filter(
+      (match) => match.index! < inviteMatches[0].index! ||
+        match.index! >= inviteMatches[0].index! + inviteMatches[0][0].length,
+    )
+    if (relPath.includes("hidden-resort-fees-4-day-indian-wedding-cancun")) {
+      // Preserve the existing contextual cross-link, but not a second promotional button.
+      assert.equal(otherPlanLinks.length, 1, `${relPath} must keep its informational plan link`)
+      assert.match(otherPlanLinks[0][1], /^Destination Wedding Feasibility &amp; Action Plan$/)
+      assert.doesNotMatch(otherPlanLinks[0][0], /rounded-full|bg-\[/)
+    } else {
+      assert.equal(otherPlanLinks.length, 0, `${relPath} must not add another direct plan link`)
+    }
+
+    const slug = path.basename(path.dirname(fullPath))
+    const source = readFileSync(fullPath, "utf8")
+    if (/outfit|sherwani|lehenga|saree|jewelry|tariff|sourcing/i.test(slug) || source.includes("SourcingCallout")) {
+      sourcingPostsChecked++
+      assert.match(html, /\$799 Guided India Sourcing/, `${relPath} must surface the $799 sourcing service`)
+      // Next/Link's standalone server renderer omits the slash before a hash when
+      // router context is absent; a Next production render retains it.
+      assert.match(html, /href="\/pricing\/?#india-sourcing"/, `${relPath} must link to the actual sourcing pricing section`)
+    }
+
     assert.equal(creditMatches.length, 1, `${relPath} must state the 30-day $300 credit terms once`)
+    assert.match(
+      inviteMatches[0][0],
+      new RegExp(escapedCredit),
+      `${relPath} must keep the 30-day $300 credit condition inside the $300 invitation aside`,
+    )
 
     const h2Matches = [...html.matchAll(/<h2\b[\s\S]*?<\/h2>/g)]
     assert.ok(h2Matches.length >= 2, `${relPath} must have at least 2 H2 headings`)
@@ -262,10 +399,11 @@ test("each blog post renders exactly one $300 invitation after its second H2 (in
     const betweenSecondH2AndInvite = html.slice(secondH2End, inviteIndex)
     assert.equal(
       betweenSecondH2AndInvite,
-      "<aside ",
+      "",
       `${relPath} must place the $300 invitation <aside> immediately after the closing </h2> of its 2nd H2`,
     )
   }
+  assert.ok(sourcingPostsChecked >= 20, `Expected at least 20 sourcing-related posts, checked ${sourcingPostsChecked}`)
 })
 
 test("EditorialGuide handles blog posts with fewer than two headings (0 or 1 heading) or missing optional fields", () => {
@@ -368,6 +506,9 @@ function decodeAscii85(input: Buffer): Buffer {
 
 test("public pages, metadata, downloadable materials, and footer use bhamini@ceremonyverse.com and keep Independent reviews Trustpilot link", () => {
   assert.equal(SITE_EMAIL, "bhamini@ceremonyverse.com")
+  assert.equal(AUTHOR_PERSON.email, "bhamini@ceremonyverse.com")
+  const orgSchema = buildOrganizationSchema() as { email?: string }
+  assert.equal(orgSchema.email, "bhamini@ceremonyverse.com")
 
   const footerHtml = renderToStaticMarkup(React.createElement(GlobalFooter))
   assert.match(footerHtml, /bhamini@ceremonyverse\.com/)
@@ -375,6 +516,30 @@ test("public pages, metadata, downloadable materials, and footer use bhamini@cer
   assert.match(footerHtml, />Independent reviews</)
   assert.doesNotMatch(footerHtml, /Verified Reviews/i)
   assert.doesNotMatch(footerHtml, /partyslate/i)
+  assert.match(footerHtml, /not presented as a client event/)
+
+  const contactHtml = renderToStaticMarkup(React.createElement(ContactPage))
+  assert.match(contactHtml, /bhamini@ceremonyverse\.com/)
+  assert.doesNotMatch(contactHtml, /hello@ceremonyverse\.com/)
+
+  const scheduleHtml = renderToStaticMarkup(React.createElement(SchedulePage))
+  assert.match(scheduleHtml, /bhamini@ceremonyverse\.com/)
+  assert.doesNotMatch(scheduleHtml, /hello@ceremonyverse\.com/)
+
+  const realWeddingsHtml = renderToStaticMarkup(React.createElement(RealWeddingsPage))
+  assert.match(realWeddingsHtml, /Three Family Weddings in Mexico/i)
+  assert.doesNotMatch(realWeddingsHtml, /partyslate/i)
+
+  const llmsTxt = readFileSync(path.join(process.cwd(), "public/llms.txt"), "utf8")
+  assert.match(llmsTxt, /bhamini@ceremonyverse\.com/)
+  assert.doesNotMatch(llmsTxt, /hello@ceremonyverse\.com/)
+
+  const generatedTimeline = timelineText(
+    { kind: "hindu", startTime: "16:00", duration: 90, guests: 120 },
+    { names: "Asha & Rohan", weddingDate: "", venue: "Not decided" },
+  )
+  assert.match(generatedTimeline, /bhamini@ceremonyverse\.com/)
+  assert.doesNotMatch(generatedTimeline, /hello@ceremonyverse\.com/)
 
   const checklistTxt = readFileSync(
     path.join(process.cwd(), "public/downloads/ceremonyverse-guest-logistics-gift-checklist.txt"),
@@ -393,6 +558,7 @@ test("public pages, metadata, downloadable materials, and footer use bhamini@cer
   const pdfBytes = readFileSync(
     path.join(process.cwd(), "public/downloads/ceremonyverse-ceremony-toolkit.pdf"),
   )
+  assert.equal(pdfBytes.subarray(0, 5).toString("latin1"), "%PDF-")
   const pdfRaw = pdfBytes.toString("latin1")
   const streamRegex = /stream[\r\n]+([\s\S]*?)[\r\n]*endstream/g
   const decodedStreams: string[] = []
@@ -427,7 +593,8 @@ test("canonical www URLs, robots, sitemap, global service offers, and FAQ markup
   assert.equal(robotsOutput.host, "https://www.ceremonyverse.com")
   assert.ok(
     Array.isArray(robotsOutput.sitemap) &&
-      robotsOutput.sitemap.includes("https://www.ceremonyverse.com/sitemap.xml"),
+      robotsOutput.sitemap.includes("https://www.ceremonyverse.com/sitemap.xml") &&
+      robotsOutput.sitemap.includes("https://www.ceremonyverse.com/sitemap-images.xml"),
   )
 
   const sitemapEntries = sitemap()
@@ -438,9 +605,11 @@ test("canonical www URLs, robots, sitemap, global service offers, and FAQ markup
 
   const businessSchema = buildLocalBusinessSchema() as {
     email: string
+    description: string
     hasOfferCatalog: { itemListElement: Array<{ price?: string; itemOffered?: { name?: string } }> }
   }
   assert.equal(businessSchema.email, "bhamini@ceremonyverse.com")
+  assert.match(businessSchema.description, /family weddings, not client projects/)
   const offers = businessSchema.hasOfferCatalog.itemListElement
   assert.ok(offers.length >= 6)
   assert.ok(offers.some((o) => o.price === "300"))
@@ -453,11 +622,29 @@ test("canonical www URLs, robots, sitemap, global service offers, and FAQ markup
   const faqHtml = renderToStaticMarkup(React.createElement(FaqPage))
   assert.equal([...faqHtml.matchAll(/"@type":"FAQPage"/g)].length, 1)
   assert.match(faqHtml, /When is the \$300 fee credited\?/)
+  const faqJsonMatch = faqHtml.match(/<script id="faq-schema" type="application\/ld\+json">([\s\S]*?)<\/script>/)
+  assert.ok(faqJsonMatch, "/faq/ must emit #faq-schema JSON-LD")
+  const parsedFaq = JSON.parse(faqJsonMatch[1]) as {
+    "@type": string
+    mainEntity: Array<{ "@type": string; name: string; acceptedAnswer: { text: string } }>
+  }
+  assert.equal(parsedFaq["@type"], "FAQPage")
+  assert.ok(parsedFaq.mainEntity.length >= 10)
+  assert.ok(parsedFaq.mainEntity.every((q) => q.name.length > 0 && q.acceptedAnswer.text.length > 0))
 
   const pricingHtml = renderToStaticMarkup(React.createElement(PricingPage))
   assert.equal([...pricingHtml.matchAll(/"@type":"FAQPage"/g)].length, 1)
   assert.match(pricingHtml, /Clear answers before you pay/)
   assert.match(pricingHtml, /Does CeremonyVerse charge a percentage of the outfit price\?/)
+  const pricingFaqMatch = pricingHtml.match(/<script id="schema-faq" type="application\/ld\+json">([\s\S]*?)<\/script>/)
+  assert.ok(pricingFaqMatch, "/pricing/ must emit #schema-faq JSON-LD")
+  const parsedPricingFaq = JSON.parse(pricingFaqMatch[1]) as {
+    "@type": string
+    mainEntity: Array<{ "@type": string; name: string; acceptedAnswer: { text: string } }>
+  }
+  assert.equal(parsedPricingFaq["@type"], "FAQPage")
+  assert.ok(parsedPricingFaq.mainEntity.length >= 5)
+  assert.ok(parsedPricingFaq.mainEntity.every((q) => q.name.length > 0 && q.acceptedAnswer.text.length > 0))
 
   const homeHtml = renderToStaticMarkup(React.createElement(HomeRoute))
   assert.equal(
@@ -467,7 +654,7 @@ test("canonical www URLs, robots, sitemap, global service offers, and FAQ markup
   )
 })
 
-test("calculators render ungated results and optional email breakdown capture", () => {
+test("calculators render ungated results and optional email-only breakdown capture", () => {
   const budgetHtml = renderToStaticMarkup(React.createElement(BudgetTrackerPage))
   assert.match(budgetHtml, /Total budget/)
   assert.match(budgetHtml, /Estimated/)
@@ -476,8 +663,24 @@ test("calculators render ungated results and optional email breakdown capture", 
   assert.match(budgetHtml, /Budget items/)
   assert.match(budgetHtml, /First name \(optional\)/)
   assert.match(budgetHtml, /Email Me My Breakdown/)
+  assert.doesNotMatch(budgetHtml, /<input[^>]*placeholder="First name \(optional\)"[^>]*required/)
 
   const cateringHtml = renderToStaticMarkup(React.createElement(CateringTrackerPage))
   assert.match(cateringHtml, /Your target wedding date/)
   assert.match(cateringHtml, /Pick a date/)
+
+  const baraatHtml = renderToStaticMarkup(React.createElement(BaraatPlannerPage))
+  assert.match(baraatHtml, /Your resort venue checklist/)
+  assert.match(baraatHtml, /Download My Checklist \(\.txt\)/)
+
+  const timelineHtml = renderToStaticMarkup(React.createElement(CeremonyTimelinePage))
+  assert.match(timelineHtml, /Live preview · no email needed/)
+
+  const matcherHtml = renderToStaticMarkup(React.createElement(StrategyMatcherPage))
+  assert.match(matcherHtml, /What are you planning\?/)
+
+  const roomBlockCardHtml = renderToStaticMarkup(React.createElement(RoomBlockLeadCard))
+  assert.match(roomBlockCardHtml, /First name \(optional\)/)
+  assert.doesNotMatch(roomBlockCardHtml, /<input[^>]*type="text"[^>]*required/)
+  assert.match(roomBlockCardHtml, /<input[^>]*type="email"[^>]*required/)
 })

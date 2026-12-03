@@ -15,6 +15,10 @@ const lead = { name: "Test Person", email: "qa@example.com", source: "calculator
 
 type TestEmail = { to: string[]; text: string; html: string }
 
+// NOTE: `withMail` intercepts outbound `fetch` calls to `https://api.resend.com/emails`
+// to verify route status codes, idempotency, and generated plain-text/HTML email bodies
+// locally. It does NOT prove live inbox delivery in production (which requires a real
+// RESEND_API_KEY and verified domain DNS).
 async function withMail(deliver: (payload: TestEmail) => boolean, run: (emails: TestEmail[]) => Promise<void>) {
   const originalFetch = globalThis.fetch
   const keys = ["RESEND_API_KEY", "CEREMONYVERSE_LEAD_FROM_EMAIL", "LEAD_SHEET_WEBHOOK_URL", "FOLLOW_UP_WEBHOOK_URL", "ESCALATION_WEBHOOK_URL"]
@@ -195,6 +199,12 @@ test("strategy-matcher and room-block-tracker emails accept email-only requests 
     assert.ok(roomBlockCustomer)
     assert.ok(roomBlockCustomer.text.includes(CALCULATOR_TOOLKIT_PDF_URL))
     assert.ok(roomBlockCustomer.html.includes(CALCULATOR_TOOLKIT_PDF_URL))
+    for (const customer of [strategyCustomer, roomBlockCustomer]) {
+      assert.match(customer.text, /free 30-minute consultation/i)
+      assert.match(customer.html, /free 30-minute consultation/i)
+      assert.doesNotMatch(customer.text, /15-minute/i)
+      assert.doesNotMatch(customer.html, /15-minute/i)
+    }
     assert.ok(existsSync(path.join(process.cwd(), "public", TOOLKIT_PDF)))
   })
 })

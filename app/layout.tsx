@@ -205,8 +205,8 @@ export default function RootLayout({
         <AcquisitionAttribution />
         {/* Service-area announcement bar — fixed at very top */}
         <div className="cv-announcement-bar">
-          <span className="hidden lg:inline">Founding Families · Ask about planning rates for the first five wedding families</span>
-          <span className="lg:hidden">Ask about Founding Family planning rates</span>
+          <span className="hidden lg:inline">Founding Families Program (5 Couples Only) · Ask about planning rates</span>
+          <span className="lg:hidden">Founding Families · 5 couples only</span>
           <span aria-hidden="true">&nbsp;·&nbsp;</span>
           <Link href="/pricing/#founding-families">Founding Families Details</Link>
         </div>

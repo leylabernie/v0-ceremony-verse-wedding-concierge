@@ -24,14 +24,14 @@ export function SourcingCallout() {
       }}
     >
       <h4 style={{ marginTop: 0, color: "#1a1a1a" }}>
-        Sourcing Your Indian Wedding Wardrobe from Abroad?
+        $799 Guided India Sourcing
       </h4>
       <p style={{ color: "#555" }}>
-        CeremonyVerse helps document measurements, approvals, vendor terms,
-        pre-shipping review options, and delivery responsibilities.
+        Source your wedding wardrobe from abroad with help coordinating measurements,
+        written approvals, vendor terms, and delivery. Products, shipping, and import costs are separate.
       </p>
       <a
-        href="/how-it-works/"
+        href="/pricing/#india-sourcing"
         style={{
           background: "#1a1a1a",
           color: "#fff",
@@ -42,7 +42,7 @@ export function SourcingCallout() {
           fontWeight: "bold",
         }}
       >
-        Explore Sourcing Services &rarr;
+        Explore $799 Guided Sourcing &rarr;
       </a>
     </div>
   );

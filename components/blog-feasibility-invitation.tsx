@@ -42,12 +42,6 @@ export function BlogFeasibilityInvitation({
           {feasibilityCta.label}
         </a>
         <Link
-          href={destinationFeasibilityPlan.href}
-          className="inline-flex rounded-full border border-[#7a6841] bg-white px-5 py-2.5 text-sm font-semibold text-[#7a6841] no-underline"
-        >
-          Explore the $300 Feasibility Plan
-        </Link>
-        <Link
           href={destinationFeasibilityPlan.contactHref}
           className="inline-flex rounded-full border border-[#7a6841] px-5 py-2.5 text-sm font-semibold text-[#7a6841] no-underline"
         >

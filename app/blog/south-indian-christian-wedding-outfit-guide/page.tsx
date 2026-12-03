@@ -176,8 +176,12 @@ export default function SouthIndianChristianWeddingOutfitGuide() {
               CeremonyVerse can help turn a family- and church-approved wardrobe plan into a sourcing brief, vendor
               comparison, measurement record, approval trail, and delivery plan within the selected written scope.
               The family and church remain responsible for cultural and religious decisions, while vendors, carriers,
-              customs authorities, and local tailors control their own work and decisions.
+              customs authorities, and local tailors control their own work and decisions. $799 Guided India Sourcing
+              is a separate service; products, shipping, and import costs are additional.
             </p>
+            <Link href="/pricing/#india-sourcing" className="mt-6 mr-4 inline-flex rounded-full border border-[#7a6841] px-7 py-3 font-semibold text-[#7a6841] no-underline">
+              Explore $799 Guided India Sourcing
+            </Link>
             <Link
               href="/contact/?service=india"
               className="mt-6 inline-flex rounded-full bg-[#7a6841] px-7 py-3 font-semibold text-white no-underline"

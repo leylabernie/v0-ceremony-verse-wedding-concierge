@@ -6,11 +6,48 @@ const read = (path) => readFileSync(new URL(path, import.meta.url), "utf8")
 const homepage = read("../components/pages/home-page.tsx")
 const pricing = read("../app/pricing/page.tsx")
 
-test('homepage labels the three documented weddings and states the on-site scope', () => {
-  assert.match(homepage,/family weddings, not client projects/)
-  for(const venue of ['Hard Rock Hotel Cancún','Generations Riviera Maya','Royalton']) assert.ok(homepage.includes(venue))
-  assert.match(homepage,/contracted local team runs the events/)
-  assert.doesNotMatch(homepage,/trustpilot.com|25%/)
+test("homepage describes the three Mexico family weddings accurately and states the on-site scope", () => {
+  assert.match(homepage, /Mini planned three multi-day family destination weddings in Mexico/)
+  assert.match(homepage, /written satvik &amp; Jain catering confirmations/)
+  for (const venue of ["Hard Rock Hotel Cancún", "Generations Riviera Maya", "Royalton"]) {
+    assert.ok(homepage.includes(venue))
+  }
+  assert.match(homepage, /contracted local team runs the events/)
+  assert.doesNotMatch(homepage, /not client projects|CeremonyVerse is a new company|trustpilot.com|25%/i)
+})
+
+test("homepage makes the free paths, starting offers, credit terms, and first steps visible", () => {
+  assert.match(homepage, /Gujarati &amp; Hindu Destination Weddings—Without Resort Contract Traps or Catering Guesswork\./)
+  assert.match(homepage, /Book Free 30-Minute Consultation/)
+  assert.match(homepage, /Try Free Budget Tracker/)
+  assert.ok(homepage.indexOf("Try Free Budget Tracker") < homepage.indexOf("Mini planned three multi-day family destination weddings"))
+  assert.match(homepage, /href="\/planning-tools\/budget-tracker\/"/)
+  assert.match(homepage, /Founding Families Program \(5 Couples Only\)/)
+  assert.match(homepage, /\$799 Guided India Sourcing/)
+  assert.match(homepage, /href="\/pricing\/#india-sourcing"/)
+  assert.match(homepage, /within 30 days of written plan delivery/)
+  assert.match(homepage, /What Happens in Your First 48 Hours/)
+  assert.match(homepage, /1\. Confirm your scope\./)
+  assert.match(homepage, /2\. Share what you have\./)
+  assert.match(homepage, /3\. Prepare for your working session\./)
+  assert.match(homepage, /session and delivery dates are confirmed in your written scope/)
+  assert.doesNotMatch(homepage, /scheduled within 48 hours|Primary paid wedge/i)
+})
+
+test("global layout highlights the five-couple program and retains the assistant mount", () => {
+  const layout = read("../app/layout.tsx")
+  assert.match(layout, /Founding Families Program \(5 Couples Only\)/)
+  assert.match(layout, /Founding Families · 5 couples only/)
+  assert.match(layout, /<MinisAssistantWidget\s*\/>/)
+})
+
+test("about pages identify the experience as family weddings without repetitive disclaimers", () => {
+  for (const file of ["../app/about/page.tsx", "../app/about/mini/page.tsx"]) {
+    const text = read(file)
+    assert.match(text, /family (?:destination )?weddings|family celebrations/i, file)
+    assert.match(text, /written satvik and Jain catering confirmations/i, file)
+    assert.doesNotMatch(text, /not (?:CeremonyVerse )?client (?:projects|engagements|portfolio)|not a client project|I do not present them as a portfolio|CeremonyVerse is a new company/i, file)
+  }
 })
 test("the pricing page offers a concise decision guide without removing written-scope boundaries", () => {
   assert.ok(pricing.indexOf("{tiers.map") < pricing.indexOf("{planningDecisionRoutes.map"))

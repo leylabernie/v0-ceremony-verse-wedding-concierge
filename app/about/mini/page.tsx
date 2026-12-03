@@ -53,7 +53,7 @@ export default function AboutMiniPage() {
               I&rsquo;m Mini. I plan Gujarati and Hindu destination weddings — and I write every guide on this site myself.
             </h1>
             <p className="mt-6 text-lg leading-8 text-white/80">
-              My full name is Bhamini, but every family I work with calls me Mini. I live in Philadelphia and I have spent the last several years on the family side of three multi-day Indian destination weddings in Mexico. Those weekends are why CeremonyVerse exists.
+              My full name is Bhamini, but every family I work with calls me Mini. I live in Philadelphia, and I planned three multi-day family destination weddings in Mexico. Those weekends are why CeremonyVerse exists.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
@@ -82,7 +82,7 @@ export default function AboutMiniPage() {
               />
             </div>
             <p className="mt-3 text-center text-xs text-white/60">
-              Family wedding in Mexico · shared as background, not a CeremonyVerse client event
+              Mini at a family wedding in Mexico
             </p>
           </div>
         </div>
@@ -103,13 +103,13 @@ export default function AboutMiniPage() {
               The first time I stood in a resort ballroom in Canc&uacute;n trying to explain what a Gujarati four-day wedding actually looks like, I realized the gap between what families imagine and what a resort contract assumes is enormous. The resort team was kind and professional. They had done hundreds of weddings. But they had not done many where the Mehndi runs past midnight, where the Haldi needs a separate outdoor space because turmeric stains everything, where 150 guests arrive from three different airports across two days, and where the baraat needs a horse, a DJ who knows Garba, and a clear path from the lobby to the mandap that doesn&rsquo;t trip over the breakfast buffet.
             </p>
             <p>
-              That was our family&rsquo;s wedding at the Hard Rock Hotel Canc&uacute;n in 2019. Roughly 150 guests. Four days of events. I was on the family side, not the planner side — but I was the person everyone in our family called when something was unclear. The aunties called me. The resort concierge called me. My son called me. The decorator called me. By the end of that weekend, I had a notebook full of questions I wished I had asked before signing.
+              That was our family&rsquo;s wedding at the Hard Rock Hotel Canc&uacute;n in 2019. Roughly 150 guests. Four days of events. I was the person everyone in our family called when something was unclear. The aunties called me. The resort concierge called me. My son called me. The decorator called me. By the end of that weekend, I had a notebook full of questions I wished I had asked before signing.
             </p>
             <p>
               The second family wedding was at Generations Riviera Maya in February 2023 — about 130 guests, and a very different set of problems. The resort layout was gorgeous but the rooms were spread across multiple buildings, which made guest logistics harder than the brochure suggested. The third was at a Royalton resort in Mexico in 2024, around 80 guests, smaller and more intimate, but with its own surprises around outside-vendor fees we didn&rsquo;t catch until the final invoice.
             </p>
             <p>
-              I want to be clear about something important: those three weddings were family celebrations, not CeremonyVerse client projects. I share them honestly as background. They are the reason I built a service that organizes the questions, the approvals, the cost items, and the family-side responsibilities that I had to figure out on the fly. I do not present them as a portfolio. When CeremonyVerse has a real client who agrees to be featured, that case study will be labelled as such with their written permission.
+              Across those family celebrations, I learned to secure written satvik and Jain catering confirmations and to make the important details clear before the wedding week. That firsthand experience inspired CeremonyVerse: a service that organizes the questions, approvals, cost items, and family-side responsibilities I once had to figure out on the fly.
             </p>
           </div>
         </article>
@@ -152,8 +152,8 @@ export default function AboutMiniPage() {
           <div className="mt-12 grid gap-6 md:grid-cols-3">
             {[
               {
-                title: "I will not fabricate testimonials",
-                body: "If I have not worked with a client who has agreed in writing to be featured, I will say so. The three family weddings on /real-weddings/ are family events, not client projects. When I have a real client case study, it will appear with their permission and be labelled as such.",
+                title: "I will share stories honestly",
+                body: "I share my family celebrations with their proper context. Any client story featured by CeremonyVerse will be shared with that family's written permission and clearly labelled.",
               },
               {
                 title: "I will not promise savings or fit",

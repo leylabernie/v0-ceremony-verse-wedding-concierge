@@ -533,7 +533,7 @@ export default function HowToBuyBridalLehengaIndiaToUsaPage() {
             Book a free 30-minute consultation with CeremonyVerse. We&apos;ll
             review your wedding timeline, budget, and design references — and
             tell you honestly what&apos;s achievable sourcing from India to your
-            US door.
+            US door. <Link href="/pricing/#india-sourcing" className="font-semibold underline underline-offset-4">$799 Guided India Sourcing</Link> helps coordinate selections and orders; products, shipping, and import costs are separate.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link
