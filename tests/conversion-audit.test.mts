@@ -34,17 +34,18 @@ test("schedule embeds the supplied Google appointment calendar by default with c
   for (const fallback of ["tel:+12153419990", "mailto:bhamini@ceremonyverse.com", "https://wa.me/12153419990"]) assert.ok(html.includes(fallback))
 })
 
-test("brief preview displays deliverables and credit terms without fabricating checkout", () => {
+test("brief preview displays deliverables, credit terms, and first-party checkout", () => {
   const previous = process.env.NEXT_PUBLIC_STRIPE_FEASIBILITY_URL
   try {
     delete process.env.NEXT_PUBLIC_STRIPE_FEASIBILITY_URL
     const html = renderToStaticMarkup(React.createElement(FeasibilityBriefPreview))
     for (const phrase of ["event-budget comparison", "red-flag checklist", "Room-block exposure", "30-day planning credit", "non-refundable once work begins"]) assert.ok(html.includes(phrase))
-    assert.doesNotMatch(html, /Book &amp; Pay/)
+    assert.match(html, /href="\/api\/checkout\?offer=f300&amp;from=feasibility-plan"/)
+    assert.match(html, /Continue to secure \$300 checkout/)
     process.env.NEXT_PUBLIC_STRIPE_FEASIBILITY_URL = "https://buy.stripe.com/test_fixture"
     const configured = renderToStaticMarkup(React.createElement(FeasibilityBriefPreview))
     assert.match(configured, /href="https:\/\/buy.stripe.com\/test_fixture"/)
-    assert.match(configured, /Book &amp; Pay \$300/)
+    assert.match(configured, /Continue to secure \$300 checkout/)
   } finally {
     if (previous === undefined) delete process.env.NEXT_PUBLIC_STRIPE_FEASIBILITY_URL
     else process.env.NEXT_PUBLIC_STRIPE_FEASIBILITY_URL = previous

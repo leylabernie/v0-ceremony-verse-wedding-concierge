@@ -15,6 +15,7 @@ import {
   destinationFeasibilityCredit,
   destinationFeasibilityPlan,
 } from "@/lib/destination-feasibility-plan"
+import { buildCheckoutHref } from "@/lib/checkout-links"
 
 // Design: Editorial Proof, Not Pageantry. Keep the established high-clarity pricing
 // system, while translating each scope choice into the calm and presence a bride values.
@@ -111,7 +112,7 @@ const faqItems = [
   {
     question: "Can I start with a free consultation?",
     answer:
-      "Yes. Your first 30-minute introductory consultation on Google Calendar is free and does not require a contract or payment. The $300 Destination Wedding Feasibility & Action Plan and all planning or sourcing packages are separate paid services. Paid work begins only after you select a scope and approve its written terms, at which point Mini shares direct payment instructions (including Venmo).",
+      "Yes. Your first 30-minute introductory consultation on Google Calendar is free and does not require a contract or payment. The $300 Destination Wedding Feasibility & Action Plan and all planning or sourcing packages are separate paid services. Paid work begins only after you select a scope, approve its written terms, and complete the corresponding secure checkout."
   },
   {
     question: "Is the $300 plan fee credited if I continue with CeremonyVerse planning?",
@@ -333,10 +334,10 @@ export default function PricingPage() {
                 </ul>
 
                 <Link
-                  href="/schedule/?from=pricing"
+                  href={tier.name === "Guided Sourcing" ? buildCheckoutHref("f799", "pricing-guided-sourcing") : "/schedule/?from=pricing-full-bridal-concierge"}
                   className="inline-flex items-center justify-center rounded-full bg-[#7a6841] px-6 py-3.5 text-sm font-semibold text-white"
                 >
-                  Discuss This Tier
+                  {tier.name === "Guided Sourcing" ? "Get Guided India Sourcing — $799" : "Discuss Full Bridal Concierge — $2,499"}
                 </Link>
               </article>
             ))}

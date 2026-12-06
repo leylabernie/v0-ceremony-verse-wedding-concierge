@@ -102,7 +102,8 @@ test("guided assistant answers all 4 core questions deterministically", () => {
   assert.equal(feasibilityRes.topicId, "feasibility-plan");
   assert.match(feasibilityRes.reply, /\$300/);
   assert.match(feasibilityRes.reply, /Feasibility & Action Plan/);
-  assert.match(feasibilityRes.reply, /Venmo/i);
+  assert.match(feasibilityRes.reply, /securely/i);
+  assert.doesNotMatch(feasibilityRes.reply, /Venmo/i);
   assert.match(feasibilityRes.reply, /scope/i);
   assert.match(feasibilityRes.reply, /30 days/i);
 
@@ -182,7 +183,8 @@ test("POST /api/chat switches to guided assistant when API keys are missing or u
     assert.equal(missingKeyData.mode, "guided");
     assert.equal(missingKeyData.topicId, "feasibility-plan");
     assert.match(missingKeyData.reply, /\$300/);
-    assert.match(missingKeyData.reply, /Venmo/i);
+    assert.match(missingKeyData.reply, /securely/i);
+    assert.doesNotMatch(missingKeyData.reply, /Venmo/i);
     assert.equal(missingKeyData.actions.length, 3);
     assert.equal(missingKeyData.quickReplies.length, 4);
 
@@ -204,9 +206,9 @@ test("POST /api/chat switches to guided assistant when API keys are missing or u
       },
       {
         status: 402,
-        prompt: "$300 Feasibility & Action Plan (Venmo)",
+        prompt: "$300 Feasibility & Action Plan (secure checkout)",
         expectedTopic: "feasibility-plan",
-        expectedPattern: /\$300.*Venmo/s,
+        expectedPattern: /\$300.*securely/s,
       },
       {
         status: 429,

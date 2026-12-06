@@ -138,7 +138,7 @@ export default function DestinationWeddingFeasibilityPlanPage() {
           <ol className="mt-12 grid gap-5 md:grid-cols-3">
             {[
               ["01", "Free 30-minute consultation", "Book on Mini's Google Calendar with no registration required. We listen first, understand what help you need, and identify which facts or documents are needed. The call is introductory and is not the paid written plan."],
-              ["02", "$300 working plan", "After you approve the written scope, Mini shares direct payment details (including Venmo for interested clients), reviews your numbers and current information, holds the working session, and prepares the action brief."],
+              ["02", "$300 working plan", "After secure payment and confirmation of the written scope, Mini reviews your numbers and current information, holds the working session, and prepares the action brief."],
               ["03", "Choose your next step", "Use the plan on its own, revise the wedding assumptions, or sign a CeremonyVerse destination-planning contract within 30 days after plan delivery and receive the full $300 credit toward your CeremonyVerse planning service fee."],
             ].map(([number, title, text]) => (
               <li key={number} className="rounded-2xl border border-[#e6dfd5] bg-[#faf8f5] p-7">
@@ -179,8 +179,7 @@ export default function DestinationWeddingFeasibilityPlanPage() {
               ))}
             </ul>
             <p className="mt-7 text-sm leading-6 !text-white/65">
-              Delivery timing, documents to be reviewed, payment instructions (including Venmo once the scope is agreed), and any project-specific limits are
-              confirmed in writing before payment.
+              Delivery timing, documents to be reviewed, and any project-specific limits are confirmed in writing before payment.
             </p>
           </article>
         </div>

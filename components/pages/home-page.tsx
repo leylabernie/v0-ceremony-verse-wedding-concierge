@@ -15,22 +15,22 @@ const calculatorTools = [
     cta: "Calculate My Budget",
   },
   {
-    title: "Resort Proposal Calculator",
-    description: "Compare two written proposals across known costs, room-block exposure, cultural needs, and unclear terms.",
-    href: "/planning-tools/",
-    cta: "Compare Two Resorts",
+    title: "Resort Strategy Matcher",
+    description: "Share your guest count, elder-mobility needs, cultural events, and dietary requirements for a personalized resort-planning starting point.",
+    href: "/planning-tools/strategy-matcher/",
+    cta: "Build My Resort Strategy",
   },
   {
-    title: "Guest & VIP Cost Calculator",
-    description: "Estimate family-paid rooms, flights, transfers, welcome items, and the guest-support total.",
+    title: "Guest List Manager",
+    description: "Track households, family sides, RSVP status, party size, and event-by-event invitations in your browser.",
     href: "/planning-tools/guest-list/",
-    cta: "Calculate Guest Costs",
+    cta: "Manage My Guest List",
   },
   {
-    title: "Shipping & Customs Calculator",
-    description: "Estimate the USD landed cost of India-sourced items for delivery across the United States or Canada.",
-    href: "/planning-tools/",
-    cta: "Calculate Landed Cost",
+    title: "India Shipping & Customs Guide",
+    description: "Review practical U.S. and Canada shipping, customs, and duties considerations for wedding outfits sourced from India.",
+    href: "/blog/shipping-indian-wedding-outfits-usa-customs-duties/",
+    cta: "Read the Shipping Guide",
   },
 ]
 
@@ -126,6 +126,21 @@ const faqs = [
     question: "Are the photos on this site from real CeremonyVerse weddings?",
     answer:
       "Event photography shows Mini's family destination wedding in Mexico — the wedding that inspired CeremonyVerse. Founding Family celebrations may be featured with each family's written permission.",
+  },
+  {
+    question: "Can a resort accommodate Jain or satvik catering?",
+    answer:
+      "It depends on the resort kitchen and its written policies. Ask for dish-by-dish confirmation of Jain requirements (including no root vegetables), satvik requirements (including no onion or garlic), cookware and cross-contact handling, and who is responsible for preparing and serving the meals before signing.",
+  },
+  {
+    question: "What is a sample budget for a 100–150 guest destination wedding?",
+    answer:
+      "CeremonyVerse's illustrative sample budgets are $66,700 for 100 guests and $81,075 for 150 guests, including a 15% reserve. They are planning examples, not resort quotes or guarantees; current dates, resort terms, events, travel, and guest-payment assumptions change the actual total.",
+  },
+  {
+    question: "Can we hold a Havan with an open flame at the resort?",
+    answer:
+      "Do not assume an open-flame Havan is permitted. Get the resort's written approval for the exact flame or fire-pit format, location, officiant or vendor, safety requirements, permits, weather backup, and any fees before booking or promising the ceremony to guests.",
   },
 ]
 
