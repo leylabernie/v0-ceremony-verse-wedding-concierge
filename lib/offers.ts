@@ -1,3 +1,5 @@
+export const PAYMENT_ENTITY = "Glamour Retail & Events"
+
 export const OFFERS = {
   f300: {
     id: "f300",

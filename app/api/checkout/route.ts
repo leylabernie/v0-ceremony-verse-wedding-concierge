@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server"
 import Stripe from "stripe"
-import { OFFERS, isOfferId } from "@/lib/offers"
+import { OFFERS, PAYMENT_ENTITY, isOfferId } from "@/lib/offers"
 
 export const runtime = "nodejs"
 export const dynamic = "force-dynamic"
@@ -88,7 +88,7 @@ export async function GET(request: NextRequest) {
   const metadata = {
     offer: offer.id,
     from,
-    legal_entity: "Glamor Retail and Events",
+    legal_entity: PAYMENT_ENTITY,
   }
   const params: Stripe.Checkout.SessionCreateParams = {
     mode: "payment",
