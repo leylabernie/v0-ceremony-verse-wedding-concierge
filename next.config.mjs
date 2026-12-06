@@ -7,6 +7,9 @@ const nextConfig = {
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
   },
   trailingSlash: true,
+  // Let proxy.ts canonicalize page URLs while keeping webhook/API request paths
+  // directly addressable (Stripe does not need an HTTP redirect to a slash URL).
+  skipTrailingSlashRedirect: true,
   async redirects() {
     return [
       // Requested canonical consolidations; destinations use the trailing-slash form.

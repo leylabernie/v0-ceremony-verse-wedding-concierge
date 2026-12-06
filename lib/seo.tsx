@@ -571,7 +571,7 @@ export function buildLocalBusinessSchema(): object {
       "Punta Cana, Dominican Republic",
     ]),
     knowsAbout: ORGANIZATION_KNOWS_ABOUT,
-    priceRange: "$300 feasibility plan; planning services from $4,000 USD",
+    priceRange: "$300 - $8,000+ USD",
     sameAs: [
       "https://wa.me/12153419990",
       "https://www.instagram.com/ceremonyverseweddings/",

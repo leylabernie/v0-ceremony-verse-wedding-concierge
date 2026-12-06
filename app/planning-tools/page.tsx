@@ -140,7 +140,7 @@ export default function PlanningToolsPage() {
               <h2 className="mt-2 font-serif text-3xl font-semibold sm:text-4xl">Tools you can use right now</h2>
             </div>
           </div>
-          <div className="grid gap-8 md:grid-cols-2 xl:grid-cols-3">
+          <div className="cv-grid-orphan-fix grid gap-8 md:grid-cols-2 xl:grid-cols-3">
             {tools.map((tool) => (
               <article key={tool.href} className="group flex flex-col overflow-hidden rounded-2xl border border-[#e6dfd5] bg-white shadow-sm transition hover:shadow-md">
                 <div className="relative aspect-[4/3] overflow-hidden bg-[#efe7dc]">

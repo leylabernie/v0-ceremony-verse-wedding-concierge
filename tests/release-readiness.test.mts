@@ -46,10 +46,7 @@ const StrategyMatcherPage =
 const RealWeddingsPage =
   (RealWeddingsPageMod as { default?: typeof RealWeddingsPageMod }).default ??
   RealWeddingsPageMod
-import {
-  BLOG_FEASIBILITY_CREDIT_STATEMENT,
-  BlogFeasibilityInvitation,
-} from "../components/blog-feasibility-invitation"
+import { BLOG_FEASIBILITY_CREDIT_STATEMENT } from "../components/blog-feasibility-invitation"
 import { EditorialGuide } from "../components/editorial-guide"
 import { FeasibilityBriefPreview } from "../components/feasibility-brief-preview"
 import { GlobalFooter } from "../components/global-footer"
@@ -75,118 +72,39 @@ import {
   SITE_URL,
 } from "../lib/seo"
 
-test("$300 feasibility CTA falls back to /pricing/ when no Stripe URL is configured (unset, empty, or whitespace)", () => {
-  const previous = process.env.NEXT_PUBLIC_STRIPE_FEASIBILITY_URL
-  try {
-    for (const candidate of [undefined, "", "   ", "\n\t "]) {
-      if (candidate === undefined) delete process.env.NEXT_PUBLIC_STRIPE_FEASIBILITY_URL
-      else process.env.NEXT_PUBLIC_STRIPE_FEASIBILITY_URL = candidate
-
-      const cta = getFeasibilityPlanCta(candidate)
-      assert.equal(cta.configured, false)
-      assert.equal(cta.href, "/pricing/")
-      assert.equal(cta.external, false)
-      assert.equal(cta.label, "Review $300 Feasibility Plan & Pricing")
-
-      const envCta = getFeasibilityPlanCta()
-      assert.equal(envCta.configured, false)
-      assert.equal(envCta.href, "/pricing/")
-
-      const contactHtml = renderToStaticMarkup(React.createElement(ContactPage))
-      assert.match(contactHtml, /href="\/pricing\/"/)
-      assert.match(contactHtml, /Review \$300 Feasibility Plan &amp; Pricing/)
-      assert.match(contactHtml, /Venmo/i)
-      assert.doesNotMatch(contactHtml, /Book the \$300 Feasibility &amp; Action Plan/)
-      assert.doesNotMatch(contactHtml, /Book &amp; Pay/i)
-      assert.doesNotMatch(contactHtml, /checkout\.stripe|buy\.stripe/i)
-      assert.doesNotMatch(contactHtml, /venmo\.com/i)
-
-      const feasibilityPageHtml = renderToStaticMarkup(
-        React.createElement(DestinationWeddingFeasibilityPlanPage),
-      )
-      assert.match(feasibilityPageHtml, /href="\/pricing\/"/)
-      assert.match(feasibilityPageHtml, /Review \$300 Feasibility Plan &amp; Pricing/)
-      assert.match(feasibilityPageHtml, /No online checkout is currently offered here\./)
-      assert.match(feasibilityPageHtml, /Venmo/i)
-      assert.doesNotMatch(feasibilityPageHtml, /Book &amp; Pay/i)
-      assert.doesNotMatch(feasibilityPageHtml, /checkout\.stripe|buy\.stripe/i)
-      assert.doesNotMatch(feasibilityPageHtml, /venmo\.com/i)
-
-      const briefPreviewHtml = renderToStaticMarkup(
-        React.createElement(FeasibilityBriefPreview),
-      )
-      assert.match(briefPreviewHtml, /No online checkout is currently offered here\./)
-      assert.doesNotMatch(briefPreviewHtml, /Book &amp; Pay/i)
-
-      const blogInviteHtml = renderToStaticMarkup(
-        React.createElement(BlogFeasibilityInvitation),
-      )
-      assert.match(blogInviteHtml, /href="\/pricing\/"/)
-      assert.match(blogInviteHtml, /Review \$300 Feasibility Plan &amp; Pricing/)
-      assert.doesNotMatch(blogInviteHtml, /Book the \$300 Feasibility &amp; Action Plan/)
-      assert.doesNotMatch(blogInviteHtml, /Book &amp; Pay/i)
-    }
-
-    for (const blankProp of ["", "   ", "\n\t "]) {
-      const contactBlankHtml = renderToStaticMarkup(
-        React.createElement(ContactPage, { stripeFeasibilityUrl: blankProp }),
-      )
-      assert.match(contactBlankHtml, /href="\/pricing\/"/)
-      assert.match(contactBlankHtml, /Review \$300 Feasibility Plan &amp; Pricing/)
-      assert.doesNotMatch(contactBlankHtml, /Book the \$300 Feasibility &amp; Action Plan/)
-      assert.doesNotMatch(contactBlankHtml, /Book &amp; Pay/i)
-    }
-  } finally {
-    if (previous === undefined) delete process.env.NEXT_PUBLIC_STRIPE_FEASIBILITY_URL
-    else process.env.NEXT_PUBLIC_STRIPE_FEASIBILITY_URL = previous
+test("$300 feasibility CTAs route to first-party Stripe Checkout by default and honor configured payment links", () => {
+  const previous = {
+    legacy: process.env.NEXT_PUBLIC_STRIPE_FEASIBILITY_URL,
+    f300: process.env.NEXT_PUBLIC_CHECKOUT_F300_URL,
   }
-})
-
-test("$300 feasibility CTA overrides /pricing/ when a Stripe URL is configured via env or prop", () => {
-  const previous = process.env.NEXT_PUBLIC_STRIPE_FEASIBILITY_URL
-  const fixtureUrl = "https://checkout.stripe.test/c/pay/cs_test_feasibility_fixture"
   try {
-    process.env.NEXT_PUBLIC_STRIPE_FEASIBILITY_URL = `  ${fixtureUrl}  `
-    const configuredCta = getFeasibilityPlanCta()
-    assert.equal(configuredCta.configured, true)
-    assert.equal(configuredCta.href, fixtureUrl)
-    assert.equal(configuredCta.external, true)
-    assert.equal(configuredCta.label, "Book the $300 Feasibility & Action Plan")
+    delete process.env.NEXT_PUBLIC_STRIPE_FEASIBILITY_URL
+    delete process.env.NEXT_PUBLIC_CHECKOUT_F300_URL
+    const cta = getFeasibilityPlanCta()
+    assert.equal(cta.href, "/api/checkout?offer=f300&from=feasibility-plan")
+    assert.equal(cta.external, false)
+    assert.match(cta.label, /secure \$300 checkout/i)
 
-    const relativeOverride = getFeasibilityPlanCta("/pricing/?plan=feasibility")
-    assert.equal(relativeOverride.configured, true)
-    assert.equal(relativeOverride.href, "/pricing/?plan=feasibility")
-    assert.equal(relativeOverride.external, false)
+    const feasibilityPageHtml = renderToStaticMarkup(React.createElement(DestinationWeddingFeasibilityPlanPage))
+    assert.match(feasibilityPageHtml, /href="\/api\/checkout\?offer=f300&amp;from=feasibility-plan"/)
+    assert.match(feasibilityPageHtml, /Continue to secure \$300 checkout/)
+    assert.doesNotMatch(feasibilityPageHtml, /Venmo|No online checkout is currently offered here/)
 
-    const contactHtml = renderToStaticMarkup(React.createElement(ContactPage))
-    assert.ok(contactHtml.includes(`href="${fixtureUrl}"`))
-    assert.match(contactHtml, /Book the \$300 Feasibility &amp; Action Plan/)
+    const briefPreviewHtml = renderToStaticMarkup(React.createElement(FeasibilityBriefPreview))
+    assert.match(briefPreviewHtml, /href="\/api\/checkout\?offer=f300&amp;from=feasibility-plan"/)
+    assert.match(briefPreviewHtml, /Continue to secure \$300 checkout/)
 
-    const propFixtureUrl = "https://checkout.stripe.test/c/pay/cs_test_prop_override"
-    const contactPropHtml = renderToStaticMarkup(
-      React.createElement(ContactPage, { stripeFeasibilityUrl: propFixtureUrl }),
-    )
-    assert.ok(contactPropHtml.includes(`href="${propFixtureUrl}"`))
-
-    const feasibilityPageHtml = renderToStaticMarkup(
-      React.createElement(DestinationWeddingFeasibilityPlanPage),
-    )
-    assert.ok(feasibilityPageHtml.includes(`href="${fixtureUrl}"`))
-    assert.match(feasibilityPageHtml, /Book the \$300 Feasibility &amp; Action Plan/)
-
-    const briefPreviewHtml = renderToStaticMarkup(
-      React.createElement(FeasibilityBriefPreview),
-    )
-    assert.ok(briefPreviewHtml.includes(`href="${fixtureUrl}"`))
-
-    const blogInviteHtml = renderToStaticMarkup(
-      React.createElement(BlogFeasibilityInvitation),
-    )
-    assert.ok(blogInviteHtml.includes(`href="${fixtureUrl}"`))
-    assert.match(blogInviteHtml, /Book the \$300 Feasibility &amp; Action Plan/)
+    const fixtureUrl = "https://checkout.stripe.test/c/pay/cs_test_feasibility_fixture"
+    process.env.NEXT_PUBLIC_CHECKOUT_F300_URL = fixtureUrl
+    const configured = getFeasibilityPlanCta()
+    assert.equal(configured.href, fixtureUrl)
+    assert.equal(configured.external, true)
+    assert.equal(configured.configured, true)
   } finally {
-    if (previous === undefined) delete process.env.NEXT_PUBLIC_STRIPE_FEASIBILITY_URL
-    else process.env.NEXT_PUBLIC_STRIPE_FEASIBILITY_URL = previous
+    if (previous.legacy === undefined) delete process.env.NEXT_PUBLIC_STRIPE_FEASIBILITY_URL
+    else process.env.NEXT_PUBLIC_STRIPE_FEASIBILITY_URL = previous.legacy
+    if (previous.f300 === undefined) delete process.env.NEXT_PUBLIC_CHECKOUT_F300_URL
+    else process.env.NEXT_PUBLIC_CHECKOUT_F300_URL = previous.f300
   }
 })
 
@@ -334,7 +252,7 @@ test("each blog post renders exactly one $300 invitation after its second H2 (in
     // Include the actual route layout: shared blocks can otherwise add a
     // second plan CTA outside the post component itself.
     const html = renderToStaticMarkup(
-      React.createElement(BlogLayout, { children: React.createElement(Component) }),
+      React.createElement(BlogLayout, null, React.createElement(Component)),
     )
 
     const inviteMatches = [...html.matchAll(/<aside\b[^>]*data-feasibility-invitation="true"[\s\S]*?<\/aside>/g)]
@@ -349,7 +267,7 @@ test("each blog post renders exactly one $300 invitation after its second H2 (in
 
     assert.equal(inviteMatches.length, 1, `${relPath} must render exactly 1 $300 invitation`)
     const paidActionLinks = [...html.matchAll(/<a\b[^>]*>([\s\S]*?)<\/a>/g)].filter(
-      (match) => /\$300/.test(match[1]) && /feasibility|action plan/i.test(match[1]),
+      (match) => /\$300/.test(match[1]) && /feasibility|action plan|checkout/i.test(match[1]),
     )
     assert.equal(paidActionLinks.length, 1, `${relPath} must have exactly one $300 feasibility action link`)
     assert.ok(

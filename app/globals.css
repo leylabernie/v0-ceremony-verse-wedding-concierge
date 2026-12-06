@@ -210,6 +210,13 @@
   }
 }
 
+/* Center a lone final tool card in the three-column desktop tool catalog. */
+@media (min-width: 1280px) {
+  .cv-grid-orphan-fix > :last-child:nth-child(3n + 1) {
+    grid-column: 2;
+  }
+}
+
 /* Shared Mexico package heading. Apply this class directly in every package
    view so typography does not depend on a card's Tailwind utility string. */
 .cv-package-title {

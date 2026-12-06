@@ -19,10 +19,10 @@ export function FeasibilityBriefPreview() {
         </ol>
         <div className="mt-6 rounded-2xl border border-[#d9cfbf] bg-white p-7"><h3 className="font-serif text-2xl">Your 30-day planning credit</h3><p className="mt-3 leading-7">{destinationFeasibilityCredit}</p></div>
         <div className="mt-7 flex flex-wrap gap-5">
-          {checkout.configured && <a href={checkout.href} {...(checkout.external ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="rounded-full bg-[#7a6841] px-7 py-4 font-semibold text-white">Book &amp; Pay $300</a>}
+          <a href={checkout.href} {...(checkout.external ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="rounded-full bg-[#7a6841] px-7 py-4 font-semibold text-white">{checkout.label}</a>
           <Link href="/schedule/?from=action-brief-preview" className="rounded-full border border-[#7a6841] px-7 py-4 font-semibold">Book a free consultation</Link>
         </div>
-        {!checkout.configured && <p className="mt-4 text-sm leading-6">Payment instructions are shared after the written scope is agreed. No online checkout is currently offered here.</p>}
+        <p className="mt-4 text-sm leading-6">{checkout.note} If production checkout is not configured, you will be directed to Mini’s scheduling page instead.</p>
       </div>
     </section>
   )
