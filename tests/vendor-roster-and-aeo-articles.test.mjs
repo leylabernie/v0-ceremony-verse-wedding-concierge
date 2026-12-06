@@ -51,7 +51,7 @@ test("the catering article answers the outside-chef question with the three docu
 
 test("the catering article cross-links the hidden-fees article and the Mexico planning guide", () => {
   assert.match(cateringArticle, /href="\/blog\/hidden-resort-fees-4-day-indian-wedding-cancun\/"/)
-  assert.match(cateringArticle, /href="\/blog\/how-to-plan-gujarati-hindu-destination-wedding-mexico\/"/)
+  assert.match(cateringArticle, /href="\/gujarati-destination-wedding-mexico\/#gujarati-planning-guide"/)
   assert.match(cateringArticle, /href="\/how-it-works\/"/)
 })
 

@@ -10,7 +10,8 @@ const llms = read("../public/llms.txt")
 const seoHelpers = read("../lib/seo.tsx")
 const footer = read("../components/global-footer.tsx")
 const planningArticle = read("../app/blog/how-to-plan-gujarati-hindu-destination-wedding-mexico/page.tsx")
-const outfitsPage = read("../app/gujarati-wedding-outfits-usa/page.tsx")
+const outfitsPage = read("../app/blog/gujarati-wedding-outfit-guide/page.tsx")
+const planningGuide = read("../components/gujarati-mexico-planning-guide.tsx")
 
 test("the Gujarati Mexico landing page retains its focused metadata and answer-engine markup", () => {
   assert.match(landingPage, /title: "Gujarati Destination Wedding Planning in Mexico"/)
@@ -49,22 +50,21 @@ test("the new page is discoverable from the sitemap and the AI-readable service 
 })
 
 
-test("the materially updated source article has an accurate sitemap timestamp", () => {
-  assert.match(
-    sitemap,
-    /path: "\/blog\/how-to-plan-gujarati-hindu-destination-wedding-mexico\/", changeFrequency: "monthly", priority: 0\.8, lastModified: new Date\("2026-08-21T10:16:00-04:00"\)/,
-  )
+test("the consolidated guide is indexed at the landing page, not the retired article URL", () => {
+  assert.doesNotMatch(sitemap, /path: "\/blog\/how-to-plan-gujarati-hindu-destination-wedding-mexico\/"/)
   assert.match(sitemap, /path: "\/gujarati-destination-wedding-mexico\/", changeFrequency: "monthly", priority: 0\.95/)
+  assert.match(landingPage, /id="gujarati-planning-guide"/)
+  assert.match(landingPage, /Guide updated August 21, 2026/)
+  assert.match(landingPage, /<GujaratiMexicoPlanningGuide embedded \/>/)
 })
 
-test("indexed Gujarati resources provide contextual inbound paths to the landing page", () => {
+test("the consolidated guide keeps its source-date context and live inbound paths", () => {
   const target = /href="\/gujarati-destination-wedding-mexico\/"/
-
-  assert.match(planningArticle, target)
-  assert.match(planningArticle, /Gujarati wedding in Mexico planning guide/)
+  assert.match(planningGuide, target)
+  assert.match(planningGuide, /Gujarati wedding in Mexico planning guide/)
   assert.match(planningArticle, /modifiedTime: lastModified/)
   assert.match(planningArticle, /dateModified: lastModified/)
-  assert.match(planningArticle, /Updated August 21, 2026/)
+  assert.match(planningGuide, /Government of Mexico entry guidance/)
   assert.match(outfitsPage, target)
   assert.match(outfitsPage, /Planning a destination celebration in Mexico\?/)
 })

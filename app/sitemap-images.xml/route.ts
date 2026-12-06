@@ -116,30 +116,8 @@ const imageSitemapEntries: ImageEntry[] = [
     ],
   },
   {
-    url: `${baseUrl}/buy-bridal-lehenga-from-india-usa/`,
-    images: [
-      { src: '/images/hero-lehenga.webp', title: 'Custom Indian bridal lehenga sourced for USA brides' },
-      { src: '/images/bridal-hero.webp', title: 'Traditional bridal lehenga craftsmanship' },
-      { src: '/images/services-bridal-gold.webp', title: 'Gold embroidered bridal lehenga sourced from India' },
-    ],
-  },
-  {
-    url: `${baseUrl}/services/bridal-lehengas/`,
-    images: [
-      { src: '/images/hero-bridal.webp', title: 'Bridal lehenga sourcing concierge for USA and Canada' },
-      { src: '/images/sourcing/lehenga-shop.webp', title: 'Bridal lehenga selection and customization review' },
-    ],
-  },
-  {
     url: `${baseUrl}/lehenga-for-destination-wedding-mexico/`,
     images: [{ src: '/images/sourcing/bride-traditional.webp', title: 'Lightweight bridal lehenga styling for a beach destination wedding' }],
-  },
-  {
-    url: `${baseUrl}/buy-sherwani-from-india-usa/`,
-    images: [
-      { src: '/images/groom-hero.webp', title: 'Custom groom sherwani sourced from India to USA' },
-      { src: '/images/services-groom.webp', title: 'Groom sherwani and bandhgala tailoring coordination' },
-    ],
   },
   {
     url: `${baseUrl}/groomsmen-outfit-coordination-new-jersey/`,
@@ -153,18 +131,6 @@ const imageSitemapEntries: ImageEntry[] = [
     images: [
       { src: '/images/services-bridesmaids.webp', title: 'Coordinated bridesmaid lehengas and sarees from India' },
       { src: '/images/sourcing/bridesmaid-green.webp', title: 'Coordinated green bridesmaid lehenga styling' },
-    ],
-  },
-  {
-    url: `${baseUrl}/kanchipuram-silk-sarees-usa/`,
-    images: [
-      { src: '/images/sourcing/kanchipuram-saree.webp', title: 'Authentic Kanchipuram silk saree sourced from India' },
-      { src: '/images/kanchipuram-maroon-silk.jpg', title: 'Maroon pure zari Kanchipuram silk saree' },
-      { src: '/images/kanchipuram-red-silk.jpg', title: 'Bridal red Kanchipuram silk saree' },
-      { src: '/images/kanchipuram-pink-silk.jpg', title: 'Pink Kanchipuram silk wedding saree' },
-      { src: '/images/kanchipuram-orange-silk.jpg', title: 'Orange temple-border Kanchipuram silk saree' },
-      { src: '/images/kanchipuram-dark-purple.jpg', title: 'Dark purple Kanchipuram silk saree' },
-      { src: '/images/kanchipuram-multicolour.jpg', title: 'Multicolour Kanchipuram silk saree' },
     ],
   },
   {

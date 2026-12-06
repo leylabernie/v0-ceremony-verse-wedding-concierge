@@ -168,7 +168,7 @@ export default function BlogPost() {
             and keeping the family&apos;s approvals connected — with any contracted destination team and the
             resort&apos;s own kitchen carrying their responsibilities under their own contracts. If that division of
             work is new to you, the{" "}
-            <Link href="/blog/how-to-plan-gujarati-hindu-destination-wedding-mexico/" className="font-semibold text-[#7a6841] underline">
+            <Link href="/gujarati-destination-wedding-mexico/#gujarati-planning-guide" className="font-semibold text-[#7a6841] underline">
               guide to planning a Gujarati or Hindu destination wedding in Mexico
             </Link>{" "}
             explains it in full.

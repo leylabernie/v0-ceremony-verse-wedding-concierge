@@ -45,7 +45,7 @@ const SERP_TITLE_OVERRIDES: Record<string, string> = {
   "/guest-logistics-gift-checklist/": "Indian Wedding Guest Logistics & Gift Checklist",
   "/gujarati-destination-wedding-planning-toronto/": "Gujarati Destination Wedding Planning — Toronto & GTA",
   "/groomsmen-outfit-coordination-new-jersey/": "Groomsmen Outfit Coordination from India — New Jersey",
-  "/how-to-buy-bridal-lehenga-from-india-to-usa/": "How to Buy a Bridal Lehenga from India to USA & Canada",
+  "/blog/how-to-buy-bridal-lehenga-from-india-usa/": "How to Buy a Bridal Lehenga from India to USA & Canada",
   "/indian-wedding-guest-outfits-usa/": "Indian Wedding Guest Outfits — Sourced from India to USA",
   "/kanchipuram-silk-sarees-usa/": "Buy Kanchipuram Silk Sarees from India — USA Delivery",
   "/mehndi-outfits-usa/": "Mehndi Ceremony Outfits — Sourced from India to USA",

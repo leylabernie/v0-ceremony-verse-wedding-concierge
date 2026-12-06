@@ -152,7 +152,7 @@ const aiSummary = `A Gujarati Hindu wedding ceremony follows a sequence of ritua
 const relatedGuides = [
   { href: "/nri-gujarati-wedding-planning-guide/", label: "NRI Gujarati Wedding Planning Guide — the master guide" },
   { href: "/blog/gujarati-wedding-outfit-guide/", label: "Gujarati wedding outfit guide — ceremony by ceremony" },
-  { href: "/gujarati-wedding-outfits-usa/", label: "Gujarati wedding outfits USA" },
+  { href: "/blog/gujarati-wedding-outfit-guide/", label: "Gujarati wedding outfits USA" },
   { href: "/blog/indian-wedding-catering-mexico-all-inclusive-resorts/", label: "Indian wedding catering at Mexico all-inclusive resorts" },
   { href: "/nri-gujarati-wedding-legal-requirements-mexico/", label: "Legal requirements for a Gujarati wedding in Mexico" },
   { href: "/nri-gujarati-wedding-timeline-12-months/", label: "12-month NRI Gujarati wedding planning timeline" },

@@ -157,7 +157,7 @@ export default function DestinationsPage() {
               ["2026 costs & logistics", "/costs/", "Compare real 3-day budget ranges, room-block attrition rules, outside-vendor fees, and customs duties."],
               ["Room-block terms", "/indian-wedding-room-block-mexico/", "Understand deposits, attrition, concessions, release dates, guest booking, and responsible providers."],
               ["Gujarati wedding in Mexico", "/gujarati-destination-wedding-mexico/", "Map Vidhi, Garba or Sangeet with Mehendi, Baraat, Pheras with Vidai, and Reception through family decisions and written provider handoffs."],
-              ["Gujarati & Hindu plan", "/blog/how-to-plan-gujarati-hindu-destination-wedding-mexico/", "Map family decisions, ceremonies, food, production, vendors, and multi-day timing."],
+              ["Gujarati & Hindu plan", "/gujarati-destination-wedding-mexico/#gujarati-planning-guide", "Map family decisions, ceremonies, food, production, vendors, and multi-day timing."],
               ["Destination wardrobe", "/lehenga-for-destination-wedding-mexico/", "Plan outfits, fabrics, measurements, shipping, customs, alterations, and handoff timing."],
               ["Destination decision map", "/destination-decision-map/", "Use three planning lenses to clarify guest reality, celebration rhythm, and ownership before picking a resort."],
               ["Resort strategy matcher", "/planning-tools/strategy-matcher/", "Answer five questions on guest count, elder mobility, events, and Jain/Satvik catering for a custom brief."],

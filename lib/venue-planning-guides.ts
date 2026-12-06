@@ -1,5 +1,7 @@
 export interface VenuePlanningGuide {
   slug: string; venue: string; region: string; profile: string; description: string; intro: string
+  /** The guide is included within its resort profile instead of indexed separately. */
+  consolidated?: boolean
   blueprint: string[]
   logistics: { title: string; fact?: string; advice: string; source?: number }[]
   days: { day: string; plan: string }[]
@@ -9,7 +11,7 @@ export interface VenuePlanningGuide {
 
 export const venuePlanningGuides: VenuePlanningGuide[] = [
   {
-    slug: "moon-palace-cancun-wedding-planning", venue: "Moon Palace Cancún", region: "Cancún, Mexico",
+    slug: "moon-palace-cancun-wedding-planning", consolidated: true, venue: "Moon Palace Cancún", region: "Cancún, Mexico",
     profile: "/resorts/moon-palace-cancun-indian-wedding/",
     description: "Planning a wedding at Moon Palace Cancún? Explore Lake Terrace and Meditation Garden layouts, vendor-access questions and a free ceremony timeline.",
     intro: "For a Moon Palace Cancún wedding, start with the exact event space and your seated layout. A cocktail capacity is not a dinner capacity, and an attractive ceremony setting still needs an accessible route, a sound plan and a written weather backup.",
@@ -34,14 +36,14 @@ export const venuePlanningGuides: VenuePlanningGuide[] = [
     sources: [{ label: "Moon Palace Cancún: official wedding spaces and capacities", href: "https://www.moonpalacecancun.com/weddings" }, { label: "The Palace Company: South Asian wedding capabilities", href: "https://weddings.thepalacecompany.com/blog/weddings-mexico" }],
   },
   {
-    slug: "hard-rock-riviera-maya-wedding-planning", venue: "Hard Rock Hotel Riviera Maya", region: "Riviera Maya, Mexico",
+    slug: "hard-rock-riviera-maya-wedding-planning", consolidated: true, venue: "Hard Rock Hotel Riviera Maya", region: "Riviera Maya, Mexico",
     profile: "/resorts/hard-rock-riviera-maya-indian-wedding/",
     description: "Planning a Hard Rock Riviera Maya wedding? Understand published vendor fees, outdoor event timing, production questions and your free ceremony timeline.",
     intro: "For a Hard Rock Riviera Maya wedding, review the vendor-access and private-function rules before building the production budget. Your DJ, décor team and photographer may create different costs across services, crew members and event days.",
     blueprint: [
       "Start with a production roster, not one combined décor estimate. List every company, the work it will perform, the number of people arriving, the equipment it brings and the dates it needs access. Give the same roster to the resort and each vendor so their quotes describe the same wedding.",
       "A multi-day Gujarati/Hindu celebration needs a schedule for the venue team as well as the family. The sangeet may need rehearsals and sound checks, the mandap may require a substantial build, and the ceremony may use a different audio setup from the reception. Give each event its own access, performance and strike blocks before approving an overall timeline.",
-      "CeremonyVerse can help you compare the resulting written terms through the $300 Feasibility Plan. This guide focuses on operating questions; the separate resort profile covers broader package and cultural-fit considerations. Always identify Riviera Maya explicitly so terms for Hard Rock Cancún or another property are not substituted.",
+      "CeremonyVerse can help you compare the resulting written terms through the $300 Feasibility Plan. This operating guide complements the package and cultural-fit considerations in the resort profile. Always identify Riviera Maya explicitly so terms for Hard Rock Cancún or another property are not substituted.",
     ],
     logistics: [
       { title: "Outside vendors: budget by service and access day", fact: "The resort's published requirements list a $1,500 outside-vendor fee per vendor, applied per service when a vendor provides multiple services. It covers one person for one day; additional crew or days require day passes.", advice: "Ask for a vendor-by-vendor fee schedule attached to your proposal, including any preferred-vendor exemptions. Have the resort explain how photography, video, décor and entertainment are classified. Avoid counting one fee for a combined team until that treatment is confirmed.", source: 0 },
@@ -59,14 +61,14 @@ export const venuePlanningGuides: VenuePlanningGuide[] = [
     sources: [{ label: "Hard Rock Riviera Maya: published vendor and private-function rules", href: "https://hotel.hardrock.com/riviera-maya/marriage-requirements.aspx" }, { label: "Hard Rock Riviera Maya: official wedding overview", href: "https://hotel.hardrock.com/riviera-maya/weddings.aspx" }],
   },
   {
-    slug: "lopesan-costa-bavaro-wedding-planning", venue: "Lopesan Costa Bávaro", region: "Punta Cana, Dominican Republic",
+    slug: "lopesan-costa-bavaro-wedding-planning", consolidated: true, venue: "Lopesan Costa Bávaro", region: "Punta Cana, Dominican Republic",
     profile: "/resorts/lopesan-costa-bavaro-indian-wedding/",
     description: "Planning a Lopesan Costa Bávaro wedding? Compare beach, garden and rooftop options, guest-count inclusions and a free ceremony planning timeline.",
     intro: "For a Lopesan Costa Bávaro wedding, match each package inclusion to your actual guest count and each event to an exact space. A symbolic ceremony package is a starting point; a multi-day Gujarati/Hindu wedding needs a separate cultural and production brief.",
     blueprint: [
       "Make two documents before selecting a package: an event map and an inclusion checklist. The event map names the space, guest count, access window, catering period and backup for every celebration. The checklist records the number of people covered by each included item. Together they reveal gaps that a package headline can hide.",
       "For guests travelling from the United States and Canada, plan the wedding week around arrival patterns and family needs. Put required ceremonies after the key participants are expected to arrive, identify who can help elders between spaces, and leave a clear channel for transport updates. Venue beauty matters most when the people you love can enjoy it comfortably.",
-      "CeremonyVerse's $300 Feasibility Plan can help organise the decisions and compare written resort terms. Use this operating guide alongside the Lopesan resort profile for public package benchmarks. Your current proposal and contract should settle availability, included quantities and the complete event costs.",
+      "CeremonyVerse's $300 Feasibility Plan can help organise the decisions and compare written resort terms. Use this operating guide together with the public package benchmarks in the Lopesan resort profile. Your current proposal and contract should settle availability, included quantities and the complete event costs.",
     ],
     logistics: [
       { title: "Beach, garden or rooftop: ask for a usable event plan", fact: "Lopesan's wedding page describes beach and garden ceremony options; its larger packages also refer to a rooftop terrace.", advice: "Ask which exact space is offered for each event, with the guest layout, shade, accessible route, restrooms and weather alternative marked. For a rooftop event, verify lift access and supplier transport before assuming that a heavy mandap or a full production package can reach the space. Do not infer a capacity or acoustic treatment from a photograph.", source: 0 },
@@ -84,3 +86,8 @@ export const venuePlanningGuides: VenuePlanningGuide[] = [
     sources: [{ label: "Lopesan Costa Bávaro: official wedding spaces and package inclusions", href: "https://www.lopesancostabavaro.com/en/weddings-events/" }],
   },
 ]
+
+/** Canonical destination for a guide, including its in-page section when consolidated. */
+export function venuePlanningGuideHref(guide: VenuePlanningGuide): string {
+  return guide.consolidated ? `${guide.profile}#venue-planning-guide` : `/guides/${guide.slug}/`
+}

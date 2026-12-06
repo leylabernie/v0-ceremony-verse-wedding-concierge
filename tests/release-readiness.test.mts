@@ -285,13 +285,13 @@ test("the shared next-step section retains its paid action outside the blog layo
   assert.match(html, /Book a Free Consultation/)
 })
 
-test("legacy outfit-blog redirects lead to landing pages that surface the $799 sourcing service", async () => {
+test("legacy outfit landing pages redirect to canonical blogs that surface the $799 sourcing service", async () => {
   const configMod = await import("../next.config.mjs")
   const config = configMod.default?.default ?? configMod.default
   const redirects = await config.redirects()
   for (const [source, destination] of [
-    ["/blog/how-to-buy-bridal-lehenga-from-india-usa/", "/how-to-buy-bridal-lehenga-from-india-to-usa/"],
-    ["/blog/how-to-buy-sherwani-from-india-usa/", "/buy-sherwani-from-india-usa/"],
+    ["/how-to-buy-bridal-lehenga-from-india-to-usa/", "/blog/how-to-buy-bridal-lehenga-from-india-usa/"],
+    ["/buy-sherwani-from-india-usa/", "/blog/how-to-buy-sherwani-from-india-usa/"],
   ]) {
     assert.ok(redirects.some((rule) => rule.source === source && rule.destination === destination && rule.permanent))
     const mod = await import(path.join(process.cwd(), "app", destination, "page.tsx"))

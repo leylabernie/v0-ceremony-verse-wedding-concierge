@@ -247,13 +247,17 @@ export default function GujaratiWeddingOutfitGuideBlogPost() {
 
         </div>
 
+        <p style={{ marginTop: "2rem", fontSize: "0.95rem", color: "#4d403a", lineHeight: 1.7 }}>
+          Planning a destination celebration in Mexico? Explore the <Link href="/gujarati-destination-wedding-mexico/" style={{ color: "#7a6841", fontWeight: 600, textDecoration: "underline" }}>Gujarati wedding planning guide</Link> for family decisions, event timing, and resort questions.
+        </p>
+
         {/* Back to blog */}
         <div style={{ marginTop: "3rem" }}>
           <Link href="/blog/" style={{ color: "#7a6841", fontSize: "0.9rem", textDecoration: "none" }}>
             ← Back to Blog
           </Link>
           <p style={{ marginTop: "1rem", fontSize: "0.95rem", color: "#4d403a" }}>
-            More helpful resources: <Link href="/buy-indian-wedding-outfits-from-india/" style={{ color: "#7a6841" }}>Our Services</Link> · <Link href="/gujarati-wedding-outfits-usa/" style={{ color: "#7a6841" }}>Gujarati Wedding Outfits</Link> · <Link href="/how-it-works/" style={{ color: "#7a6841" }}>How It Works</Link> · <Link href="/pricing/" style={{ color: "#7a6841" }}>Pricing</Link> · <Link href="/faq/" style={{ color: "#7a6841" }}>FAQ</Link> · <Link href="/free-guides/" style={{ color: "#7a6841" }}>Free Guides</Link>
+            More helpful resources: <Link href="/buy-indian-wedding-outfits-from-india/" style={{ color: "#7a6841" }}>Our Services</Link> · <Link href="/how-it-works/" style={{ color: "#7a6841" }}>How It Works</Link> · <Link href="/pricing/" style={{ color: "#7a6841" }}>Pricing</Link> · <Link href="/faq/" style={{ color: "#7a6841" }}>FAQ</Link> · <Link href="/free-guides/" style={{ color: "#7a6841" }}>Free Guides</Link>
           </p>
         </div>
               <SourcingCallout />

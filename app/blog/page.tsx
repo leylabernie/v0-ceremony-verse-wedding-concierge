@@ -53,6 +53,7 @@ const posts = [
   },
   {
     slug: "how-to-plan-gujarati-hindu-destination-wedding-mexico",
+    href: "/gujarati-destination-wedding-mexico/#gujarati-planning-guide",
     title: "How to Plan a Gujarati or Hindu Destination Wedding in Mexico",
     description: "A practical guide to guest documents, resort proposals, cultural decisions, budgets, family responsibilities, and on-site execution for a wedding in Mexico.",
     date: "August 2026",
@@ -166,6 +167,18 @@ const posts = [
     date: "Updated August 2026",
   },
   {
+    slug: "how-to-buy-bridal-lehenga-from-india-usa",
+    title: "How to Buy a Bridal Lehenga from India to the USA",
+    description: "Compare vendor evidence, measurements, costs, customs, and delivery when ordering a bridal lehenga from India.",
+    date: "March 2026",
+  },
+  {
+    slug: "how-to-buy-sherwani-from-india-usa",
+    title: "How to Buy a Sherwani from India to the USA",
+    description: "Plan fabric, fit, vendor verification, customs, and delivery for a groom's outfit ordered from India.",
+    date: "March 2026",
+  },
+  {
     slug: "us-tariffs-indian-wedding-outfits-2026",
     title: "US Tariffs on Indian Wedding Outfits: What NRI Brides Need to Know in 2026",
     description: "The tariff landscape changed multiple times in 2025. Here is what actually applies to your lehenga — and how to plan around it.",
@@ -243,7 +256,7 @@ export default function BlogIndexPage() {
           {group.posts.map((post) => (
             <Link
               key={post.slug}
-              href={`/blog/${post.slug}/`}
+              href={post.href ?? `/blog/${post.slug}/`}
               style={{ textDecoration: "none" }}
             >
               <div style={{ background: "#fff", border: "1px solid #e6dfd5", borderRadius: "8px", padding: "2rem", transition: "box-shadow 0.2s" }}>
