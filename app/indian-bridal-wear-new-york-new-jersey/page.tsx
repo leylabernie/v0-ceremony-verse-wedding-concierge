@@ -389,7 +389,7 @@ export default function IndianBridalWearNYNJPage() {
               </Link>
               <span style={{ color: "#6a6a6a" }}>·</span>
               <Link
-                href="/how-to-buy-bridal-lehenga-from-india-to-usa/"
+                href="/blog/how-to-buy-bridal-lehenga-from-india-usa/"
                 className="text-[#f8f6f2] hover:text-[#7a6841] transition-colors"
               >
                 How to Buy a Bridal Lehenga from India

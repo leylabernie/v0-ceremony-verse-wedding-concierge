@@ -96,7 +96,7 @@ test("all entries in sitemap-images.xml exist on disk and render valid XML", asy
   }
 })
 
-test("next.config.mjs internal redirects avoid two-hop non-slash destinations and resolve in 1 hop to live routes", async () => {
+test("configured redirect targets are live canonical paths and discovery files contain no redirects", async () => {
   const redirects = await nextConfig.redirects()
   const redirectSources = new Set<string>()
   for (const rule of redirects) {
@@ -143,6 +143,15 @@ test("next.config.mjs internal redirects avoid two-hop non-slash destinations an
     assert.ok(
       !redirectSources.has(rel) && !redirectSources.has(rel.replace(/\/$/, "")),
       `Sitemap URL ${entry.url} is a redirecting path`,
+    )
+  }
+
+  const imageXml = await (await getImageSitemap()).text()
+  for (const [, absoluteUrl] of imageXml.matchAll(/<loc>([^<]+)<\/loc>/g)) {
+    const rel = absoluteUrl.replace("https://www.ceremonyverse.com", "")
+    assert.ok(
+      !redirectSources.has(rel) && !redirectSources.has(rel.replace(/\/$/, "")),
+      `Image sitemap URL ${absoluteUrl} is a redirecting path`,
     )
   }
 

@@ -65,19 +65,15 @@ const pages: Entry[] = [
   { path: "/destination-decision-map/", changeFrequency: "monthly", priority: 0.8 },
   { path: "/blog/indian-destination-wedding-mexico-complete-guide/", changeFrequency: "monthly", priority: 0.85, lastModified: new Date("2026-09-13T12:00:00Z") },
   { path: "/blog/", changeFrequency: "weekly", priority: 0.8 },
+  { path: "/blog/how-to-buy-bridal-lehenga-from-india-usa/", changeFrequency: "monthly", priority: 0.9 },
+  { path: "/blog/how-to-buy-sherwani-from-india-usa/", changeFrequency: "monthly", priority: 0.9 },
   { path: "/blog/south-indian-christian-wedding-outfit-guide/", changeFrequency: "monthly", priority: 0.8, lastModified: new Date("2026-08-15T12:00:00Z") },
   { path: "/wedding-accessories-and-ceremony-items-from-india/", changeFrequency: "monthly", priority: 0.75 },
   { path: "/real-weddings/", changeFrequency: "monthly", priority: 0.8 },
-  { path: "/how-to-buy-bridal-lehenga-from-india-to-usa/", changeFrequency: "monthly", priority: 0.9 },
   { path: "/indian-bridal-wear-new-york-new-jersey/", changeFrequency: "monthly", priority: 0.9 },
-  { path: "/buy-bridal-lehenga-from-india-usa/", changeFrequency: "monthly", priority: 0.9 },
-  { path: "/buy-sherwani-from-india-usa/", changeFrequency: "monthly", priority: 0.9 },
   { path: "/buy-indian-wedding-outfits-from-india/", changeFrequency: "monthly", priority: 0.9 },
   { path: "/indian-wedding-shopping-canada/", changeFrequency: "monthly", priority: 0.9 },
-  { path: "/kanchipuram-silk-sarees-usa/", changeFrequency: "monthly", priority: 0.9 },
   { path: "/banarasi-silk-sarees-usa/", changeFrequency: "monthly", priority: 0.9 },
-  { path: "/avoid-indian-wedding-shopping-scams/", changeFrequency: "monthly", priority: 0.9 },
-  { path: "/services/bridal-lehengas/", changeFrequency: "monthly", priority: 0.8 },
   { path: "/bridesmaid-and-family-outfits-from-india/", changeFrequency: "monthly", priority: 0.8 },
   { path: "/indian-destination-wedding-planner-mexico/", changeFrequency: "monthly", priority: 0.95, lastModified: new Date("2026-09-13T12:00:00Z") },
   { path: "/gujarati-destination-wedding-mexico/", changeFrequency: "monthly", priority: 0.95 },
@@ -86,7 +82,6 @@ const pages: Entry[] = [
   { path: "/mehndi-outfits-usa/", changeFrequency: "monthly", priority: 0.7 },
   { path: "/sangeet-outfits-usa/", changeFrequency: "monthly", priority: 0.7 },
   { path: "/baraat-outfits-usa/", changeFrequency: "monthly", priority: 0.7 },
-  { path: "/gujarati-wedding-outfits-usa/", changeFrequency: "monthly", priority: 0.7 },
   { path: "/indian-wedding-guest-outfits-usa/", changeFrequency: "monthly", priority: 0.7 },
   { path: "/indian-wedding-shopping-texas/", changeFrequency: "monthly", priority: 0.7 },
   { path: "/indian-wedding-shopping-california/", changeFrequency: "monthly", priority: 0.7 },
@@ -101,7 +96,6 @@ const pages: Entry[] = [
   { path: "/vendors/", changeFrequency: "monthly", priority: 0.6, lastModified: new Date("2026-09-08T12:00:00-04:00") },
   { path: "/blog/hidden-resort-fees-4-day-indian-wedding-cancun/", changeFrequency: "monthly", priority: 0.8, lastModified: new Date("2026-09-13T12:00:00Z") },
   { path: "/blog/indian-wedding-catering-mexico-all-inclusive-resorts/", changeFrequency: "monthly", priority: 0.8, lastModified: new Date("2026-09-13T12:00:00Z") },
-  { path: "/blog/how-to-plan-gujarati-hindu-destination-wedding-mexico/", changeFrequency: "monthly", priority: 0.8, lastModified: new Date("2026-08-21T10:16:00-04:00") },
   { path: "/blog/mexico-or-punta-cana-indian-destination-wedding/", changeFrequency: "monthly", priority: 0.8, lastModified: new Date("2026-08-21T10:37:00-04:00") },
   { path: "/blog/ordering-indian-wedding-outfits-usa-canada/", changeFrequency: "monthly", priority: 0.8 },
   { path: "/blog/how-to-take-lehenga-measurements-at-home/", changeFrequency: "monthly", priority: 0.8, lastModified: new Date("2026-09-13T12:00:00Z") },
@@ -130,11 +124,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...entry,
   }))
 
-  // Dynamic routes: /guides/[venue]/ pages generated from the venue data
-  // source, so new venue guides are indexed the moment they're added to
-  // venuePlanningGuides — no sitemap edit required.
+  // Index new venue guides unless their content lives in a resort profile.
   const guideLastModified = new Date("2026-09-14T15:30:00Z")
-  const dynamicEntries: MetadataRoute.Sitemap = venuePlanningGuides.map((guide) => ({
+  const dynamicEntries: MetadataRoute.Sitemap = venuePlanningGuides.filter((guide) => !guide.consolidated).map((guide) => ({
     url: `${baseUrl}/guides/${guide.slug}/`,
     changeFrequency: "monthly" as const,
     priority: 0.85,

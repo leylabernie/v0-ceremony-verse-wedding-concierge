@@ -514,15 +514,15 @@ export default function KanchipuramSilkGuideBlogPost() {
             <ul style={{ paddingLeft: "1.2rem", fontSize: "0.95rem" }}>
               <li style={{ marginBottom: "0.4rem" }}>
                 <Link
-                  href="/kanchipuram-silk-sarees-usa/"
+                  href="/buy-indian-wedding-outfits-from-india/"
                   style={{ color: "#7a6841" }}
                 >
-                  Kanchipuram Silk Sarees USA — our dedicated service page
+                  Explore our India wedding outfit sourcing service
                 </Link>
               </li>
               <li style={{ marginBottom: "0.4rem" }}>
                 <Link
-                  href="/how-to-buy-bridal-lehenga-from-india-to-usa/"
+                  href="/blog/how-to-buy-bridal-lehenga-from-india-usa/"
                   style={{ color: "#7a6841" }}
                 >
                   How to buy a bridal lehenga from India when you live in the

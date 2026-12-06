@@ -514,15 +514,15 @@ export default function CustomSherwaniSizingGuideBlogPost() {
             <ul style={{ paddingLeft: "1.2rem", fontSize: "0.95rem" }}>
               <li style={{ marginBottom: "0.4rem" }}>
                 <Link
-                  href="/buy-sherwani-from-india-usa/"
+                  href="/buy-indian-wedding-outfits-from-india/"
                   style={{ color: "#7a6841" }}
                 >
-                  Buy a Sherwani from India — Delivered to Your US Door
+                  Explore India wedding outfit sourcing
                 </Link>
               </li>
               <li style={{ marginBottom: "0.4rem" }}>
                 <Link
-                  href="/buy-sherwani-from-india-usa/"
+                  href="/blog/how-to-buy-sherwani-from-india-usa/"
                   style={{ color: "#7a6841" }}
                 >
                   How to Buy a Sherwani from India — complete guide with prices

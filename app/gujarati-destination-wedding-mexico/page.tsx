@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { GujaratiMexicoPlanningGuide, gujaratiMexicoGuideFaqs } from "@/components/gujarati-mexico-planning-guide"
 import { SeoNav } from "@/components/seo-nav"
 import {
   JsonLd,
@@ -107,6 +108,7 @@ const faqItems = [
     answer:
       "Bring the date range, likely Mexico destination or resort ideas, approximate guest count, ceremony outline, family decision-makers, budget categories, and the questions that are keeping your family from moving forward. You do not need a finished plan before the call.",
   },
+  ...gujaratiMexicoGuideFaqs,
 ]
 
 const howToSchema = buildHowToSchema({
@@ -197,7 +199,7 @@ export default function GujaratiDestinationWeddingMexicoPage() {
             <p className="mt-5 text-lg leading-8 text-[#4d403a]">
               The first question is whether the details that matter to your family have owners, answers, and a realistic path forward. CeremonyVerse helps make those questions visible before a family confuses a package headline with a complete plan.
             </p>
-            <Link href="/blog/how-to-plan-gujarati-hindu-destination-wedding-mexico/" className="mt-7 inline-flex font-semibold text-[#7a6841] underline underline-offset-4">Read the Gujarati-Mexico planning guide</Link>
+            <Link href="#gujarati-planning-guide" className="mt-7 inline-flex font-semibold text-[#7a6841] underline underline-offset-4">Read the Gujarati-Mexico planning guide</Link>
           </div>
           <div className="overflow-hidden rounded-2xl border border-[#e6dfd5] bg-white">
             {decisionQuestions.map(([title, detail], index) => (
@@ -243,6 +245,15 @@ export default function GujaratiDestinationWeddingMexicoPage() {
             <Link href="/destination-wedding-feasibility-plan/" className="inline-flex rounded-full bg-[#7a6841] px-7 py-3.5 text-sm font-semibold text-white">Review the $300 Decision Plan</Link>
             <span className="max-w-xs text-sm leading-6 text-[#5e4a40] lg:text-right">The free call clarifies the next step. No payment is collected through the inquiry form.</span>
           </div>
+        </div>
+      </section>
+
+      <section id="gujarati-planning-guide" className="scroll-mt-28 bg-[#f4eee4] px-6 py-20 sm:py-24">
+        <div className="mx-auto max-w-3xl">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#7a6841]">The practical planning guide</p>
+          <h2 className="mt-4 font-serif text-4xl font-semibold sm:text-5xl">How to plan a Gujarati or Hindu destination wedding in Mexico</h2>
+          <p className="mb-10 mt-5 text-sm text-[#4d403a]">By <Link href="/about/mini/" className="text-[#7a6841] underline underline-offset-4">Mini</Link> · Guide updated August 21, 2026</p>
+          <GujaratiMexicoPlanningGuide embedded />
         </div>
       </section>
 

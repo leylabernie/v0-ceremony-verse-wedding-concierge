@@ -8,8 +8,8 @@ import Link from "next/link";
 const serviceLinks = [
   { label: "Destination Wedding Planning", href: "/indian-destination-wedding-planner-mexico/" },
   { label: "India Wedding Shopping", href: "/buy-indian-wedding-outfits-from-india/" },
-  { label: "Bridal Lehengas", href: "/services/bridal-lehengas/" },
-  { label: "Groom Sherwanis", href: "/buy-sherwani-from-india-usa/" },
+  { label: "Bridal Lehenga Guide", href: "/blog/how-to-buy-bridal-lehenga-from-india-usa/" },
+  { label: "Groom Sherwani Guide", href: "/blog/how-to-buy-sherwani-from-india-usa/" },
   { label: "Bridesmaid & Family Outfits", href: "/bridesmaid-and-family-outfits-from-india/" },
   { label: "Jewelry & Accessories", href: "/wedding-accessories-and-ceremony-items-from-india/" },
 ];
@@ -31,7 +31,7 @@ const ceremonyLinks = [
   { label: "Sangeet Outfits", href: "/sangeet-outfits-usa/" },
   { label: "Baraat Outfits", href: "/baraat-outfits-usa/" },
   { label: "Reception Outfits", href: "/reception-outfits-usa/" },
-  { label: "Gujarati Wedding Outfits", href: "/gujarati-wedding-outfits-usa/" },
+  { label: "Gujarati Wedding Outfits", href: "/blog/gujarati-wedding-outfit-guide/" },
 ];
 
 const companyLinks = [

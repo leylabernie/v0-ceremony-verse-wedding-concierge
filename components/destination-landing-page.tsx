@@ -1,6 +1,7 @@
+import { ConsolidatedVenueGuide } from "@/components/consolidated-venue-guide"
 import { MexicoPlanningBenchmarks } from "@/components/mexico-planning-benchmarks"
 import Link from "next/link"
-import { venuePlanningGuides } from "@/lib/venue-planning-guides"
+import { venuePlanningGuideHref, venuePlanningGuides } from "@/lib/venue-planning-guides"
 import type { DestinationPageData } from "@/lib/destination-pages"
 import { JsonLd, buildBreadcrumb, buildFaqSchema, buildServiceSchema } from "@/lib/seo"
 import { resortProfileHrefByName, siblingResortProfiles } from "@/lib/resort-links"
@@ -44,7 +45,7 @@ export function DestinationLandingPage({ data }: { data: DestinationPageData }) 
       </section>
 
       <MexicoPlanningBenchmarks destination={data.shortName} />
-      {planningGuide && <section className="border-b border-[#e6dfd5] bg-[#f2ece2] px-6 py-8"><div className="mx-auto flex max-w-6xl flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"><div><h2 className="font-serif text-2xl font-semibold">Planning the event at {planningGuide.venue}?</h2><p className="mt-2 text-sm leading-6 text-[#4d403a]">Explore the layout, production and timing guide, then build your free ceremony timeline.</p></div><Link href={`/guides/${planningGuide.slug}/`} className="shrink-0 font-semibold text-[#7a6841] underline">Read the venue planning guide →</Link></div></section>}
+      {planningGuide && <section className="border-b border-[#e6dfd5] bg-[#f2ece2] px-6 py-8"><div className="mx-auto flex max-w-6xl flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"><div><h2 className="font-serif text-2xl font-semibold">Planning the event at {planningGuide.venue}?</h2><p className="mt-2 text-sm leading-6 text-[#4d403a]">Explore the layout, production and timing guide, then build your free ceremony timeline.</p></div><Link href={venuePlanningGuideHref(planningGuide)} className="shrink-0 font-semibold text-[#7a6841] underline">Read the venue planning guide →</Link></div></section>}
 
       <section className="border-b border-[#e6dfd5] bg-white px-6 py-10">
         <div className="mx-auto grid max-w-6xl gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -99,6 +100,8 @@ export function DestinationLandingPage({ data }: { data: DestinationPageData }) 
           </div>
         </div>
       </section>
+
+      {planningGuide?.consolidated && <ConsolidatedVenueGuide guide={planningGuide} />}
 
       {data.regionalSections && <section className="bg-[#f4eee4] px-6 py-16"><div className="mx-auto max-w-6xl"><p className="text-sm font-semibold text-[#7a6841]">Regional planning details · Updated September 13, 2026</p><div className="mt-6 grid gap-7 lg:grid-cols-2">{data.regionalSections.map(region=><article key={region.title} className="rounded-2xl border border-[#d9cfbf] bg-white p-8"><h2 className="font-serif text-3xl font-semibold">{region.title}</h2>{region.paragraphs.map((p,i)=><p key={i} className="mt-4 leading-7 text-[#4d403a]">{p}</p>)}{region.source&&<a href={region.source.href} target="_blank" rel="noopener noreferrer" className="mt-5 inline-block font-semibold text-[#7a6841] underline">{region.source.label}</a>}</article>)}</div></div></section>}
 
@@ -264,7 +267,7 @@ export function DestinationLandingPage({ data }: { data: DestinationPageData }) 
           <div className="mt-8 flex flex-wrap gap-4 text-sm font-semibold text-[#7a6841]">
             <Link href="/destinations/" className="underline underline-offset-4">Compare all destinations</Link>
             <Link href="/indian-destination-wedding-cost/" className="underline underline-offset-4">Build the complete wedding cost</Link>
-            <Link href="/blog/how-to-plan-gujarati-hindu-destination-wedding-mexico/" className="underline underline-offset-4">Read the Gujarati and Hindu Mexico guide</Link>
+            <Link href="/gujarati-destination-wedding-mexico/#gujarati-planning-guide" className="underline underline-offset-4">Read the Gujarati and Hindu Mexico guide</Link>
             <Link href="/lehenga-for-destination-wedding-mexico/" className="underline underline-offset-4">Plan the destination wardrobe</Link>
           </div>
         </div>
