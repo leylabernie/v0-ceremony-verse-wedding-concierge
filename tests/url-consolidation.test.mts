@@ -78,6 +78,25 @@ test("all destinations are canonical and indexed; retired URLs are absent from b
   }
 })
 
+test("active outfit pages link directly to the canonical bridal lehenga guide", () => {
+  const activePages = [
+    "app/kanchipuram-silk-sarees-usa/page.tsx",
+    "app/gujarati-wedding-outfits-usa/page.tsx",
+    "app/buy-sherwani-from-india-usa/page.tsx",
+  ]
+  for (const file of activePages) {
+    const source = readFileSync(path.join(process.cwd(), file), "utf8")
+    assert.ok(source.includes('href="/blog/how-to-buy-bridal-lehenga-from-india-usa/"'), file)
+    for (const retiredHref of [
+      'href="/buy-bridal-lehenga-from-india-usa/',
+      'href="/services/bridal-lehengas/',
+      'href="/how-to-buy-bridal-lehenga-from-india-to-usa/',
+    ]) {
+      assert.equal(source.includes(retiredHref), false, `${file} still links through ${retiredHref}`)
+    }
+  }
+})
+
 test("the two canonical outfit blogs use their own URLs in BlogPosting and breadcrumb markup", async () => {
   for (const destination of ["/blog/how-to-buy-bridal-lehenga-from-india-usa/", "/blog/how-to-buy-sherwani-from-india-usa/"]) {
     const mod = await import(path.join(process.cwd(), "app", destination, "page.tsx"))
