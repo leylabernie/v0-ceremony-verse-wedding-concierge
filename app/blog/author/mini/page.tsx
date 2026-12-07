@@ -115,7 +115,7 @@ const articles: { slug: string; path: string; title: string; description: string
     slug: "indian-wedding-catering-mexico-all-inclusive-resorts",
     path: "/blog/indian-wedding-catering-mexico-all-inclusive-resorts/",
     title: "Indian Wedding Catering at Mexico All-Inclusive Resorts",
-    description: "How resort kitchens handle Gujarati and Hindu wedding menus, and when outside caterers are permitted.",
+    description: "Confirm Jain, satvik, and vegetarian menus, kitchen protocols, outside caterers, and banquet terms with Mexico resort teams.",
     date: "2026-09-13",
   },
   {
