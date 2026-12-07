@@ -307,3 +307,61 @@ test("MinisAssistantWidget renders guided quick-reply buttons, direct routing ac
     "Widget should fall back to guided assistant on network errors",
   );
 });
+
+test("POST /api/chat extracts Abacus conversation ids from segments and reuses them on follow-ups", async () => {
+  const prevId = process.env.ABACUS_DEPLOYMENT_ID;
+  const prevToken = process.env.ABACUS_DEPLOYMENT_TOKEN;
+  const originalFetch = globalThis.fetch;
+  const requestBodies: Array<Record<string, unknown>> = [];
+
+  try {
+    resetChatRateLimiterForTests();
+    process.env.ABACUS_DEPLOYMENT_ID = "d4e208a68";
+    process.env.ABACUS_DEPLOYMENT_TOKEN = "test-token";
+    globalThis.fetch = async (_input, init) => {
+      requestBodies.push(JSON.parse(String(init?.body)) as Record<string, unknown>);
+      return new Response(
+        JSON.stringify({
+          success: true,
+          result: {
+            segments: [{ type: "conversation_info", deploymentConversationId: "abacus-conversation-123" }],
+            messages: [{ is_user: false, text: "I remember the details." }],
+          },
+        }),
+        { status: 200, headers: { "content-type": "application/json" } },
+      );
+    };
+
+    const first = await POST(
+      new NextRequest("https://www.ceremonyverse.com/api/chat", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ message: "We have 120 guests." }),
+      }),
+    );
+    const firstData = await first.json();
+    assert.equal(firstData.conversationId, "abacus-conversation-123");
+    assert.equal(requestBodies[0].deploymentConversationId, undefined);
+
+    const followUp = await POST(
+      new NextRequest("https://www.ceremonyverse.com/api/chat", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          message: "Remember that for our budget discussion.",
+          sessionId: firstData.conversationId,
+        }),
+      }),
+    );
+    const followUpData = await followUp.json();
+    assert.equal(followUpData.conversationId, "abacus-conversation-123");
+    assert.equal(requestBodies[1].deploymentConversationId, "abacus-conversation-123");
+  } finally {
+    if (prevId === undefined) delete process.env.ABACUS_DEPLOYMENT_ID;
+    else process.env.ABACUS_DEPLOYMENT_ID = prevId;
+    if (prevToken === undefined) delete process.env.ABACUS_DEPLOYMENT_TOKEN;
+    else process.env.ABACUS_DEPLOYMENT_TOKEN = prevToken;
+    globalThis.fetch = originalFetch;
+    resetChatRateLimiterForTests();
+  }
+});
