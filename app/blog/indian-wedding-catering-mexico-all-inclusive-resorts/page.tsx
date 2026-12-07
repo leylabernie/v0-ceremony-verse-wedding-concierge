@@ -6,9 +6,9 @@ import { buildBlogPosting, buildBreadcrumb, buildFaqSchema, buildMetadata, JsonL
 
 const title = "Indian Wedding Catering at Mexico All-Inclusive Resorts";
 const description =
-  "How Mexican all-inclusive resort kitchens handle Gujarati and Hindu wedding menus, when outside chefs and caterers are permitted, and the Jain, satvik, and pure-vegetarian requirements to confirm in writing.";
+  "How Mexican all-inclusive resort kitchens handle Gujarati and Hindu wedding menus, when outside chefs and caterers are permitted, and how to confirm Jain, satvik, and vegetarian requirements in writing.";
 const path = "/blog/indian-wedding-catering-mexico-all-inclusive-resorts/";
-const lastModified = "2026-09-13T12:00:00Z";
+const lastModified = "2026-12-07T12:00:00-05:00";
 
 export const metadata = buildMetadata({
   path,
@@ -16,6 +16,8 @@ export const metadata = buildMetadata({
   description,
   keywords: [
     "Indian wedding catering Mexico all inclusive resorts",
+    "Jain catering Cancun wedding",
+    "Jain wedding catering Cancun resorts",
     "outside Indian caterer Mexico resort",
     "Gujarati Jain vegetarian wedding menu Mexico",
     "Indian food destination wedding Cancun",
@@ -50,17 +52,22 @@ const faqSchema = buildFaqSchema([
   {
     question: "Can we bring an outside Indian caterer or chef to a Mexico all-inclusive resort?",
     answer:
-      "Only if the specific resort permits it, and only with the resort's written approval. A property may require food served on site to be prepared in its own kitchens. Where outside caterers are allowed, they generally need current licenses and health certifications, and the family should expect the resort's outside-vendor or catering-supervision fees. Each property's current written event contract controls its own rules.",
+      "There is no single rule for every property. Ask the specific resort whether outside food or an external caterer is allowed for each event, what licenses or insurance it requires, which fees apply, and who approves the arrangement. Get the answer in the current written event terms before relying on it.",
   },
   {
-    question: "Can Cancún and Riviera Maya resorts cook authentic Gujarati or Hindu wedding food?",
+    question: "Can a Cancún all-inclusive resort provide strict Jain wedding catering?",
     answer:
-      "Many resorts have successfully prepared Indian menus for multi-day weddings. The outcome depends on sharing full menus and recipes early, arranging a documented tasting, confirming spice and ingredient sourcing, and — for pure-vegetarian or Jain families — confirming dedicated cookware and preparation areas in writing before contracting.",
+      "Do not assume that a vegetarian menu meets your family's Jain requirements. Practices vary, so give the resort the family's exact ingredient, preparation, equipment, and timing requirements and ask its banquet team to confirm each event in writing. A tasting can help review the menu, but it does not replace written confirmation.",
   },
   {
-    question: "How do we protect pure-vegetarian and Jain food at a resort kitchen?",
+    question: "Do Cancún resorts allow outside Indian Jain caterers?",
     answer:
-      "State the requirement in writing per event: vegetarian-only or Jain preparation (no onion, garlic, or root vegetables), separate cookware and prep surfaces, no shared frying oil, and labeled service. Ask the resort to confirm each item in the banquet documentation rather than verbally, and reconfirm at the tasting.",
+      "Policies differ by property and event. Ask the resort directly whether outside food or a licensed external caterer is permitted, what approvals and documentation are required, and what fees apply. Keep written approval and the approved service plan with the current event documents.",
+  },
+  {
+    question: "Is Jain catering the same as pure vegetarian or satvik at a Mexico resort?",
+    answer:
+      "Do not use these labels interchangeably. Tell the resort the exact restrictions your family follows, including ingredients, cross-contact precautions, and meal timing where relevant. Ask the family or officiant to approve the final menu and preparation plan.",
   },
   {
     question: "How does CeremonyVerse handle the catering process?",
@@ -87,7 +94,7 @@ export default function BlogPost() {
           because nobody translated the family&apos;s cultural requirements into the resort&apos;s kitchen
           documentation early enough.
         </p>
-        <p className="mb-12 text-sm text-[#4d403a]">By <a href="/about/mini/" className="text-[#7a6841] underline underline-offset-4">Mini</a> · Updated September 13, 2026</p>
+        <p className="mb-12 text-sm text-[#4d403a]">By <a href="/about/mini/" className="text-[#7a6841] underline underline-offset-4">Mini</a> · Updated December 7, 2026</p>
 
         <div className="space-y-7 text-[1.06rem] leading-8 text-[#4d403a]">
           <p>
@@ -161,6 +168,45 @@ export default function BlogPost() {
             <Link href="/how-it-works/" className="font-semibold text-[#7a6841] underline">complete planning process</Link>.
           </p>
 
+          <section id="jain-catering-cancun" className="scroll-mt-24 space-y-5 rounded-2xl border border-[#d7c7a4] bg-white p-7">
+            <h2 className="font-serif text-3xl font-semibold text-[#1f1f1f]">Jain Wedding Catering in Cancún: What to Confirm in Writing</h2>
+            <p>
+              When I help a family plan wedding food in Cancún, I do not treat a resort&apos;s “vegetarian” label or a
+              verbal “yes” as confirmation of a Jain meal. Jain dietary practice varies. Some common practices avoid
+              root vegetables such as onion, garlic, potatoes, carrots, beets, and fresh ginger, but the family decides
+              its own ingredient list and any additional observances. The <a href="https://www.arihantainstitute.org/blog/12-why-don-t-jains-eat-root-vegetables" className="font-semibold text-[#7a6841] underline" target="_blank" rel="noopener noreferrer">Arihanta Institute overview</a> and <a href="https://yja.github.io/YJA/uploads/yjarestaurant.pdf" className="font-semibold text-[#7a6841] underline" target="_blank" rel="noopener noreferrer">Young Jains of America restaurant guide</a> are useful background, not substitutes for the family&apos;s instructions.
+            </p>
+            <ol className="list-decimal space-y-4 pl-6">
+              <li>
+                <strong>Write down the exact ingredients to exclude.</strong> Ask the family for its list, then have the
+                banquet team check sauces, stocks, spice blends, garnishes, and cooking oils—not only the main dish.
+                Record the requirements separately for each event, ask for clear buffet or plated-service labels, and have the
+                family or officiant approve the final menu and its BEO entry.
+              </li>
+              <li>
+                <strong>Specify the preparation safeguards the family needs.</strong> Ask who will prepare the food and
+                whether clean, separate preparation surfaces, knives, boards, utensils, cookware, storage, and fresh oil
+                can be used. Put the agreed protocol and the person responsible for it in the event documentation.
+              </li>
+              <li>
+                <strong>Set meal timing only if the family observes it.</strong> If a family member needs food served
+                before sunset, confirm the exact local service cutoff for the wedding date with the family or officiant
+                and the resort. Include plating and service time—not just kitchen prep—in the banquet event order (BEO).
+              </li>
+              <li>
+                <strong>Confirm the catering route and approval separately.</strong> Ask whether the resort&apos;s own
+                kitchen, an approved outside caterer, or another documented arrangement will provide each meal. Confirm
+                any vendor requirements, access rules, tasting plan, and fees in writing. Permission for an outside
+                vendor does not by itself confirm permission to bring or serve outside food.
+              </li>
+            </ol>
+            <p>
+              Before a deposit depends on the food plan, keep the final menu, preparation protocol, service timing,
+              responsible contact, and any fees with the resort&apos;s current written event terms. To review questions
+              about a Cancún proposal, <Link href="/schedule/?from=jain-catering-cancun" className="font-semibold text-[#7a6841] underline">book a free 30-minute consultation</Link>. The optional written Feasibility &amp; Action Plan is explained above.
+            </p>
+          </section>
+
           <h2 className="pt-4 font-serif text-3xl font-semibold text-[#1f1f1f]">How CeremonyVerse organizes this work</h2>
           <p>
             CeremonyVerse is the family-facing coordinator. Inside its written scope, that means organizing menu
@@ -208,14 +254,22 @@ export default function BlogPost() {
             </div>
           </div>
 
+          <VisibleFaqs schema={faqSchema} />
           <p className="border-t border-[#e6dfd5] pt-6 text-sm leading-6">
             <strong>Source note:</strong> Resort food, outside-catering, and vendor rules vary by property and change
-            over time. This article describes planning patterns, not any single resort&apos;s current policy. Verify
+            over time. This article describes planning questions, not any single resort&apos;s current policy. Verify
             food, catering, and fee terms directly with each property and confirm them in its current written event
             contract before relying on them.
           </p>
+          <section aria-labelledby="catering-sources" className="space-y-3 pt-3 text-sm leading-6">
+            <h2 id="catering-sources" className="font-serif text-2xl font-semibold text-[#1f1f1f]">Sources</h2>
+            <ul className="list-disc space-y-2 pl-6">
+              <li><a href="https://www.arihantainstitute.org/blog/12-why-don-t-jains-eat-root-vegetables" target="_blank" rel="noopener noreferrer" className="underline">Arihanta Institute, “Why Don’t Jains Eat Root Vegetables?”</a> — dietary background and variation in observance.</li>
+              <li><a href="https://yja.github.io/YJA/uploads/yjarestaurant.pdf" target="_blank" rel="noopener noreferrer" className="underline">Young Jains of America, Restaurant Guide</a> — ingredient reminders for restaurant and catering conversations.</li>
+              <li><a href="https://hotel.hardrock.com/cancun/weddings-faqs.aspx" target="_blank" rel="noopener noreferrer" className="underline">Hard Rock Hotel Cancun, Wedding FAQs</a> — one example of property-specific outside-vendor conditions; it is not a general rule for other resorts or a Jain-menu guarantee.</li>
+            </ul>
+          </section>
         </div>
-      <VisibleFaqs schema={faqSchema} />
       </article>
     </main>
   );

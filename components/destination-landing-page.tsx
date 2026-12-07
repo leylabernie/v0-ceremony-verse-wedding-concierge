@@ -174,6 +174,11 @@ export function DestinationLandingPage({ data }: { data: DestinationPageData }) 
             <article key={title} className="rounded-2xl border border-[#d9cfbf] bg-white p-8">
               <h2 className="font-serif text-3xl font-semibold">{title}</h2>
               <p className="mt-5 leading-7 text-[#4d403a]">{text}</p>
+              {data.slug === "/destinations/cancun-indian-wedding/" && title === "How do food and culture work?" ? (
+                <Link href="/blog/indian-wedding-catering-mexico-all-inclusive-resorts/#jain-catering-cancun" className="mt-4 inline-block font-semibold text-[#7a6841] underline underline-offset-4">
+                  Read the Jain wedding catering checklist for Cancún →
+                </Link>
+              ) : null}
             </article>
           ))}
         </div>

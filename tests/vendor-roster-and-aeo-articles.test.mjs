@@ -46,6 +46,17 @@ test("the catering article answers the outside-chef question with the three docu
   assert.match(cateringArticle, /dedicated cookware/i)
   assert.match(cateringArticle, /written approval|approved in writing/)
   assert.match(cateringArticle, /family-facing coordinator/)
+  assert.match(cateringArticle, /Jain Wedding Catering in Cancún: What to Confirm in Writing/)
+  assert.match(cateringArticle, /Jain catering Cancun wedding/)
+  assert.match(cateringArticle, /before sunset/)
+  assert.match(cateringArticle, /fresh oil/)
+  assert.match(cateringArticle, /permission for an outside\s+vendor/i)
+  assert.match(cateringArticle, /Can a Cancún all-inclusive resort provide strict Jain wedding catering/)
+  assert.match(cateringArticle, /Is Jain catering the same as pure vegetarian or satvik/)
+  assert.match(cateringArticle, /Updated December 7, 2026/)
+  assert.match(cateringArticle, /id="catering-sources"/)
+  assert.match(cateringArticle, /Arihanta Institute/)
+  assert.match(cateringArticle, /Young Jains of America/)
   assert.match(cateringArticle, /Source note:/)
 })
 
@@ -91,7 +102,7 @@ test("the sitemap registers the three new routes with accurate modification date
   )
   assert.match(
     sitemap,
-    /path: "\/blog\/indian-wedding-catering-mexico-all-inclusive-resorts\/", changeFrequency: "monthly", priority: 0\.8, lastModified: new Date\("2026-09-13T12:00:00Z"\)/,
+    /path: "\/blog\/indian-wedding-catering-mexico-all-inclusive-resorts\/", changeFrequency: "monthly", priority: 0\.8, lastModified: new Date\("2026-12-07T12:00:00-05:00"\)/,
   )
 })
 

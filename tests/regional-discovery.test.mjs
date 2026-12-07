@@ -1,6 +1,10 @@
 import assert from "node:assert/strict"
 import { readFileSync } from "node:fs"
 import test from "node:test"
+import React from "react"
+import { renderToStaticMarkup } from "react-dom/server"
+import { DestinationLandingPage } from "../components/destination-landing-page.tsx"
+import { destinationPages } from "../lib/destination-pages.ts"
 
 const read = (path) => readFileSync(new URL(path, import.meta.url), "utf8")
 const comparisonArticle = read("../app/blog/mexico-or-punta-cana-indian-destination-wedding/page.tsx")
@@ -32,6 +36,14 @@ test("the Mexico discovery path links the destination hub and Gujarati landing t
   assert.match(gujaratiMexicoLanding, /\/destinations\/cancun-indian-wedding\//)
   assert.match(gujaratiMexicoLanding, /\/destinations\/riviera-maya-indian-wedding\//)
   assert.match(gujaratiMexicoLanding, /\/destinations\/los-cabos-indian-wedding\//)
+})
+
+test("the Cancún destination guide links to its new Jain catering checklist section", () => {
+  const cancunHtml = renderToStaticMarkup(React.createElement(DestinationLandingPage, { data: destinationPages.cancun }))
+  const puntaCanaHtml = renderToStaticMarkup(React.createElement(DestinationLandingPage, { data: destinationPages.puntaCana }))
+  assert.match(cancunHtml, /Read the Jain wedding catering checklist for Cancún/)
+  assert.match(cancunHtml, /href="\/blog\/indian-wedding-catering-mexico-all-inclusive-resorts\/?#jain-catering-cancun"/)
+  assert.doesNotMatch(puntaCanaHtml, /Read the Jain wedding catering checklist for Cancún/)
 })
 
 test("the owner-confirmed Jamaica destination is linked, sitemap-listed, and not excluded from indexing", () => {
