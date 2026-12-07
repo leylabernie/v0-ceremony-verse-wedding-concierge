@@ -57,6 +57,7 @@ type AbacusMessage = { is_user?: boolean; text?: string; role?: string };
 type AbacusResult = {
   deployment_conversation_id?: string;
   deploymentConversationId?: string;
+  segments?: Array<{ deploymentConversationId?: string }>;
   messages?: AbacusMessage[];
   response?: string;
 };
@@ -178,6 +179,11 @@ export async function POST(req: NextRequest) {
     const conversationId =
       result.deployment_conversation_id ??
       result.deploymentConversationId ??
+      result.segments?.find(
+        (segment) =>
+          typeof segment.deploymentConversationId === "string" &&
+          segment.deploymentConversationId.trim().length > 0,
+      )?.deploymentConversationId ??
       sessionId ??
       "";
 
