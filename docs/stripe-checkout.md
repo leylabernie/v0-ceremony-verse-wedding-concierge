@@ -1,6 +1,6 @@
 # Stripe Checkout release runbook
 
-CeremonyVerse checkout uses the existing **Glamor Retail and Events** Stripe account. Do not create a second Stripe account. The site never contains or commits a secret key; `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` belong in Vercel Production Environment Variables.
+CeremonyVerse checkout uses the existing Stripe account for the parent/payment entity **Glamour Retail & Events**. Checkout metadata records this exact entity name. Do not create a second Stripe account. The site never contains or commits a secret key; `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` belong in Vercel Production Environment Variables.
 
 ## Products
 
@@ -12,7 +12,7 @@ The server-side catalogue in `lib/offers.ts` is the source of truth for amounts.
 ## Configure and deploy
 
 1. Deploy the app with `/api/checkout` and `/api/stripe/webhook` included.
-2. In Vercel → Settings → Environment Variables → Production, set `STRIPE_SECRET_KEY` from the existing Glamor account and `NEXT_PUBLIC_SITE_URL=https://www.ceremonyverse.com`. Add `RESEND_API_KEY` if email notifications are wanted; `LEAD_NOTIFICATION_EMAIL` defaults to `bhamini@ceremonyverse.com`. Payment processing works without Resend, but the webhook response will show `notified:false`.
+2. In Vercel → Settings → Environment Variables → Production, set `STRIPE_SECRET_KEY` from the existing Glamour Retail & Events account and `NEXT_PUBLIC_SITE_URL=https://www.ceremonyverse.com`. Add `RESEND_API_KEY` if email notifications are wanted; `LEAD_NOTIFICATION_EMAIL` defaults to `bhamini@ceremonyverse.com`. Payment processing works without Resend, but the webhook response will show `notified:false`.
 3. Optional: set `NEXT_PUBLIC_CHECKOUT_F300_URL` and/or `NEXT_PUBLIC_CHECKOUT_F799_URL` to exact Stripe Payment Link URLs. If unset, the first-party endpoint creates a hosted Checkout Session. The legacy `NEXT_PUBLIC_STRIPE_FEASIBILITY_URL` remains supported for the $300 offer.
 4. Redeploy to load the Production environment.
 5. In Stripe → Developers → Webhooks, add `https://www.ceremonyverse.com/api/stripe/webhook` and enable exactly:

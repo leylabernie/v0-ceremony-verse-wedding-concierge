@@ -6,7 +6,7 @@ import { GET as checkoutGet } from "../app/api/checkout/route.ts"
 import { POST as webhookPost } from "../app/api/stripe/webhook/route.ts"
 import { proxy } from "../proxy.ts"
 import { buildCheckoutHref } from "../lib/checkout-links.ts"
-import { OFFERS, isOfferId } from "../lib/offers.ts"
+import { OFFERS, PAYMENT_ENTITY, isOfferId } from "../lib/offers.ts"
 
 const envKeys = [
   "STRIPE_SECRET_KEY",
@@ -17,7 +17,8 @@ const envKeys = [
   "NEXT_PUBLIC_STRIPE_FEASIBILITY_URL",
 ] as const
 
-test("server-side offer catalogue has only the two approved USD prices", () => {
+test("server-side offer catalogue has only the two approved USD prices and payment entity", () => {
+  assert.equal(PAYMENT_ENTITY, "Glamour Retail & Events")
   assert.equal(OFFERS.f300.amount, 30_000)
   assert.equal(OFFERS.f799.amount, 79_900)
   assert.equal(isOfferId("f300"), true)
