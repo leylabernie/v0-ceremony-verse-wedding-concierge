@@ -11,10 +11,11 @@ export function SchedulePage({ calendarEmbedUrl }: { calendarEmbedUrl?: string }
       <p>Your first call is free. Bring your dates, destination ideas, and the question you want to discuss. Mini prefers meetings after 5 p.m. Eastern.</p>
       {booking.mode === "embed" && booking.embedUrl ? (
         <section className="space-y-4">
+         <div className="rounded-2xl border border-[#e6dfd5] bg-white p-5 space-y-3"><p className="text-sm font-semibold text-[#2c251d]">Consultation Hours: Monday–Friday after 5:00 PM EST and Saturday–Sunday after 12:00 PM EST.</p><div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"><p className="text-sm text-[#4a4137]">If the calendar below shows limited dates or you need a different time, email <a className="underline font-medium" href="mailto:bhamini@ceremonyverse.com">bhamini@ceremonyverse.com</a> or open the full booking page in a new tab—we&apos;ll open a time that works for your family.</p><a href={booking.directUrl || booking.embedUrl} target="_blank" rel="noopener noreferrer" className="inline-flex shrink-0 items-center justify-center rounded-full bg-[#7a6841] px-5 py-2.5 text-sm font-semibold text-white hover:opacity-90">Open Full Booking Page in New Tab</a></div></div>
           <iframe
             src={booking.embedUrl}
             title="Schedule a free 30-minute consultation with Mini"
-            className="h-[720px] sm:h-[800px] w-full rounded-2xl border border-[#e6dfd5] bg-white"
+            className="min-h-[760px] md:min-h-[680px] h-[720px] sm:h-[800px] w-full rounded-2xl border border-[#e6dfd5] bg-white"
             loading="eager"
           />
           <p className="text-sm">
