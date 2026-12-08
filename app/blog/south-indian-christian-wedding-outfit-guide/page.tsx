@@ -166,6 +166,10 @@ export default function SouthIndianChristianWeddingOutfitGuide() {
               vendor&apos;s current written estimate, then work backward from the first local fitting rather than only the
               wedding date. Include time for one missed approval or required correction.
             </p>
+            <p className="mt-4">
+              If the celebration is in Mexico, match outfit changes, pressing, luggage, and the first fitting to the
+              travel and resort-event calendar. Our <Link href="/indian-destination-wedding-planner-mexico/" className="font-semibold text-[#7a6841] underline">Indian destination wedding planner in Mexico guide</Link> helps families map multi-day event and guest logistics alongside wardrobe decisions.
+            </p>
           </section>
 
           <section className="rounded-2xl border border-[#d9c9ad] bg-[#f4efe7] p-7">

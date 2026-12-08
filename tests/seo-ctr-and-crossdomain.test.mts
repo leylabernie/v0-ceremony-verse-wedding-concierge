@@ -92,6 +92,62 @@ test("GSC priority CTR overrides fit the branded title and description limits", 
   }
 })
 
+test("the requested Mexico planner and Cancún catering metadata match their approved copy", () => {
+  const planner = buildMetadata({
+    path: "/indian-destination-wedding-planner-mexico/",
+    title: "Fallback title",
+    description: "Fallback description",
+  })
+  assert.equal(planner.title, "Destination Indian Wedding Planner in Mexico")
+  assert.equal(`${planner.title} | CeremonyVerse`, "Destination Indian Wedding Planner in Mexico | CeremonyVerse")
+  assert.equal(
+    planner.description,
+    "Plan your Indian destination wedding in Mexico with transparent pricing, vetted South Asian vendors, and direct-from-India wedding outfit sourcing.",
+  )
+
+  const catering = buildMetadata({
+    path: "/blog/indian-wedding-catering-mexico-all-inclusive-resorts/",
+    title: "Fallback title",
+    description: "Fallback description",
+  })
+  assert.deepEqual(catering.title, {
+    absolute: "Indian Destination Wedding in Cancún: Resorts, Costs & Jain Catering",
+  })
+  assert.equal(
+    catering.description,
+    "Compare top Cancún all-inclusive resorts for Indian weddings, real multi-day event budgets, and verified Jain and vegetarian catering checklists.",
+  )
+  assert.ok(catering.description.length < 155)
+})
+
+test("attire guides link contextually to the canonical Mexico destination planner", () => {
+  const southIndianGuide = readFileSync(
+    join(rootDir, "app/blog/south-indian-christian-wedding-outfit-guide/page.tsx"),
+    "utf8",
+  )
+  const orderTimeline = readFileSync(
+    join(rootDir, "app/blog/when-to-order-indian-wedding-outfits-nri-bride/page.tsx"),
+    "utf8",
+  )
+  for (const source of [southIndianGuide, orderTimeline]) {
+    assert.match(source, /href="\/indian-destination-wedding-planner-mexico\/"/)
+  }
+  assert.match(southIndianGuide, /outfit changes, pressing, luggage, and the first fitting/)
+  assert.match(orderTimeline, /flight departure and resort event schedule/)
+})
+
+test("the sourcing page gallery uses a real portfolio photo instead of AI-labeled imagery", () => {
+  const sourcingPage = readFileSync(join(rootDir, "app/buy-indian-wedding-outfits-from-india/page.tsx"), "utf8")
+  const imageSitemapRoute = readFileSync(join(rootDir, "app/sitemap-images.xml/route.ts"), "utf8")
+  assert.match(sourcingPage, /src="\/images\/proof\/prior-outfit-wedding-party\.webp"/)
+  assert.match(sourcingPage, /alt="Real Indian wedding party in coordinated blue and gold outfits with the couple in ceremonial attire"/)
+  assert.match(sourcingPage, /A real wedding-party example: coordinated outfits share a color story/)
+  assert.doesNotMatch(sourcingPage, /AI-generated|pastel-indian-wedding-party-ai-inspiration/)
+  assert.match(imageSitemapRoute, /src: '\/images\/proof\/prior-outfit-wedding-party\.webp', title: 'Real coordinated Indian wedding-party outfits with the couple'/)
+  assert.doesNotMatch(imageSitemapRoute, /pastel-indian-wedding-party-ai-inspiration/)
+  assert.ok(existsSync(join(rootDir, "public/images/proof/prior-outfit-wedding-party.webp")))
+})
+
 test("resolveContextualImage maps category routes to verified existing files in public/images", () => {
   const samplePaths = [
     "/kanchipuram-silk-sarees-usa/",

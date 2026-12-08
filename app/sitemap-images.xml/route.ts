@@ -110,7 +110,7 @@ const imageSitemapEntries: ImageEntry[] = [
   {
     url: `${baseUrl}/buy-indian-wedding-outfits-from-india/`,
     images: [
-      { src: '/images/pastel-indian-wedding-party-ai-inspiration.webp', title: 'Coordinated pastel Indian wedding party palette inspiration' },
+      { src: '/images/proof/prior-outfit-wedding-party.webp', title: 'Real coordinated Indian wedding-party outfits with the couple' },
       { src: '/images/sourcing/real-lehenga-shop.webp', title: 'Indian bridal boutique outfit sourcing' },
       { src: '/images/india-market-sourcing.webp', title: 'Direct wedding wardrobe sourcing from India' },
     ],
