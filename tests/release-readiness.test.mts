@@ -203,22 +203,38 @@ test("the shared next-step section retains its paid action outside the blog layo
   assert.match(html, /Book a Free Consultation/)
 })
 
-test("legacy outfit landing pages redirect to canonical blogs that surface the $799 sourcing service", async () => {
+test("legacy bridal-sourcing aliases redirect directly to the canonical service page", async () => {
   const configMod = await import("../next.config.mjs")
   const config = configMod.default?.default ?? configMod.default
   const redirects = await config.redirects()
-  for (const [source, destination] of [
-    ["/how-to-buy-bridal-lehenga-from-india-to-usa/", "/blog/how-to-buy-bridal-lehenga-from-india-usa/"],
-    ["/buy-sherwani-from-india-usa/", "/blog/how-to-buy-sherwani-from-india-usa/"],
+  const destination = "/buy-indian-wedding-outfits-from-india/"
+  for (const source of [
+    "/how-to-buy-bridal-lehenga-from-india-to-usa/",
+    "/buy-bridal-lehenga-from-india-usa/",
+    "/services/bridal-lehengas/",
   ]) {
     assert.ok(redirects.some((rule) => rule.source === source && rule.destination === destination && rule.permanent))
-    const mod = await import(path.join(process.cwd(), "app", destination, "page.tsx"))
-    const Component = mod.default?.default ?? mod.default
-    const html = renderToStaticMarkup(React.createElement(Component))
-    assert.match(html, /\$799 Guided India Sourcing/)
-    assert.match(html, /href="\/pricing\/?#india-sourcing"/)
-    assert.match(html, /products, shipping, and import costs are (?:separate|additional)/i)
   }
+
+  const mod = await import(path.join(process.cwd(), "app", destination, "page.tsx"))
+  const Component = mod.default?.default ?? mod.default
+  const html = renderToStaticMarkup(React.createElement(Component))
+  assert.match(html, /Indian Wedding Shopping from India/)
+  assert.ok(html.includes(`${SITE_URL}${destination}`))
+})
+
+test("the legacy sherwani landing redirects to a canonical blog that surfaces the $799 sourcing service", async () => {
+  const configMod = await import("../next.config.mjs")
+  const config = configMod.default?.default ?? configMod.default
+  const redirects = await config.redirects()
+  const destination = "/blog/how-to-buy-sherwani-from-india-usa/"
+  assert.ok(redirects.some((rule) => rule.source === "/buy-sherwani-from-india-usa/" && rule.destination === destination && rule.permanent))
+  const mod = await import(path.join(process.cwd(), "app", destination, "page.tsx"))
+  const Component = mod.default?.default ?? mod.default
+  const html = renderToStaticMarkup(React.createElement(Component))
+  assert.match(html, /\$799 Guided India Sourcing/)
+  assert.match(html, /href="\/pricing\/?#india-sourcing"/)
+  assert.match(html, /products, shipping, and import costs are (?:separate|additional)/i)
 })
 
 test("each blog post renders exactly one $300 invitation after its second H2 (including loop-rendered H2 posts), excluding index and author pages", async () => {

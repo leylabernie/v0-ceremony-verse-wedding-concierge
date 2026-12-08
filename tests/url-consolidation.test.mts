@@ -25,9 +25,9 @@ const mappings = [
   ["/guides/hard-rock-riviera-maya-wedding-planning", "/resorts/hard-rock-riviera-maya-indian-wedding/"],
   ["/guides/lopesan-costa-bavaro-wedding-planning", "/resorts/lopesan-costa-bavaro-indian-wedding/"],
   ["/blog/how-to-plan-gujarati-hindu-destination-wedding-mexico", "/gujarati-destination-wedding-mexico/"],
-  ["/how-to-buy-bridal-lehenga-from-india-to-usa", "/blog/how-to-buy-bridal-lehenga-from-india-usa/"],
-  ["/buy-bridal-lehenga-from-india-usa", "/blog/how-to-buy-bridal-lehenga-from-india-usa/"],
-  ["/services/bridal-lehengas", "/blog/how-to-buy-bridal-lehenga-from-india-usa/"],
+  ["/how-to-buy-bridal-lehenga-from-india-to-usa", "/buy-indian-wedding-outfits-from-india/"],
+  ["/buy-bridal-lehenga-from-india-usa", "/buy-indian-wedding-outfits-from-india/"],
+  ["/services/bridal-lehengas", "/buy-indian-wedding-outfits-from-india/"],
   ["/blog/nri-bridal-lehenga-sizing-guide", "/blog/how-to-take-lehenga-measurements-at-home/"],
   ["/planning-tools/budget", "/planning-tools/budget-tracker/"],
   ["/south-indian-christian-wedding-outfits-usa", "/blog/south-indian-christian-wedding-outfit-guide/"],
@@ -103,6 +103,15 @@ test("active outfit pages link directly to the canonical bridal lehenga guide", 
       assert.equal(source.includes(retiredHref), false, `${file} still links through ${retiredHref}`)
     }
   }
+})
+
+test("legacy bridal landing content links to the canonical sourcing service", () => {
+  const source = readFileSync(
+    path.join(process.cwd(), "app/how-to-buy-bridal-lehenga-from-india-to-usa/page.tsx"),
+    "utf8",
+  )
+  assert.ok(source.includes('href="/buy-indian-wedding-outfits-from-india/"'))
+  assert.equal(source.includes('href="/buy-bridal-lehenga-from-india-usa/"'), false)
 })
 
 test("the two canonical outfit blogs use their own URLs in BlogPosting and breadcrumb markup", async () => {
