@@ -59,6 +59,39 @@ test("formatSerpDescription enforces <= 158 chars with clean sentence or clause 
   assert.match(formatted, /\.$/)
 })
 
+test("GSC priority CTR overrides fit the branded title and description limits", () => {
+  const paths = [
+    "/blog/south-indian-christian-wedding-outfit-guide/",
+    "/blog/how-to-take-lehenga-measurements-at-home/",
+    "/blog/indian-wedding-outfit-scams-nri-brides/",
+    "/blog/when-to-order-indian-wedding-outfits-nri-bride/",
+    "/blog/custom-sherwani-sizing-guide-india-usa/",
+    "/blog/nri-wedding-planning-timeline/",
+    "/blog/gujarati-wedding-outfit-guide/",
+    "/guest-logistics-gift-checklist/",
+    "/resorts/hyatt-inclusive-collection-indian-wedding/",
+    "/blog/shipping-indian-wedding-outfits-usa-customs-duties/",
+    "/blog/us-tariffs-indian-wedding-outfits-2026/",
+    "/indian-destination-wedding-planner-mexico/",
+    "/blog/indian-destination-wedding-mexico-complete-guide/",
+    "/destinations/jamaica-indian-wedding/",
+    "/destinations/los-cabos-indian-wedding/",
+    "/indian-destination-wedding-cost/",
+    "/destinations/cancun-indian-wedding/",
+    "/resorts/moon-palace-cancun-indian-wedding/",
+  ]
+
+  for (const route of paths) {
+    const title = formatSerpTitle("Fallback title", route)
+    assert.equal(typeof title, "string", `${route} should fit the branded title template`)
+    const renderedTitle = `${title} | CeremonyVerse`
+    assert.ok(renderedTitle.length <= 60, `${route} title is ${renderedTitle.length} chars: ${renderedTitle}`)
+    const description = formatSerpDescription("Fallback description", route)
+    assert.notEqual(description, "Fallback description", `${route} is missing its description override`)
+    assert.ok(description.length < 155, `${route} description is ${description.length} chars`)
+  }
+})
+
 test("resolveContextualImage maps category routes to verified existing files in public/images", () => {
   const samplePaths = [
     "/kanchipuram-silk-sarees-usa/",
