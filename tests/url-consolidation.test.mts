@@ -69,6 +69,14 @@ test("all destinations are canonical and indexed; retired URLs are absent from b
     assert.equal(imagePages.has(sourceUrl), false, `${sourceUrl} is still in the image sitemap`)
     assert.equal(llms.includes(sourceUrl), false, `${sourceUrl} is still in llms.txt`)
   }
+  for (const legacyPath of [
+    "/planning-tools/budget/",
+    "/planning-tools/guest-logistics/",
+    "/planning-tools/shipping-customs/",
+    "/how-to-buy-bridal-lehenga-from-india-to-usa/",
+  ]) {
+    assert.equal(entries.has(`${SITE_URL}${legacyPath}`), false, `${legacyPath} is still in the page sitemap`)
+  }
   for (const destination of new Set(mappings.map(([, value]) => value))) {
     const url = `${SITE_URL}${destination}`
     assert.equal(entries.has(url), true, `${url} is missing from the page sitemap`)
