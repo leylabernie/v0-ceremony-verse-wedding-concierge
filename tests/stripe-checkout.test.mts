@@ -85,6 +85,15 @@ test("proxy preserves page slash canonicalization without redirecting API/webhoo
   const page = proxy(new NextRequest("https://www.ceremonyverse.com/pricing"))
   assert.equal(page.status, 308)
   assert.equal(page.headers.get("location"), "https://www.ceremonyverse.com/pricing/")
+
+  for (const path of [
+    "/blog/when-to-order-indian-wedding-outfits-nri-bride",
+    "/blog/indian-destination-wedding-puerto-vallarta",
+  ]) {
+    const canonicalPage = proxy(new NextRequest(`https://www.ceremonyverse.com${path}`))
+    assert.equal(canonicalPage.status, 308)
+    assert.equal(canonicalPage.headers.get("location"), `https://www.ceremonyverse.com${path}/`)
+  }
 })
 
 test("webhook rejects an invalid signature and acknowledges a valid irrelevant event", async () => {
