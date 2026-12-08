@@ -51,6 +51,9 @@ export default function TimelineGuidePage() {
         <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "1.125rem", lineHeight: 1.8, color: "#2f2f2f" }}>
 
           <p>A common planning question is whether there is still enough time to source from India. The answer depends on the item, vendor, customization, approvals, shipping, customs, and alteration buffer. Use this timeline as a planning framework—not a guaranteed minimum.</p>
+          <p style={{ marginTop: "1.2rem" }}>
+            For a multi-day celebration in Mexico, add the flight departure and resort event schedule to the same calendar as production, delivery, and the first fitting. The <Link href="/indian-destination-wedding-planner-mexico/" style={{ color: "#7a6841", fontWeight: 600 }}>Indian destination wedding planner in Mexico guide</Link> covers the guest, resort, and event decisions families can coordinate with outfit deadlines.
+          </p>
 
           <h2 style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: "1.7rem", fontWeight: 600, color: "#2f2f2f", marginTop: "2.5rem", marginBottom: "1rem" }}>Build the Timeline Backward from Your Event</h2>
           <div style={{ background: "#fff", border: "1px solid #e6dfd5", borderRadius: "12px", padding: "1.5rem", marginTop: "1rem" }}>

@@ -44,16 +44,16 @@ export default function BuyFromIndiaPage() {
       <section className="px-6 pb-12">
         <figure className="mx-auto max-w-5xl overflow-hidden rounded-2xl border border-[var(--cv-border)] bg-white">
           <Image
-            src="/images/pastel-indian-wedding-party-ai-inspiration.webp"
+            src="/images/proof/prior-outfit-wedding-party.webp"
             width={1536}
             height={1024}
             sizes="(max-width: 1072px) calc(100vw - 48px), 1024px"
             unoptimized
             className="h-auto w-full"
-            alt="AI-generated Indian wedding party wearing coordinated blush, sage, lavender and powder blue outfits in a hotel lobby"
+            alt="Real Indian wedding party in coordinated blue and gold outfits with the couple in ceremonial attire"
           />
           <figcaption className="p-5 text-sm text-[var(--cv-muted)]">
-            AI-generated outfit inspiration — a coordinated pastel palette for a couple, wedding party and family.
+            A real wedding-party example: coordinated outfits share a color story without requiring identical garments.
           </figcaption>
         </figure>
       </section>

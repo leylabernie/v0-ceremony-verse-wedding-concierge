@@ -31,7 +31,7 @@ const BRAND_SUFFIX = ` | ${SITE_NAME}`
 const MAX_SERP_TITLE_LENGTH = 60
 const MAX_SERP_DESCRIPTION_LENGTH = 158
 
-const SERP_TITLE_OVERRIDES: Record<string, string> = {
+const SERP_TITLE_OVERRIDES: Record<string, string | { absolute: string }> = {
   "/": "Indian Destination Wedding Planner — Mexico & Caribbean",
   "/avoid-indian-wedding-shopping-scams/": "Avoid Indian Wedding Shopping Scams — NRI Buyer Guide",
   "/blog/author/mini/": "Articles by Mini Patel — Founder",
@@ -50,7 +50,10 @@ const SERP_TITLE_OVERRIDES: Record<string, string> = {
   "/destinations/jamaica-indian-wedding/": "Indian Destination Weddings in Jamaica",
   "/destinations/los-cabos-indian-wedding/": "Indian Destination Weddings in Los Cabos",
   "/indian-destination-wedding-cost/": "Indian Destination Wedding Cost Breakdown",
-  "/indian-destination-wedding-planner-mexico/": "Indian Destination Wedding Planner in Mexico",
+  "/indian-destination-wedding-planner-mexico/": "Destination Indian Wedding Planner in Mexico",
+  "/blog/indian-wedding-catering-mexico-all-inclusive-resorts/": {
+    absolute: "Indian Destination Wedding in Cancún: Resorts, Costs & Jain Catering",
+  },
   "/resorts/hyatt-inclusive-collection-indian-wedding/": "Hyatt Inclusive Collection Indian Weddings",
   "/resorts/moon-palace-cancun-indian-wedding/": "Moon Palace Cancún Indian Wedding Guide",
   "/blog/south-asian-destination-wedding-guide/": "South Asian Destination Wedding Room Blocks Guide",
@@ -87,14 +90,14 @@ const SERP_DESCRIPTION_OVERRIDES: Record<string, string> = {
   "/blog/south-indian-christian-wedding-outfit-guide/": "Madhuram Veppu, Church & Reception outfit checklist for NRI brides & families—plus U.S. sizing, custom tailoring, and India shipping timelines.",
   "/blog/shipping-indian-wedding-outfits-usa-customs-duties/": "Understand U.S. customs duties, DHL/FedEx shipping rates, and delivery timelines when importing bridal lehengas and family outfits from India.",
   "/blog/us-tariffs-indian-wedding-outfits-2026/": "How 2026 U.S. import duties and customs rules affect bridal lehengas, sherwanis, and bulk family outfit orders shipped from India—with cost tips.",
-  "/blog/indian-wedding-catering-mexico-all-inclusive-resorts/": "How Mexico all-inclusive resort kitchens handle Gujarati, Jain, and Hindu wedding menus, outside-chef policies, tastings, and per-event catering fees.",
+  "/blog/indian-wedding-catering-mexico-all-inclusive-resorts/": "Compare top Cancún all-inclusive resorts for Indian weddings, real multi-day event budgets, and verified Jain and vegetarian catering checklists.",
   "/blog/indian-destination-wedding-mexico-complete-guide/": "Complete 4-day plan, real host budgets, resort comparisons, baraat rules, and Indian/Jain catering options for weddings in Cancún and Riviera Maya.",
   "/blog/south-asian-destination-wedding-guide/": "How to structure multi-day room blocks at all-inclusive resorts in Mexico and the Caribbean for Gujarati and Hindu weddings, concessions, and event venues.",
   "/destinations/jamaica-indian-wedding/": "Compare Montego Bay and Ocho Rios resorts for multi-day Hindu and Gujarati weddings—Indian catering, baraat rules, flight access, and host costs.",
   "/destinations/los-cabos-indian-wedding/": "Plan a Hindu or South Asian wedding in Los Cabos—compare resort buyouts, outdoor mandap spaces, Indian catering options, and total host budgets.",
   "/destinations/cancun-indian-wedding/": "Compare Cancún all-inclusive resorts for Gujarati and Hindu weddings—baraat permits, Jain/Indian catering rules, guest flights, and real host costs.",
   "/guest-logistics-gift-checklist/": "Plan airport transfers, welcome bags, room-block reminders, and multi-day event schedules for Indian destination weddings without guest confusion.",
-  "/indian-destination-wedding-planner-mexico/": "Plan a Gujarati or Hindu wedding in Cancún, Riviera Maya, or Los Cabos. Compare real resort contracts, Indian catering & host costs before signing.",
+  "/indian-destination-wedding-planner-mexico/": "Plan your Indian destination wedding in Mexico with transparent pricing, vetted South Asian vendors, and direct-from-India wedding outfit sourcing.",
   "/indian-destination-wedding-cost/": "See real total host costs for 3- to 4-day Indian destination weddings in Mexico and the Caribbean—venues, Indian catering, decor, and room blocks.",
   "/resorts/hyatt-inclusive-collection-indian-wedding/": "Compare Hyatt Ziva, Dreams & Secrets resorts for Indian weddings—baraat approvals, mandap spaces, Indian catering rules, and real host costs.",
   "/resorts/moon-palace-cancun-indian-wedding/": "Real host costs, South Asian wedding packages, baraat routes, Indian/Jain catering protocols, and room-block terms at Moon Palace Cancún.",
@@ -146,6 +149,8 @@ export function resolveContextualImage(normalizedPath: string, explicitImage?: s
 
 export function formatSerpTitle(rawTitle: string, normalizedPath?: string): Metadata["title"] {
   const override = normalizedPath ? SERP_TITLE_OVERRIDES[normalizedPath] : undefined
+  if (override && typeof override !== "string") return override
+
   const cleaned = (override ?? rawTitle)
     .replace(/\s*[|—–-]\s*CeremonyVerse\s*$/i, "")
     .replace(/\s+/g, " ")
