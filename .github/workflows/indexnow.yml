@@ -1,0 +1,45 @@
+name: IndexNow
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Wait for Vercel deploy
+        run: sleep 90
+      - name: Submit sitemap to IndexNow
+        env:
+          INDEXNOW_SECRET: ${{ secrets.INDEXNOW_SECRET }}
+        run: |
+          python3 - << 'PY'
+          import os
+          import json
+          import urllib.request
+          import xml.etree.ElementTree as ET
+
+          sitemap_url = "https://www.ceremonyverse.com/sitemap.xml"
+          with urllib.request.urlopen(sitemap_url) as resp:
+              xml_data = resp.read()
+
+          ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+          root = ET.fromstring(xml_data)
+          urls = [elem.text.strip() for elem in root.findall(".//sm:loc", ns) if elem.text]
+
+          payload = json.dumps({"urls": urls}).encode("utf-8")
+          req = urllib.request.Request(
+              "https://www.ceremonyverse.com/api/indexnow",
+              data=payload,
+              headers={
+                  "Content-Type": "application/json",
+                  "X-IndexNow-Secret": os.environ["INDEXNOW_SECRET"],
+              },
+              method="POST",
+          )
+          with urllib.request.urlopen(req) as resp2:
+              body = resp2.read().decode("utf-8", errors="replace")
+              print(resp2.status)
+              print(body)
+          PY
