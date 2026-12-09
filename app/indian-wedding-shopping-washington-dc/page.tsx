@@ -7,6 +7,7 @@ export const metadata = buildMetadata({
   title: "Indian Wedding Shopping from India — Washington DC",
   description: "DMV families can research Indian wedding outfits from India with eligible live review, written approvals, and delivery coordination across DC, Maryland, and Virginia.",
   keywords: "Indian wedding shopping Washington DC, DC bridal lehenga, NRI wedding concierge DC, Indian wedding outfits Maryland Virginia, buy Indian wedding outfits DMV, Indian wedding shopping DC area",
+  authorName: "Mini",
 });
 
 const serviceSchema = buildServiceSchema({
@@ -46,6 +47,32 @@ export default function WashingtonDCPage() {
       </section>
 
       <NorthAmericaCoverage guideName="Washington, D.C. and the DMV" />
+
+      {/* DMV shopping reality — scattered DMV boutiques, Northern Virginia concentration, alteration buffer */}
+      <section style={{ padding: "48px 24px", background: "#fff" }}>
+        <div style={{ maxWidth: "900px", margin: "0 auto" }}>
+          <h2 style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: "1.8rem", fontWeight: 600, color: "#1f1f1f", textAlign: "center", marginBottom: "12px" }}>
+            DMV boutiques and Northern Virginia corridors vs. remote India sourcing
+          </h2>
+          <p style={{ fontSize: "15px", lineHeight: 1.6, color: "#6b5d53", textAlign: "center", maxWidth: "680px", margin: "0 auto 32px" }}>
+            The DMV has scattered Indian bridal options in Northern Virginia and parts of Maryland, but no single dense corridor that reliably covers a multi-day family order.
+          </p>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "20px" }}>
+            <div style={{ background: "#f9f6f3", borderRadius: "14px", padding: "24px", border: "1px solid #e6dfd5" }}>
+              <h3 style={{ fontWeight: 600, fontSize: "17px", color: "#1f1f1f", marginBottom: "8px" }}>Northern Virginia and Maryland showroom vs. India option</h3>
+              <p style={{ fontSize: "17px", lineHeight: 1.6, color: "#4d403a" }}>
+                Families in Arlington, Fairfax, Tysons, and Rockville may find individual South Asian showrooms, but one store rarely carries the full size, color, and ceremony set for a 10-person order. Some DMV families drive to Edison or New York to shop, while others compare a written DMV quote next to an itemized India option — product + service tier + shipping + customs estimate — through CeremonyVerse. No store addresses or savings guarantees are listed because inventory shifts seasonally.
+              </p>
+            </div>
+            <div style={{ background: "#f9f6f3", borderRadius: "14px", padding: "24px", border: "1px solid #e6dfd5" }}>
+              <h3 style={{ fontWeight: 600, fontSize: "17px", color: "#1f1f1f", marginBottom: "8px" }}>Alteration buffers with DMV tailors</h3>
+              <p style={{ fontSize: "17px", lineHeight: 1.6, color: "#4d403a" }}>
+                Bridal blouse take-ins, lehenga hemming, and sherwani adjustments are typically finished locally in the DMV after delivery. Shops that handle Indian garment alterations around Northern Virginia and suburban Maryland are busiest April–June and September–November. CeremonyVerse builds a 14–21 day alteration buffer into the delivery plan and documents who owns fit after carrier handoff, so you are not relying on a last-week appointment.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* Why DMV */}
       <section style={{ padding: "48px 24px", background: "#fff" }}>

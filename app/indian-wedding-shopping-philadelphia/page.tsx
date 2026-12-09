@@ -5,6 +5,7 @@ export const metadata = buildMetadata({
   path: "/indian-wedding-shopping-philadelphia/",
   title: "Philadelphia Indian Wedding Shopping Concierge",
   description: "Philadelphia-area families can coordinate Indian wedding outfits from India with vendor research, eligible live review, measurements, written approvals, inspection checkpoints, and delivery planning.",
+  authorName: "Mini",
 });
 
 const serviceSchema = buildServiceSchema({
@@ -72,6 +73,32 @@ export default function PhiladelphiaPage() {
       </section>
 
       <NorthAmericaCoverage guideName="Philadelphia" />
+
+      {/* Philadelphia shopping reality — no large local corridor, Edison day trips, alteration buffer */}
+      <section style={{ padding: "48px 24px", background: "#fff" }}>
+        <div style={{ maxWidth: "900px", margin: "0 auto" }}>
+          <h2 style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: "1.8rem", fontWeight: 600, color: "#1f1f1f", textAlign: "center", marginBottom: "12px" }}>
+            Philadelphia has no large Indian bridal corridor — what that means
+          </h2>
+          <p style={{ fontSize: "15px", lineHeight: 1.6, color: "#6b5d53", textAlign: "center", maxWidth: "680px", margin: "0 auto 32px" }}>
+            Unlike Edison/Oak Tree Road or Jackson Heights, the Philadelphia area has no dense concentration of South Asian bridal showrooms. Most families who want to see fabrics in person drive to Edison/Iselin or make a day trip to Hicksville, then weigh that trip against remote India sourcing.
+          </p>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "20px" }}>
+            <div style={{ background: "#f9f6f3", borderRadius: "14px", padding: "24px", border: "1px solid #e6dfd5" }}>
+              <h3 style={{ fontWeight: 600, fontSize: "17px", color: "#1f1f1f", marginBottom: "8px" }}>Edison/Oak Tree Road day trips vs. remote India sourcing</h3>
+              <p style={{ fontSize: "17px", lineHeight: 1.6, color: "#4d403a" }}>
+                Many Philadelphia families drive to Oak Tree Road in Edison or India Square in Iselin to compare bridal lehengas and sherwanis in person. For a multi-day Gujarati or Hindu wedding with custom sizes and colors for the full family, one showroom may not have the complete range. CeremonyVerse lets you compare a written Edison quote next to an itemized India option — product + service tier + shipping + customs estimate — without assuming either path is uniformly better. No store addresses or savings guarantees are listed because inventory shifts seasonally.
+              </p>
+            </div>
+            <div style={{ background: "#f9f6f3", borderRadius: "14px", padding: "24px", border: "1px solid #e6dfd5" }}>
+              <h3 style={{ fontWeight: 600, fontSize: "17px", color: "#1f1f1f", marginBottom: "8px" }}>Alteration buffers with Philadelphia-area tailors</h3>
+              <p style={{ fontSize: "17px", lineHeight: 1.6, color: "#4d403a" }}>
+                Bridal blouse take-ins, lehenga hemming, and sherwani adjustments are typically finished locally in the Philadelphia area after delivery. Shops that handle Indian garment alterations in Philadelphia, the Main Line, and South Jersey are busiest April–June and October–November. CeremonyVerse builds a 14–21 day alteration buffer into the delivery plan and documents who owns fit after carrier handoff, so you are not relying on a last-week appointment.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* Why Philadelphia */}
       <section style={{ padding: "48px 24px", background: "#fff" }}>

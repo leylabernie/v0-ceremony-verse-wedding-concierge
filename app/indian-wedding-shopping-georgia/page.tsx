@@ -7,6 +7,7 @@ export const metadata = buildMetadata({
   title: "Indian Wedding Shopping from India — Georgia",
   description: "Atlanta and Georgia families can research bridal, groom, and family wedding outfits from India with eligible live review, written approvals, and delivery coordination.",
   keywords: "Indian wedding shopping Georgia, Atlanta bridal lehenga, Indian wedding outfits Atlanta GA, NRI wedding concierge Georgia, buy Indian wedding outfits Georgia, Indian wedding shopping Atlanta",
+  authorName: "Mini",
 });
 
 const serviceSchema = buildServiceSchema({
@@ -46,6 +47,32 @@ export default function GeorgiaPage() {
       </section>
 
       <NorthAmericaCoverage guideName="Georgia" />
+
+      {/* Georgia shopping reality — Buford Highway vs India sourcing, alteration buffer */}
+      <section style={{ padding: "48px 24px", background: "#fff" }}>
+        <div style={{ maxWidth: "900px", margin: "0 auto" }}>
+          <h2 style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: "1.8rem", fontWeight: 600, color: "#1f1f1f", textAlign: "center", marginBottom: "12px" }}>
+            Buford Highway and Atlanta corridors vs. remote India sourcing
+          </h2>
+          <p style={{ fontSize: "15px", lineHeight: 1.6, color: "#6b5d53", textAlign: "center", maxWidth: "680px", margin: "0 auto 32px" }}>
+            In the Atlanta area, many families browse the Buford Highway corridor for South Asian bridal options, then find that one store rarely has the full ceremony set for a multi-day Gujarati or Hindu wedding.
+          </p>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "20px" }}>
+            <div style={{ background: "#f9f6f3", borderRadius: "14px", padding: "24px", border: "1px solid #e6dfd5" }}>
+              <h3 style={{ fontWeight: 600, fontSize: "17px", color: "#1f1f1f", marginBottom: "8px" }}>Buford Highway showroom quotes vs. India option</h3>
+              <p style={{ fontSize: "17px", lineHeight: 1.6, color: "#4d403a" }}>
+                Shops along Buford Highway let families see fabrics in person, but carrying every size, color, and ceremony set for a 10-person family order is rare. CeremonyVerse lets you place a written Buford Highway quote next to an itemized India option — product + service tier + shipping + customs estimate — without assuming either path is uniformly better. No store addresses or savings guarantees are listed because inventory shifts seasonally.
+              </p>
+            </div>
+            <div style={{ background: "#f9f6f3", borderRadius: "14px", padding: "24px", border: "1px solid #e6dfd5" }}>
+              <h3 style={{ fontWeight: 600, fontSize: "17px", color: "#1f1f1f", marginBottom: "8px" }}>Alteration buffers with Georgia tailors</h3>
+              <p style={{ fontSize: "17px", lineHeight: 1.6, color: "#4d403a" }}>
+                Bridal blouse take-ins, lehenga hemming, and sherwani sleeve adjustments are typically finished locally in Georgia after delivery. Shops that handle Indian garment alterations around the Buford Highway corridor and greater Atlanta suburbs are busiest March–June and September–November. CeremonyVerse builds a 14–21 day alteration buffer into the delivery plan and documents who owns fit after carrier handoff.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* Why Georgia */}
       <section style={{ padding: "48px 24px", background: "#fff" }}>
