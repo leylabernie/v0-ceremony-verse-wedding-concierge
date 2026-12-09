@@ -1,5 +1,3 @@
-
-
 import Link from "next/link";
 import { NorthAmericaCoverage } from "@/components/north-america-coverage";
 import {
@@ -17,6 +15,7 @@ export const metadata = buildMetadata({
     "Texas families in Houston and DFW can research bridal and family wedding outfits from India with eligible live review, written approvals, and delivery coordination.",
   keywords:
     "Indian wedding shopping Texas, bridal lehenga Houston, Indian wedding outfits Dallas, Indian bridal wear Texas, wedding shopping from India Texas",
+  authorName: "Mini",
 });
 
 const serviceSchema = buildServiceSchema({
@@ -46,9 +45,14 @@ const breadcrumbSchema = buildBreadcrumb([
 
 const texasFaqs = [
   {
-    question: "How do I compare India sourcing with Texas boutique prices?",
+    question: "Can we compare Hillcroft or Richardson showroom quotes with an India option in writing?",
     answer:
-      "Compare the approved product, CeremonyVerse service tier, shipping, customs estimate, alteration allowance, timeline, and return terms with written Texas boutique quotes. There is no universal savings percentage.",
+      "Yes. If you have collected written quotes along Hillcroft Avenue in Houston or the Richardson/Plano corridor in DFW, CeremonyVerse organizes those quotes side-by-side with a documented India option — each with written specifications, price components, lead time, customization terms, and available remedy terms. No savings percentage is promised.",
+  },
+  {
+    question: "How do you handle a family split between Houston and Dallas–Fort Worth?",
+    answer:
+      "When relatives are spread between Houston, Dallas–Fort Worth, Austin, and San Antonio, one coordinator maintains dated measurement and approval records, coordinates eligible pre-shipping review when the vendor and item allow it, and hands off tracked shipment to each Texas delivery address. Carrier and customs dates remain estimates.",
   },
   {
     question: "Do you coordinate delivery outside Houston and Dallas–Fort Worth?",
@@ -89,24 +93,40 @@ export default function IndianWeddingShoppingTexasPage() {
 
       <NorthAmericaCoverage guideName="Texas" />
 
-      {/* Pain Points */}
+      {/* Pain Points — Texas-specific corridors */}
       <section style={{ padding: "48px 24px", background: "#fff" }}>
         <div style={{ maxWidth: "900px", margin: "0 auto" }}>
-          <h2 style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: "1.8rem", fontWeight: 600, color: "#1f1f1f", textAlign: "center", marginBottom: "32px" }}>
-            Why Texas families struggle with Indian wedding shopping
+          <h2 style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: "1.8rem", fontWeight: 600, color: "#1f1f1f", textAlign: "center", marginBottom: "12px" }}>
+            Why Texas families need a different shopping plan than the template
           </h2>
+          <p style={{ fontSize: "15px", lineHeight: 1.6, color: "#6b5d53", textAlign: "center", maxWidth: "680px", margin: "0 auto 32px" }}>
+            Texas Indian bridal shopping is not one neighborhood. Houston families browse Hillcroft Avenue; DFW families cluster around Richardson, Plano, and Irving corridors. Both get busy on weekends, and coordinating a multi-event wardrobe across Houston and Dallas households is where a single documented process helps.
+          </p>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: "20px" }}>
-            {[
-              { title: "Local vs. India Options", desc: "Texas families can compare local boutique quotes with an itemized India-sourcing estimate that includes the product, service tier, shipping, and customs estimate." },
-              { title: "Long-Distance Coordination", desc: "When relatives are spread across Houston, Dallas–Fort Worth, Austin, and San Antonio, one measurement and approval process keeps decisions organized." },
-              { title: "Limited Travel Time", desc: "Remote review can help families who cannot set aside an international shopping trip while managing work, events, and wedding decisions." },
-              { title: "Custom Requirements", desc: "Written references, live review when available, and documented approvals help families communicate fabric, color, embroidery, sizing, and ceremony requirements." },
-            ].map((item) => (
-              <div key={item.title} style={{ background: "#f9f6f3", borderRadius: "14px", padding: "24px", border: "1px solid #e6dfd5" }}>
-                <h3 style={{ fontWeight: 600, fontSize: "17px", color: "#1f1f1f", marginBottom: "8px" }}>{item.title}</h3>
-                <p style={{ fontSize: "17px", lineHeight: 1.6, color: "#4d403a" }}>{item.desc}</p>
-              </div>
-            ))}
+            <div style={{ background: "#f9f6f3", borderRadius: "14px", padding: "24px", border: "1px solid #e6dfd5" }}>
+              <h3 style={{ fontWeight: 600, fontSize: "17px", color: "#1f1f1f", marginBottom: "8px" }}>Hillcroft Avenue in Houston vs. remote India sourcing</h3>
+              <p style={{ fontSize: "17px", lineHeight: 1.6, color: "#4d403a" }}>
+                Houston’s Hillcroft corridor concentrates South Asian bridal showrooms where families can see lehengas, sarees, and sherwanis in person. For a multi-day wedding with custom sizes, color stories, and ceremony sets for bride, groom, parents, and siblings, one Hillcroft showroom may not carry the full range. CeremonyVerse lets you compare a written Hillcroft quote next to an itemized India option (product + service tier + shipping + customs estimate) without assuming either path is automatically better. No store addresses are listed because inventory and availability change frequently.
+              </p>
+            </div>
+            <div style={{ background: "#f9f6f3", borderRadius: "14px", padding: "24px", border: "1px solid #e6dfd5" }}>
+              <h3 style={{ fontWeight: 600, fontSize: "17px", color: "#1f1f1f", marginBottom: "8px" }}>Richardson and DFW corridors and weekend crowds</h3>
+              <p style={{ fontSize: "17px", lineHeight: 1.6, color: "#4d403a" }}>
+                In Dallas–Fort Worth, many families shop the Richardson and Plano corridors and nearby Irving for South Asian bridal and menswear. Weekend appointments book quickly, and driving between Houston and DFW for fittings costs a day. When one household is in Houston and another in Plano or Austin, decisions happen over photos and group chats. One measurement and approval record keeps those decisions organized instead of scattered.
+              </p>
+            </div>
+            <div style={{ background: "#f9f6f3", borderRadius: "14px", padding: "24px", border: "1px solid #e6dfd5" }}>
+              <h3 style={{ fontWeight: 600, fontSize: "17px", color: "#1f1f1f", marginBottom: "8px" }}>Alteration buffers with Texas tailors</h3>
+              <p style={{ fontSize: "17px", lineHeight: 1.6, color: "#4d403a" }}>
+                Bridal blouse take-ins, lehenga hemming, and sherwani adjustments are typically finished locally in Texas after delivery. Shops that handle Indian garment alterations along the Hillcroft and Richardson corridors are busiest April–June and October–November — peak wedding months for Texas families. CeremonyVerse builds a written alteration buffer into your delivery plan (often 14–21 days before the first event) and documents who owns fit after carrier handoff, so you are not relying on a last-week appointment.
+              </p>
+            </div>
+            <div style={{ background: "#f9f6f3", borderRadius: "14px", padding: "24px", border: "1px solid #e6dfd5" }}>
+              <h3 style={{ fontWeight: 600, fontSize: "17px", color: "#1f1f1f", marginBottom: "8px" }}>How local Texas markups compare to a documented India estimate</h3>
+              <p style={{ fontSize: "17px", lineHeight: 1.6, color: "#4d403a" }}>
+                Texas boutiques factor in showroom overhead, imported inventory carrying costs, and in-store tailoring. India sourcing shifts that cost structure to vendor price plus CeremonyVerse’s flat service tier ($799 Guided Sourcing or $2,499 Full Bridal Concierge), plus shipment, insurance, customs duties, taxes, brokerage, and local alterations. Both paths vary by item and season, and neither is uniformly cheaper. CeremonyVerse organizes a line-item comparison with written lead times, available review checkpoints, and remedy terms — not a savings guarantee — so your family can decide on documented scope and timing.
+              </p>
+            </div>
           </div>
         </div>
       </section>
@@ -119,13 +139,13 @@ export default function IndianWeddingShoppingTexasPage() {
           </h2>
           <div style={{ fontSize: "17px", lineHeight: 1.8, color: "#4d403a" }}>
             <p style={{ marginBottom: "16px" }}>
-              CeremonyVerse is a US-based Indian wedding shopping concierge. Our strongest stated working relationships are in Surat and Delhi; other vendors are considered when the requested item, capacity, documentation, and terms can be responsibly reviewed.
+              CeremonyVerse is a US-based Indian wedding shopping concierge. Our strongest stated working relationships are in Surat and Delhi; other vendors are considered when the requested item, capacity, documentation, and terms can be responsibly reviewed. We do not list specific Texas store addresses, because a single address can mislead when inventory, tailors, and delivery windows change month to month.
             </p>
             <p style={{ marginBottom: "16px" }}>
-              Share your wedding vision, ceremony schedule, and budget. We coordinate eligible live shopping sessions so you can review fabrics, colors, and embroidery options. After written approval, we organize measurements, order details, available pre-shipping review, and tracked delivery to your Texas address.
+              Share your wedding vision, ceremony schedule, and budget. If you have already collected written quotes along Hillcroft Avenue in Houston or the Richardson corridor in DFW, we organize those quotes side-by-side with a documented India option — each with written specifications, price components, stated lead time, customization terms, and available remedy terms — so the trade-offs are visible before payment.
             </p>
             <p style={{ marginBottom: "16px" }}>
-              Texas families often plan grand, multi-day celebrations. We understand the scale involved — coordinating outfits for Sangeet, Haldi, Mehndi, the main ceremony, and reception across the entire family. Our concierge approach means one point of contact managing it all.
+              When relatives are split — for example, bride’s family in Houston and groom’s in Plano — one coordinator maintains dated measurement and approval records, coordinates eligible live or recorded item review when the vendor and item allow it, and hands off tracked shipment to each Texas delivery address. Carrier, declared value, insurance options, and alteration buffer are documented separately from the garment cost. Texas weddings span many traditions and venues; we begin with your family’s approved ceremony and clothing requirements rather than assuming one set of rules applies to every community.
             </p>
           </div>
         </div>

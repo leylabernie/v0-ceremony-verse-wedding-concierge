@@ -7,6 +7,7 @@ export const metadata = buildMetadata({
   title: "Indian Wedding Shopping from India — Massachusetts",
   description: "Boston and Massachusetts families can research Indian wedding outfits from India with eligible live review, written approvals, available pre-shipping review, and delivery coordination.",
   keywords: "Indian wedding shopping Massachusetts, Boston bridal lehenga, Indian wedding outfits Boston MA, NRI wedding concierge Massachusetts, buy Indian wedding outfits Massachusetts, Indian wedding shopping Boston, Indian bridal wear Boston",
+  authorName: "Mini",
 });
 
 const serviceSchema = buildServiceSchema({
@@ -46,6 +47,32 @@ export default function MassachusettsPage() {
       </section>
 
       <NorthAmericaCoverage guideName="Massachusetts" />
+
+      {/* Massachusetts shopping reality — Route 9 Framingham, alteration buffer */}
+      <section style={{ padding: "48px 24px", background: "#fff" }}>
+        <div style={{ maxWidth: "900px", margin: "0 auto" }}>
+          <h2 style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: "1.8rem", fontWeight: 600, color: "#1f1f1f", textAlign: "center", marginBottom: "12px" }}>
+            Route 9, Boston corridors vs. remote India sourcing
+          </h2>
+          <p style={{ fontSize: "15px", lineHeight: 1.6, color: "#6b5d53", textAlign: "center", maxWidth: "680px", margin: "0 auto 32px" }}>
+            Massachusetts has no single dense Indian bridal corridor. Some families visit shops along Route 9 in Framingham or small clusters around Boston and Cambridge, then weigh that limited selection against a documented India option.
+          </p>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "20px" }}>
+            <div style={{ background: "#f9f6f3", borderRadius: "14px", padding: "24px", border: "1px solid #e6dfd5" }}>
+              <h3 style={{ fontWeight: 600, fontSize: "17px", color: "#1f1f1f", marginBottom: "8px" }}>Route 9 Framingham showroom vs. India option</h3>
+              <p style={{ fontSize: "17px", lineHeight: 1.6, color: "#4d403a" }}>
+                Shops along Route 9 in Framingham let Massachusetts families see fabrics in person, but a single store rarely carries the full ceremony set for a multi-day family order. CeremonyVerse lets you compare any written local quote next to an itemized India option — product + service tier + shipping + customs estimate — without assuming either path is uniformly better. No store addresses or savings guarantees are listed because inventory shifts seasonally.
+              </p>
+            </div>
+            <div style={{ background: "#f9f6f3", borderRadius: "14px", padding: "24px", border: "1px solid #e6dfd5" }}>
+              <h3 style={{ fontWeight: 600, fontSize: "17px", color: "#1f1f1f", marginBottom: "8px" }}>Alteration buffers with Massachusetts tailors</h3>
+              <p style={{ fontSize: "17px", lineHeight: 1.6, color: "#4d403a" }}>
+                Bridal blouse take-ins, lehenga hemming, and sherwani adjustments are typically finished locally in Massachusetts after delivery. Shops that handle Indian garment alterations around Route 9, Boston, and Cambridge are busiest May–June and September–October. CeremonyVerse builds a 14–21 day alteration buffer into the delivery plan and documents who owns fit after carrier handoff, so you are not relying on a last-week appointment.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* Why Massachusetts */}
       <section style={{ padding: "48px 24px", background: "#fff" }}>

@@ -22,6 +22,7 @@ export const metadata = buildMetadata({
     "indian wedding concierge chicago",
     "indian bridal wear illinois",
   ],
+  authorName: "Mini",
 })
 
 // ─── STRUCTURED DATA ────────────────────────────────────────────────────────
@@ -40,9 +41,9 @@ const breadcrumbSchema = buildBreadcrumb([
 
 const faqSchema = buildFaqSchema([
   {
-    question: "How do I compare India sourcing with a Chicago boutique quote?",
+    question: "Can we compare Devon Avenue quotes with an India option in writing?",
     answer:
-      "There is no universal savings percentage. Compare the approved product, CeremonyVerse service tier, shipping, customs estimate, alteration allowance, timeline, and return terms with written Illinois boutique quotes.",
+      "Yes. If you have collected written quotes along Devon Avenue in Chicago, CeremonyVerse organizes those quotes side-by-side with a documented India option — each with written specifications, price components, lead time, customization terms, and available remedy terms. No savings percentage is promised.",
   },
   {
     question: "Do you serve brides in cities outside Chicago, like Naperville, Schaumburg, or Aurora?",
@@ -60,14 +61,14 @@ const faqSchema = buildFaqSchema([
       "Yes. Illinois Indian weddings — particularly in Chicago and Naperville — are often grand multi-day events spanning Mehndi, Haldi, Sangeet, the main ceremony, and reception. We coordinate outfits for the entire wedding party across all ceremonies: bride, groom, bridesmaids, groomsmen, both families, and even ceremonial items. One point of contact managing everything end-to-end.",
   },
   {
+    question: "How far ahead should we book Illinois tailors for alterations?",
+    answer:
+      "Shops that handle Indian garment alterations along Devon Avenue and around Schaumburg and Naperville corridors are busiest April–June and October–November. CeremonyVerse builds a 14–21 day alteration buffer into the delivery plan and documents who owns fit after carrier handoff, so you are not relying on a last-week appointment.",
+  },
+  {
     question: "How long does shipping from India to Illinois take?",
     answer:
       "Carrier timing depends on origin, destination, service level, shipment details, handoff, customs, and final-mile conditions. The written quote identifies the carrier, current estimate, required documents, customs responsibilities, tracking, and claim process; timing and assessments are not guaranteed.",
-  },
-  {
-    question: "What is the best time to start sourcing my Indian wedding outfits?",
-    answer:
-      "Start as early as practical. The usable lead time depends on the selected item, customization, vendor capacity, approvals, shipping, customs, and alteration buffer. CeremonyVerse confirms the available timeline before an order is approved and does not promise rush production or delivery.",
   },
 ])
 
@@ -149,7 +150,7 @@ export default function IndianWeddingShoppingIllinoisPage() {
 
       <NorthAmericaCoverage guideName="Illinois" />
 
-      {/* ─── PAIN POINTS ─────────────────────────────────────────────────── */}
+      {/* ─── PAIN POINTS — Illinois-specific corridors ───────────────────── */}
       <section style={{ padding: "48px 24px", background: "#fff" }}>
         <div style={{ maxWidth: "900px", margin: "0 auto" }}>
           <h2
@@ -159,11 +160,14 @@ export default function IndianWeddingShoppingIllinoisPage() {
               fontWeight: 600,
               color: "#1f1f1f",
               textAlign: "center",
-              marginBottom: "32px",
+              marginBottom: "12px",
             }}
           >
-            Why Illinois families struggle with Indian wedding shopping
+            Why Illinois families need a different shopping plan than the template
           </h2>
+          <p style={{ fontSize: "15px", lineHeight: 1.6, color: "#6b5d53", textAlign: "center", maxWidth: "680px", margin: "0 auto 32px" }}>
+            Chicago-area South Asian shopping concentrates along Devon Avenue; suburban families cluster around Schaumburg, Naperville, and Aurora corridors. All get busy on weekends, and coordinating a multi-household wardrobe across the city and suburbs is where a single documented process helps.
+          </p>
           <div
             style={{
               display: "grid",
@@ -171,48 +175,30 @@ export default function IndianWeddingShoppingIllinoisPage() {
               gap: "20px",
             }}
           >
-            {[
-              {
-                title: "Limited Devon Avenue Selection",
-                desc: "Devon Avenue gives Chicago-area families an in-person shopping option. Compare local inventory with documented India-sourcing quotes using the same item, customization, shipping, customs, alteration, timing, and remedy assumptions.",
-              },
-              {
-                title: "Harsh Illinois Winters",
-                desc: "Remote review can reduce the need for an international shopping trip. Availability depends on the selected vendor and item, and the family approves the documented references before purchase.",
-              },
-              {
-                title: "High Local Prices",
-                desc: "Indian wedding boutiques on Devon Avenue and in Naperville carry significant overhead. The same bridal lehenga available in Chandni Chowk or Surat for a fraction of the price gets marked up substantially once it reaches an Illinois showroom.",
-              },
-              {
-                title: "Spread-Out Communities",
-                desc: "When family members are spread across Chicago, Naperville, Schaumburg, Aurora, and other cities, one shared measurement, item, and approval record can keep the order organized.",
-              },
-            ].map((item) => (
-              <div
-                key={item.title}
-                style={{
-                  background: "#f9f6f3",
-                  borderRadius: "14px",
-                  padding: "24px",
-                  border: "1px solid #e6dfd5",
-                }}
-              >
-                <h3
-                  style={{
-                    fontWeight: 600,
-                    fontSize: "17px",
-                    color: "#1f1f1f",
-                    marginBottom: "8px",
-                  }}
-                >
-                  {item.title}
-                </h3>
-                <p style={{ fontSize: "17px", lineHeight: 1.6, color: "#4d403a" }}>
-                  {item.desc}
-                </p>
-              </div>
-            ))}
+            <div style={{ background: "#f9f6f3", borderRadius: "14px", padding: "24px", border: "1px solid #e6dfd5" }}>
+              <h3 style={{ fontWeight: 600, fontSize: "17px", color: "#1f1f1f", marginBottom: "8px" }}>Devon Avenue vs. remote India sourcing</h3>
+              <p style={{ fontSize: "17px", lineHeight: 1.6, color: "#4d403a" }}>
+                Many Illinois families visit showrooms along Devon Avenue in Chicago to see bridal lehengas, sarees, and sherwanis in person. For a multi-day wedding with custom sizes, colors, and ceremony sets for bride, groom, parents, and siblings, one Devon Avenue showroom may not carry the full range. CeremonyVerse lets you compare a written Devon Avenue quote next to an itemized India option (product + service tier + shipping + customs estimate) without assuming either path is automatically better. No store addresses are listed because inventory shifts seasonally.
+              </p>
+            </div>
+            <div style={{ background: "#f9f6f3", borderRadius: "14px", padding: "24px", border: "1px solid #e6dfd5" }}>
+              <h3 style={{ fontWeight: 600, fontSize: "17px", color: "#1f1f1f", marginBottom: "8px" }}>Schaumburg, Naperville, and suburb coordination</h3>
+              <p style={{ fontSize: "17px", lineHeight: 1.6, color: "#4d403a" }}>
+                Suburban families often shop around Schaumburg, Naperville, Aurora, and nearby corridors. Weekend appointments book quickly, and when relatives are split between Chicago, Schaumburg, and Naperville, approvals happen over photos and group chats. One dated measurement and approval record keeps style, color, and fit decisions together instead of scattered across messages.
+              </p>
+            </div>
+            <div style={{ background: "#f9f6f3", borderRadius: "14px", padding: "24px", border: "1px solid #e6dfd5" }}>
+              <h3 style={{ fontWeight: 600, fontSize: "17px", color: "#1f1f1f", marginBottom: "8px" }}>Alteration buffers with Illinois tailors</h3>
+              <p style={{ fontSize: "17px", lineHeight: 1.6, color: "#4d403a" }}>
+                Bridal blouse take-ins, lehenga hemming, and sherwani adjustments are typically finished locally in Illinois after delivery. Shops that handle Indian garment alterations around Devon Avenue and the Schaumburg and Naperville corridors are busiest April–June and October–November. CeremonyVerse builds a 14–21 day alteration buffer into the delivery plan and documents who owns fit after carrier handoff.
+              </p>
+            </div>
+            <div style={{ background: "#f9f6f3", borderRadius: "14px", padding: "24px", border: "1px solid #e6dfd5" }}>
+              <h3 style={{ fontWeight: 600, fontSize: "17px", color: "#1f1f1f", marginBottom: "8px" }}>How Illinois markups compare to a documented India estimate</h3>
+              <p style={{ fontSize: "17px", lineHeight: 1.6, color: "#4d403a" }}>
+                Illinois boutiques factor in showroom overhead along Devon Avenue and suburban carrying costs for imported inventory. India sourcing shifts that cost structure to vendor price plus CeremonyVerse’s flat service tier ($799 Guided Sourcing or $2,499 Full Bridal Concierge), plus shipment, insurance, customs duties, taxes, brokerage, and local alterations. Both paths vary by item and season, and neither is uniformly cheaper. The comparison is organized as line items with written terms, not a savings guarantee.
+              </p>
+            </div>
           </div>
         </div>
       </section>
@@ -236,17 +222,13 @@ export default function IndianWeddingShoppingIllinoisPage() {
             <p style={{ marginBottom: "16px" }}>
               CeremonyVerse is a US-based Indian wedding shopping concierge. Our strongest stated
               working relationships are in Surat and Delhi; other vendors are considered when the
-              requested item, capacity, documentation, and terms can be responsibly reviewed.
+              requested item, capacity, documentation, and terms can be responsibly reviewed. We do not list specific Illinois store addresses, because a single address can mislead when inventory, tailors, and delivery windows change month to month.
             </p>
             <p style={{ marginBottom: "16px" }}>
-              Share your wedding vision, ceremony schedule, budget, item requirements, and timing.
-              When the selected vendor and item allow it, CeremonyVerse can coordinate live video review
-              of visible fabrics, colors, and embroidery options. The agreed scope can include measurement
-              documentation, written approvals, available pre-shipping review, and tracked-delivery coordination
-              to an eligible Illinois address.
+              If you have already collected written quotes along Devon Avenue in Chicago or around Schaumburg and Naperville, we organize those quotes side-by-side with a documented India option — each with written specifications, price components, stated lead time, customization terms, and available remedy terms — so the trade-offs are visible before payment.
             </p>
             <p style={{ marginBottom: "16px" }}>
-              For a multi-day celebration, the working list may include outfits for Sangeet, Haldi,
+              When relatives are split — for example, bride’s family in Chicago and groom’s in Naperville — one coordinator maintains dated measurement and approval records, coordinates eligible live or recorded item review when the vendor and item allow it, and hands off tracked shipment to each Illinois delivery address. For a multi-day celebration, the working list may include outfits for Sangeet, Haldi,
               Mehndi, the main ceremony, and reception across multiple family members. CeremonyVerse
               provides one family-facing contact for the sourcing responsibilities included in the
               written scope.
@@ -299,10 +281,10 @@ export default function IndianWeddingShoppingIllinoisPage() {
               { city: "Oak Brook", note: "Western suburb" },
               { city: "Downers Grove", note: "Western suburb" },
               { city: "Bolingbrook", note: "Southwest suburb" },
-              { city: "Schaumburg", note: "Northwest suburb" },
               { city: "Peoria", note: "Central Illinois" },
               { city: "Champaign", note: "Central Illinois" },
               { city: "Springfield", note: "State capital" },
+              { city: "Rockford", note: "Northern Illinois" },
             ].map((item) => (
               <div
                 key={item.city + item.note}
@@ -428,8 +410,8 @@ export default function IndianWeddingShoppingIllinoisPage() {
           <div>
             {[
               {
-                q: "How do I compare India sourcing with a Chicago boutique quote?",
-                a: "There is no universal savings percentage. Compare the approved product, CeremonyVerse service tier, shipping, customs estimate, alteration allowance, timeline, and return terms with written Illinois boutique quotes.",
+                q: "Can we compare Devon Avenue quotes with an India option in writing?",
+                a: "Yes. If you have collected written quotes along Devon Avenue in Chicago, CeremonyVerse organizes those quotes side-by-side with a documented India option — each with written specifications, price components, lead time, customization terms, and available remedy terms. No savings percentage is promised.",
               },
               {
                 q: "Do you serve brides in cities outside Chicago, like Naperville, Schaumburg, or Aurora?",
@@ -444,12 +426,12 @@ export default function IndianWeddingShoppingIllinoisPage() {
                 a: "Yes. Illinois Indian weddings — particularly in Chicago and Naperville — are often grand multi-day events spanning Mehndi, Haldi, Sangeet, the main ceremony, and reception. We coordinate outfits for the entire wedding party across all ceremonies: bride, groom, bridesmaids, groomsmen, both families, and even ceremonial items. One point of contact managing everything end-to-end.",
               },
               {
-                q: "How long does shipping from India to Illinois take?",
-                a: "Carrier timing depends on origin, destination, service level, shipment details, handoff, customs, and final-mile conditions. The written quote identifies the carrier, current estimate, required documents, customs responsibilities, tracking, and claim process; timing and assessments are not guaranteed.",
+                q: "How far ahead should we book Illinois tailors for alterations?",
+                a: "Shops that handle Indian garment alterations along Devon Avenue and around Schaumburg and Naperville corridors are busiest April–June and October–November. CeremonyVerse builds a 14–21 day alteration buffer into the delivery plan and documents who owns fit after carrier handoff, so you are not relying on a last-week appointment.",
               },
               {
-                q: "What is the best time to start sourcing my Indian wedding outfits?",
-                a: "Start as early as practical. The usable lead time depends on the selected item, customization, vendor capacity, approvals, shipping, customs, and alteration buffer. CeremonyVerse confirms the available timeline before an order is approved and does not promise rush production or delivery.",
+                q: "How long does shipping from India to Illinois take?",
+                a: "Carrier timing depends on origin, destination, service level, shipment details, handoff, customs, and final-mile conditions. The written quote identifies the carrier, current estimate, required documents, customs responsibilities, tracking, and claim process; timing and assessments are not guaranteed.",
               },
             ].map((faq, index) => (
               <div

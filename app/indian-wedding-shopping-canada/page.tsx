@@ -15,6 +15,7 @@ export const metadata = buildMetadata({
     "Canada-wide Indian wedding outfit sourcing with eligible live review, written approvals, tracked-shipping coordination, and itemized customs planning.",
   keywords:
     "Indian wedding shopping Canada, bridal lehenga Canada, sherwani Canada, Indian wedding outfits Toronto, Indian wedding outfits Vancouver, India wedding sourcing Canada",
+  authorName: "Mini",
 })
 
 const serviceSchema = buildServiceSchema({
@@ -40,6 +41,11 @@ const serviceSchema = buildServiceSchema({
 
 const faqItems = [
   {
+    question: "Can we compare Brampton, Mississauga, or Gerrard Street quotes with an India option in writing?",
+    answer:
+      "Yes. If you have collected written quotes around Brampton and Mississauga in the GTA or along Gerrard Street East in Toronto — often called Little India — CeremonyVerse organizes those quotes side-by-side with a documented India option — each with written specifications, price components, lead time, customization terms, and available remedy terms. No savings percentage is promised.",
+  },
+  {
     question: "Does CeremonyVerse serve all of Canada?",
     answer:
       "Yes. CeremonyVerse consultations and remote sourcing are available across every Canadian province and territory. A shipment proceeds only after the selected vendor and carrier confirm service to the exact address and the client approves the current written costs and terms.",
@@ -48,6 +54,11 @@ const faqItems = [
     question: "Are Canadian duties, taxes, and brokerage included in the service fee?",
     answer:
       "No. CeremonyVerse service fees are shown in USD. Product cost, international shipping, insurance, duty, GST or HST, applicable provincial tax, brokerage or disbursement charges, alterations, and other destination costs are separate unless the signed agreement expressly includes an item.",
+  },
+  {
+    question: "How far ahead should we book Canadian tailors for alterations?",
+    answer:
+      "Shops that handle Indian garment alterations around Brampton, Mississauga, Gerrard Street in Toronto, and the Surrey corridor in the Vancouver area are busiest April–June and October–November. CeremonyVerse builds a 14–21 day alteration buffer into the delivery plan and documents who owns fit after carrier handoff, so you are not relying on a last-week appointment.",
   },
   {
     question: "Does CeremonyVerse guarantee delivery dates or customs clearance?",
@@ -120,6 +131,45 @@ export default function IndianWeddingShoppingCanadaPage() {
         ctaHref="/planning-tools/"
         ctaLabel="Open Planning Tools"
       />
+
+      {/* Canada corridors — GTA Brampton/Mississauga/Gerrard + Surrey */}
+      <section className="px-6 py-16 bg-white">
+        <div className="mx-auto max-w-6xl">
+          <div className="mx-auto max-w-3xl text-center">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#7a6841]">Toronto · Vancouver · Canada-wide</p>
+            <h2 className="mt-3 font-serif text-4xl font-semibold">Why Canadian families need corridor-specific advice</h2>
+            <p className="mt-5 text-lg leading-8 text-[#4d403a]">
+              In the GTA, South Asian bridal shopping concentrates around Brampton and Mississauga in the west end and Gerrard Street East in Toronto — known as Little India. In the Vancouver area, many families browse the Surrey corridor. All get busy on weekends, and coordinating across GTA and out-of-province households is where a documented comparison helps.
+            </p>
+          </div>
+          <div className="mt-12 grid gap-6 md:grid-cols-2">
+            <article className="rounded-2xl border border-[#e6dfd5] bg-[#faf8f5] p-8">
+              <h3 className="font-serif text-2xl font-semibold">Brampton &amp; Mississauga vs. remote India sourcing</h3>
+              <p className="mt-3 leading-7 text-[#4d403a]">
+                Many Ontario families visit showrooms in Brampton and Mississauga to see bridal lehengas, sarees, and sherwanis in person. For a multi-day wedding with custom sizes, color stories, and coordinated sets for bride, groom, parents, and siblings, one GTA showroom may not carry the full range. CeremonyVerse lets you compare a written Brampton or Mississauga quote next to an itemized India option (product + service tier + shipping + customs estimate) without assuming either path is automatically better. No store addresses are listed because inventory shifts seasonally.
+              </p>
+            </article>
+            <article className="rounded-2xl border border-[#e6dfd5] bg-[#faf8f5] p-8">
+              <h3 className="font-serif text-2xl font-semibold">Gerrard Street and Surrey corridors</h3>
+              <p className="mt-3 leading-7 text-[#4d403a]">
+                Gerrard Street East in Toronto’s Little India and the Surrey corridor in the Vancouver area concentrate bridal and tailoring that book quickly for weekend appointments. When relatives are split between Brampton, Toronto, and Surrey or Calgary, decisions happen over photos and group chats. One dated measurement and approval record keeps style, color, and fit decisions together instead of scattered.
+              </p>
+            </article>
+            <article className="rounded-2xl border border-[#e6dfd5] bg-[#faf8f5] p-8">
+              <h3 className="font-serif text-2xl font-semibold">Alteration buffers with Canadian tailors</h3>
+              <p className="mt-3 leading-7 text-[#4d403a]">
+                Bridal blouse take-ins, lehenga hemming, and sherwani adjustments are typically finished locally in Canada after delivery. Shops that handle Indian garment alterations around Brampton, Mississauga, Gerrard Street in Toronto, and Surrey are busiest April–June and October–November — peak wedding months for Canadian families. CeremonyVerse builds a 14–21 day alteration buffer into the delivery plan and documents who owns fit after carrier handoff, so you are not relying on a last-week appointment.
+              </p>
+            </article>
+            <article className="rounded-2xl border border-[#e6dfd5] bg-[#faf8f5] p-8">
+              <h3 className="font-serif text-2xl font-semibold">How local Canadian markups compare to a documented India estimate</h3>
+              <p className="mt-3 leading-7 text-[#4d403a]">
+                Canadian boutiques factor in GTA and Vancouver-area showroom overhead, imported inventory carrying costs, and in-store tailoring. India sourcing shifts that cost structure to vendor price plus CeremonyVerse’s flat service tier ($799/$2,499 in USD), plus shipment, insurance, duties, GST/HST, provincial tax, brokerage, and local alterations. Both paths vary by item and season, and neither is uniformly cheaper. The comparison is organized as line items with written terms, not a savings guarantee.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
 
       <section className="px-6 py-20 sm:py-24">
         <div className="mx-auto max-w-6xl">
@@ -198,6 +248,9 @@ export default function IndianWeddingShoppingCanadaPage() {
           <p className="mx-auto mt-7 max-w-3xl text-sm leading-6 text-[#5e4a40]">
             Remote service is available throughout Canada. Shipment acceptance and delivery conditions remain subject to
             the selected carrier&apos;s current service for the exact address.
+          </p>
+          <p className="mx-auto mt-4 max-w-3xl text-sm leading-6 text-[#5e4a40]">
+            Ontario families often weigh GTA visits to Brampton, Mississauga, or Gerrard Street against remote India sourcing; Vancouver-area families weigh Surrey corridor visits. The same documented comparison — written specs, price components, lead time, and alteration buffer — applies in either corridor.
           </p>
         </div>
       </section>
