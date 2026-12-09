@@ -622,45 +622,60 @@ export function buildLocalBusinessSchema(): object {
           url: `${SITE_URL}${destinationFeasibilityPlan.href}`,
           price: String(destinationFeasibilityPlan.price),
           priceCurrency: "USD",
+          availability: "https://schema.org/InStock",
+          seller: { "@id": `${SITE_URL}#business` },
           itemOffered: {
             "@type": "Service",
             name: destinationFeasibilityPlan.name,
             description: destinationFeasibilityPlan.description,
+            url: `${SITE_URL}${destinationFeasibilityPlan.href}`,
           },
         },
         ...mexicoPackages
           .filter((service) => service.numericPrice !== undefined)
           .map((service) => ({
             "@type": "Offer",
+            url: `${SITE_URL}/pricing/`,
+            price: String(service.numericPrice),
+            priceCurrency: "USD",
+            availability: "https://schema.org/InStock",
+            seller: { "@id": `${SITE_URL}#business` },
             itemOffered: {
               "@type": "Service",
               name: service.name,
               description: service.description,
+              url: `${SITE_URL}/destination-wedding-planning/`,
             },
-            price: String(service.numericPrice),
-            priceCurrency: "USD",
           })),
         {
           "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "Guided Sourcing",
-            description:
-              "Remote India wedding-outfit sourcing with eligible live review, measurements, approvals, and delivery coordination.",
-          },
+          url: `${SITE_URL}/pricing/#india-sourcing`,
           price: "799",
           priceCurrency: "USD",
+          availability: "https://schema.org/InStock",
+          seller: { "@id": `${SITE_URL}#business` },
+          itemOffered: {
+            "@type": "Service",
+            name: "Guided India Sourcing",
+            description:
+              "Remote India wedding-outfit sourcing with eligible live review, measurements, approvals, and delivery coordination.",
+            url: `${SITE_URL}/buy-indian-wedding-outfits-from-india/`,
+          },
         },
         {
           "@type": "Offer",
+          url: `${SITE_URL}/pricing/#india-sourcing`,
+          price: "2499",
+          priceCurrency: "USD",
+          availability: "https://schema.org/InStock",
+          seller: { "@id": `${SITE_URL}#business` },
           itemOffered: {
             "@type": "Service",
             name: "Full Bridal Concierge",
             description:
               "End-to-end outfit sourcing and coordination for the couple and wedding party up to eight people.",
+            url: `${SITE_URL}/buy-indian-wedding-outfits-from-india/`,
           },
-          price: "2499",
-          priceCurrency: "USD",
         },
       ],
     },

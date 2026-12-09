@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { SeoNav } from "@/components/seo-nav"
-import { buildMetadata, buildServiceSchema, buildBreadcrumb, JsonLd } from "@/lib/seo";
+import { buildMetadata, buildServiceSchema, buildBreadcrumb, buildFaqSchema, JsonLd } from "@/lib/seo";
 
 export const metadata = buildMetadata({
   path: "/buy-indian-wedding-outfits-from-india/",
@@ -19,12 +19,30 @@ const breadcrumbSchema = buildBreadcrumb([
   { name: "Buy Indian Wedding Outfits", url: "/buy-indian-wedding-outfits-from-india/" },
 ]);
 
+const sourcingFaqSchema = buildFaqSchema([
+  {
+    question: "How much does CeremonyVerse India wedding-outfit sourcing cost?",
+    answer:
+      "Published flat service fees are $799 USD for Guided Sourcing (one to several outfits) and $2,499 USD for Full Bridal Concierge (couple plus wedding party up to eight people). Outfit costs, shipping, insurance, customs duties, taxes, brokerage, and alterations are billed separately.",
+  },
+  {
+    question: "Does CeremonyVerse charge a percentage markup on bridal lehengas or sherwanis?",
+    answer: "No. CeremonyVerse charges a transparent flat USD service fee rather than a percentage of the garment price.",
+  },
+  {
+    question: "Do you coordinate India wedding-outfit orders for both the United States and Canada?",
+    answer:
+      "Yes. Both Guided Sourcing ($799) and Full Bridal Concierge ($2,499) support families across the U.S. and Canada, including measurement coordination, live video review, written approvals, and carrier tracking.",
+  },
+]);
+
 
 export default function BuyFromIndiaPage() {
   return (
     <main className="bg-[var(--cv-bg)]">
       <JsonLd id="schema-service" data={serviceSchema} />
       <JsonLd id="schema-breadcrumb" data={breadcrumbSchema} />
+      <JsonLd id="schema-faq" data={sourcingFaqSchema} />
     
       <SeoNav />
 

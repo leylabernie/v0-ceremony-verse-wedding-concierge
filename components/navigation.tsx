@@ -1,7 +1,7 @@
 "use client"
 
 import { cn } from "@/lib/utils"
-import { Menu, X } from "lucide-react"
+import { ChevronDown, Menu, X } from "lucide-react"
 import { useState } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
@@ -9,8 +9,17 @@ import { usePathname } from "next/navigation"
 // All internal links use trailing slashes to match next.config.mjs `trailingSlash: true`.
 // Without this, Next.js emits a 308 redirect on every click/crawl, wasting crawl
 // budget and slowing Google's ability to discover & refresh content.
-const navItems: { label: string; href: string }[] = [
-  { label: "Destinations", href: "/destinations/" },
+const destinationSubItems: { label: string; href: string }[] = [
+  { label: "All Destinations", href: "/destinations/" },
+  { label: "Cancún", href: "/destinations/cancun-indian-wedding/" },
+  { label: "Riviera Maya", href: "/destinations/riviera-maya-indian-wedding/" },
+  { label: "Los Cabos", href: "/destinations/los-cabos-indian-wedding/" },
+  { label: "Jamaica", href: "/destinations/jamaica-indian-wedding/" },
+  { label: "Punta Cana", href: "/destinations/punta-cana-indian-wedding/" },
+]
+
+const navItems: { label: string; href: string; hasDestinationsMenu?: boolean }[] = [
+  { label: "Destinations", href: "/destinations/", hasDestinationsMenu: true },
   { label: "Planning Services", href: "/destination-wedding-planning/" },
   { label: "India Shopping", href: "/buy-indian-wedding-outfits-from-india/" },
   { label: "Planning Tools", href: "/planning-tools/" },
@@ -22,10 +31,12 @@ const navItems: { label: string; href: string }[] = [
 
 export function Navigation() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [destinationsOpen, setDestinationsOpen] = useState(false)
   const pathname = usePathname()
 
   const handleLinkClick = () => {
     setMobileMenuOpen(false)
+    setDestinationsOpen(false)
   }
 
   // Normalize both sides to trailing-slash form so "/services/" matches
@@ -34,6 +45,10 @@ export function Navigation() {
   const isActive = (href: string) => {
     if (href === "/") {
       return pathname === "/" || pathname === ""
+    }
+    if (href === "/destinations/") {
+      const norm = (p: string) => (p.endsWith("/") ? p : p + "/")
+      return norm(pathname).startsWith("/destinations/")
     }
     const norm = (p: string) => (p.endsWith("/") ? p : p + "/")
     return norm(pathname) === norm(href)
@@ -62,21 +77,59 @@ export function Navigation() {
           {/* Desktop Navigation - Center, vertically aligned */}
           <div className="hidden min-w-0 flex-1 items-center justify-center px-3 min-[1280px]:flex">
             <div className="flex items-center gap-1">
-              {navItems.map((item) => (
-                <Link
-                  key={item.label}
-                  href={item.href}
-                  className={cn(
-                    "whitespace-nowrap px-2 py-2 text-sm font-medium transition-all duration-200",
-                    isActive(item.href)
-                      ? "text-brushed-gold"
-                      : "text-midnight-navy hover:text-brushed-gold"
-                  )}
-                  aria-current={isActive(item.href) ? "page" : undefined}
-                >
-                  {item.label}
-                </Link>
-              ))}
+              {navItems.map((item) =>
+                item.hasDestinationsMenu ? (
+                  <div
+                    key={item.label}
+                    className="relative"
+                    onMouseEnter={() => setDestinationsOpen(true)}
+                    onMouseLeave={() => setDestinationsOpen(false)}
+                  >
+                    <Link
+                      href={item.href}
+                      className={cn(
+                        "inline-flex items-center gap-1 whitespace-nowrap px-2 py-2 text-sm font-medium transition-all duration-200",
+                        isActive(item.href)
+                          ? "text-brushed-gold"
+                          : "text-midnight-navy hover:text-brushed-gold"
+                      )}
+                      aria-current={isActive(item.href) ? "page" : undefined}
+                      aria-expanded={destinationsOpen}
+                    >
+                      {item.label}
+                      <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
+                    </Link>
+                    {destinationsOpen && (
+                      <div className="absolute left-0 top-full z-50 w-56 rounded-xl border border-[#e6dfd5] bg-white py-2 shadow-lg">
+                        {destinationSubItems.map((sub) => (
+                          <Link
+                            key={sub.href}
+                            href={sub.href}
+                            onClick={handleLinkClick}
+                            className="block px-4 py-2 text-sm text-midnight-navy hover:bg-[#f9f6f3] hover:text-brushed-gold"
+                          >
+                            {sub.label}
+                          </Link>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                ) : (
+                  <Link
+                    key={item.label}
+                    href={item.href}
+                    className={cn(
+                      "whitespace-nowrap px-2 py-2 text-sm font-medium transition-all duration-200",
+                      isActive(item.href)
+                        ? "text-brushed-gold"
+                        : "text-midnight-navy hover:text-brushed-gold"
+                    )}
+                    aria-current={isActive(item.href) ? "page" : undefined}
+                  >
+                    {item.label}
+                  </Link>
+                )
+              )}
             </div>
           </div>
 
@@ -122,20 +175,35 @@ export function Navigation() {
           <div className="max-h-[calc(100vh-var(--cv-announcement-height)-var(--cv-navigation-height))] overflow-y-auto border-t border-brushed-gold/30 py-6 animate-fade-in min-[1280px]:hidden">
             <div className="flex flex-col gap-2">
               {navItems.map((item) => (
-                <Link
-                  key={item.label}
-                  href={item.href}
-                  onClick={handleLinkClick}
-                  className={cn(
-                    "px-4 py-3 text-left text-lg font-medium transition-all duration-200",
-                    isActive(item.href)
-                      ? "text-brushed-gold"
-                      : "text-midnight-navy hover:text-brushed-gold"
+                <div key={item.label}>
+                  <Link
+                    href={item.href}
+                    onClick={handleLinkClick}
+                    className={cn(
+                      "block px-4 py-3 text-left text-lg font-medium transition-all duration-200",
+                      isActive(item.href)
+                        ? "text-brushed-gold"
+                        : "text-midnight-navy hover:text-brushed-gold"
+                    )}
+                    aria-current={isActive(item.href) ? "page" : undefined}
+                  >
+                    {item.label}
+                  </Link>
+                  {item.hasDestinationsMenu && (
+                    <div className="flex flex-col gap-1 pl-8 pb-2">
+                      {destinationSubItems.slice(1).map((sub) => (
+                        <Link
+                          key={sub.href}
+                          href={sub.href}
+                          onClick={handleLinkClick}
+                          className="py-1.5 text-sm text-[#4d403a] hover:text-brushed-gold"
+                        >
+                          {sub.label}
+                        </Link>
+                      ))}
+                    </div>
                   )}
-                  aria-current={isActive(item.href) ? "page" : undefined}
-                >
-                  {item.label}
-                </Link>
+                </div>
               ))}
               <Link
                 href="/schedule/?from=mobile-navigation"
