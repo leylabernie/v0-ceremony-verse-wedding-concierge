@@ -178,6 +178,63 @@ export default function BuyFromIndiaPage() {
         </div>
       </section>
 
+      {/* Contextual guides for the 5 decisions GSC shows as "Crawled - currently not indexed" */}
+      <section className="py-16 px-6 bg-[var(--cv-bg)]">
+        <div className="max-w-6xl mx-auto">
+          <h2 className="text-3xl font-semibold text-center mb-4">Five guides families review before ordering from India</h2>
+          <p className="text-[var(--cv-muted)] text-center max-w-3xl mx-auto mb-10">
+            These answer the specific cost, customs, and style questions California and other U.S. families ask before paying a vendor. Reading them first shortens the consultation and keeps your comparison anchored in written scope and documented approvals — the same evidence checkpoints described above.
+          </p>
+          <div className="grid md:grid-cols-2 gap-6">
+            <article className="bg-white border border-[var(--cv-border)] rounded-2xl p-6">
+              <h3 className="font-semibold mb-2">Bridal lehenga buying guide</h3>
+              <p className="text-[var(--cv-muted)] mb-3">
+                How to research, verify through live review when available, and approve a made-to-order bridal lehenga when you cannot visit the boutique in person — including written specs and pre-shipping evidence.
+              </p>
+              <Link href="/blog/how-to-buy-bridal-lehenga-from-india-usa/" className="font-semibold text-[var(--cv-accent)] underline underline-offset-4">
+                Read the bridal lehenga guide →
+              </Link>
+            </article>
+            <article className="bg-white border border-[var(--cv-border)] rounded-2xl p-6">
+              <h3 className="font-semibold mb-2">Gujarati wedding outfit guide</h3>
+              <p className="text-[var(--cv-muted)] mb-3">
+                What the bride, groom, and extended family wear for Garba, Pithi, Mandap, and Reception — and how to coordinate colors, fabrics, and ceremony requirements across a large family order without assuming one template fits all.
+              </p>
+              <Link href="/blog/gujarati-wedding-outfit-guide/" className="font-semibold text-[var(--cv-accent)] underline underline-offset-4">
+                See the Gujarati outfit guide →
+              </Link>
+            </article>
+            <article className="bg-white border border-[var(--cv-border)] rounded-2xl p-6">
+              <h3 className="font-semibold mb-2">Shipping, customs duties &amp; delivery</h3>
+              <p className="text-[var(--cv-muted)] mb-3">
+                How U.S. customs duties, DHL/FedEx timelines, declared values, and delivery buffers work when wedding outfits ship from India to California — and who controls clearance timing.
+              </p>
+              <Link href="/blog/shipping-indian-wedding-outfits-usa-customs-duties/" className="font-semibold text-[var(--cv-accent)] underline underline-offset-4">
+                Learn about shipping &amp; customs →
+              </Link>
+            </article>
+            <article className="bg-white border border-[var(--cv-border)] rounded-2xl p-6">
+              <h3 className="font-semibold mb-2">2026 U.S. tariffs on Indian wedding outfits</h3>
+              <p className="text-[var(--cv-muted)] mb-3">
+                What the 2026 tariff and import-duty updates mean for bulk family orders shipped from India, with CBP-sourced context and why landed-cost estimates are itemized rather than promised.
+              </p>
+              <Link href="/blog/us-tariffs-indian-wedding-outfits-2026/" className="font-semibold text-[var(--cv-accent)] underline underline-offset-4">
+                Read the 2026 tariff guide →
+              </Link>
+            </article>
+            <article className="bg-white border border-[var(--cv-border)] rounded-2xl p-6 md:col-span-2 md:mx-auto md:max-w-xl">
+              <h3 className="font-semibold mb-2">Kanchipuram silk sarees — authenticity in the U.S.</h3>
+              <p className="text-[var(--cv-muted)] mb-3">
+                How to evaluate Silk Mark documentation, zari and fiber claims, and delivery terms when sourcing authentic Kanchipuram sarees from India for mothers and elders — the same verification mindset applied to the core sourcing service.
+              </p>
+              <Link href="/blog/how-to-buy-authentic-kanchipuram-silk-sarees-online-usa/" className="font-semibold text-[var(--cv-accent)] underline underline-offset-4">
+                See the Kanchipuram authenticity guide →
+              </Link>
+            </article>
+          </div>
+        </div>
+      </section>
+
       {/* Related outfit pages */}
       <section className="py-12 px-6 bg-white">
         <div className="max-w-4xl mx-auto text-center">
@@ -186,6 +243,10 @@ export default function BuyFromIndiaPage() {
           </p>
           <div className="flex flex-wrap gap-2.5 justify-center">
             <Link href="/blog/how-to-buy-bridal-lehenga-from-india-usa/" className="bg-white border border-[var(--cv-border)] rounded-full px-4 py-2 text-sm text-[var(--cv-body)] no-underline hover:border-[var(--cv-accent)]">Bridal Lehengas</Link>
+            <Link href="/blog/gujarati-wedding-outfit-guide/" className="bg-white border border-[var(--cv-border)] rounded-full px-4 py-2 text-sm text-[var(--cv-body)] no-underline hover:border-[var(--cv-accent)]">Gujarati Outfits</Link>
+            <Link href="/blog/shipping-indian-wedding-outfits-usa-customs-duties/" className="bg-white border border-[var(--cv-border)] rounded-full px-4 py-2 text-sm text-[var(--cv-body)] no-underline hover:border-[var(--cv-accent)]">Shipping &amp; Customs</Link>
+            <Link href="/blog/us-tariffs-indian-wedding-outfits-2026/" className="bg-white border border-[var(--cv-border)] rounded-full px-4 py-2 text-sm text-[var(--cv-body)] no-underline hover:border-[var(--cv-accent)]">2026 Tariffs</Link>
+            <Link href="/blog/how-to-buy-authentic-kanchipuram-silk-sarees-online-usa/" className="bg-white border border-[var(--cv-border)] rounded-full px-4 py-2 text-sm text-[var(--cv-body)] no-underline hover:border-[var(--cv-accent)]">Kanchipuram Sarees</Link>
             <Link href="/blog/how-to-buy-sherwani-from-india-usa/" className="bg-white border border-[var(--cv-border)] rounded-full px-4 py-2 text-sm text-[var(--cv-body)] no-underline hover:border-[var(--cv-accent)]">Groom Sherwanis</Link>
             <Link href="/bridesmaid-and-family-outfits-from-india/" className="bg-white border border-[var(--cv-border)] rounded-full px-4 py-2 text-sm text-[var(--cv-body)] no-underline hover:border-[var(--cv-accent)]">Bridesmaid Outfits</Link>
             <Link href="/baraat-outfits-usa/" className="bg-white border border-[var(--cv-border)] rounded-full px-4 py-2 text-sm text-[var(--cv-body)] no-underline hover:border-[var(--cv-accent)]">Baraat Outfits</Link>

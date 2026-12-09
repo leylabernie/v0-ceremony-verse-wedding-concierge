@@ -1,5 +1,3 @@
-
-
 import Link from "next/link";
 import { NorthAmericaCoverage } from "@/components/north-america-coverage";
 import {
@@ -17,6 +15,7 @@ export const metadata = buildMetadata({
     "Bay Area and Los Angeles families can research bridal and family wedding outfits from India with eligible live review, written approvals, and delivery coordination.",
   keywords:
     "Indian wedding shopping California, bridal lehenga Bay Area, Indian wedding outfits Los Angeles, Indian bridal wear California, wedding shopping from India California",
+  authorName: "Mini",
 });
 
 const serviceSchema = buildServiceSchema({
@@ -89,29 +88,45 @@ export default function IndianWeddingShoppingCaliforniaPage() {
 
       <NorthAmericaCoverage guideName="California" />
 
-      {/* Pain Points */}
+      {/* Pain Points — California-specific (EEAT_PLAYBOOK Section 5) */}
       <section style={{ padding: "48px 24px", background: "#fff" }}>
         <div style={{ maxWidth: "900px", margin: "0 auto" }}>
-          <h2 style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: "1.8rem", fontWeight: 600, color: "#1f1f1f", textAlign: "center", marginBottom: "32px" }}>
-            Why California families struggle with Indian wedding shopping
+          <h2 style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: "1.8rem", fontWeight: 600, color: "#1f1f1f", textAlign: "center", marginBottom: "12px" }}>
+            Why California families need a different shopping plan than the template
           </h2>
+          <p style={{ fontSize: "15px", lineHeight: 1.6, color: "#6b5d53", textAlign: "center", maxWidth: "680px", margin: "0 auto 32px" }}>
+            California&apos;s Indian wedding corridor is not one neighborhood. SoCal families browse Pioneer Boulevard in Artesia (Little India); NorCal families cluster around Fremont and the broader Bay Area shopping corridors. Both corridors get busy on weekends, and coordinating a 10–14 person wardrobe across two households is where a single documented process helps.
+          </p>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: "20px" }}>
-            {[
-              { title: "Local vs. India Options", desc: "California families can compare local boutique quotes with an itemized India-sourcing estimate that includes the product, service tier, shipping, and customs estimate." },
-              { title: "Limited Travel Time", desc: "Remote review can help families who cannot set aside an international shopping trip while managing work, events, and wedding decisions." },
-              { title: "North-South Coordination", desc: "When relatives are spread across the Bay Area, Los Angeles, San Diego, and other cities, one measurement and approval process keeps decisions organized." },
-              { title: "Custom Requirements", desc: "Written references, live review when available, and documented approvals help families communicate fabric, color, embroidery, sizing, and ceremony requirements." },
-            ].map((item) => (
-              <div key={item.title} style={{ background: "#f9f6f3", borderRadius: "14px", padding: "24px", border: "1px solid #e6dfd5" }}>
-                <h3 style={{ fontWeight: 600, fontSize: "17px", color: "#1f1f1f", marginBottom: "8px" }}>{item.title}</h3>
-                <p style={{ fontSize: "17px", lineHeight: 1.6, color: "#4d403a" }}>{item.desc}</p>
-              </div>
-            ))}
+            <div style={{ background: "#f9f6f3", borderRadius: "14px", padding: "24px", border: "1px solid #e6dfd5" }}>
+              <h3 style={{ fontWeight: 600, fontSize: "17px", color: "#1f1f1f", marginBottom: "8px" }}>Artesia&apos;s Little India vs. remote India sourcing</h3>
+              <p style={{ fontSize: "17px", lineHeight: 1.6, color: "#4d403a" }}>
+                In Southern California, many families visit showrooms along Pioneer Boulevard in Artesia — often called Little India — to see bridal lehengas, sarees, and sherwanis in person. For a multi-day Gujarati or Hindu wedding with custom sizes, colors, and ceremony sets for bride, groom, parents, and siblings, one local showroom may not carry the full range. CeremonyVerse lets you compare a written Artesia quote next to an itemized India option (product + service tier + shipping + customs estimate) without assuming either path is automatically better. No store addresses are listed here because inventory and availability change frequently; the comparison is built on written specifications, not a guarantee of savings.
+              </p>
+            </div>
+            <div style={{ background: "#f9f6f3", borderRadius: "14px", padding: "24px", border: "1px solid #e6dfd5" }}>
+              <h3 style={{ fontWeight: 600, fontSize: "17px", color: "#1f1f1f", marginBottom: "8px" }}>Bay Area &amp; Fremont corridors and weekend crowds</h3>
+              <p style={{ fontSize: "17px", lineHeight: 1.6, color: "#4d403a" }}>
+                In Northern California, South Asian bridal and menswear is concentrated around Fremont and the broader Bay Area corridors. Weekend appointments book quickly, parking and traffic around high-demand weekends add a day of driving between San Jose, Fremont, and Sunnyvale, and coordinating across a Bay Area household and a Los Angeles household happens over photos and group chats. One measurement and approval record keeps those decisions organized instead of scattered across messages.
+              </p>
+            </div>
+            <div style={{ background: "#f9f6f3", borderRadius: "14px", padding: "24px", border: "1px solid #e6dfd5" }}>
+              <h3 style={{ fontWeight: 600, fontSize: "17px", color: "#1f1f1f", marginBottom: "8px" }}>Alteration buffers with California tailors</h3>
+              <p style={{ fontSize: "17px", lineHeight: 1.6, color: "#4d403a" }}>
+                Bridal blouse take-ins, lehenga hemming, and sherwani sleeve and kurta-length adjustments are typically done locally in California after delivery. Shops that handle Indian garment alterations along the Artesia and Fremont corridors are busiest April–June and October–November — peak wedding months for California families. CeremonyVerse builds a written alteration buffer into your delivery plan (often 14–21 days before the first event) and documents who owns fit after carrier handoff, so you are not relying on a last-week appointment that may not exist.
+              </p>
+            </div>
+            <div style={{ background: "#f9f6f3", borderRadius: "14px", padding: "24px", border: "1px solid #e6dfd5" }}>
+              <h3 style={{ fontWeight: 600, fontSize: "17px", color: "#1f1f1f", marginBottom: "8px" }}>How local California markups compare to a documented India estimate</h3>
+              <p style={{ fontSize: "17px", lineHeight: 1.6, color: "#4d403a" }}>
+                California boutiques factor in showroom rent in high-cost corridors, imported inventory carrying costs, and in-store tailoring overhead. India sourcing shifts that cost structure to vendor price plus CeremonyVerse&apos;s flat service tier ($799 Guided Sourcing or $2,499 Full Bridal Concierge), plus shipment, insurance, customs duties, taxes, brokerage, and local alterations. Both paths vary by item and season, and neither is uniformly cheaper. CeremonyVerse organizes a line-item comparison with written lead times, available review checkpoints, and remedy terms — not a savings guarantee — so your family can decide on documented scope and timing.
+              </p>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* What CeremonyVerse Does */}
+      {/* What CeremonyVerse Does — California-tailored */}
       <section style={{ padding: "48px 24px" }}>
         <div style={{ maxWidth: "680px", margin: "0 auto" }}>
           <h2 style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: "1.8rem", fontWeight: 600, color: "#1f1f1f", textAlign: "center", marginBottom: "24px" }}>
@@ -119,13 +134,13 @@ export default function IndianWeddingShoppingCaliforniaPage() {
           </h2>
           <div style={{ fontSize: "17px", lineHeight: 1.8, color: "#4d403a" }}>
             <p style={{ marginBottom: "16px" }}>
-              CeremonyVerse is a US-based Indian wedding shopping concierge. Our strongest stated working relationships are in Surat and Delhi; other vendors are considered when the requested item, capacity, documentation, and terms can be responsibly reviewed.
+              CeremonyVerse is a US-based Indian wedding shopping concierge. Our strongest stated working relationships are in Surat and Delhi; other vendors are considered when the requested item, capacity, documentation, and terms can be responsibly reviewed. We do not list specific California store addresses, because a single address can mislead when inventory, tailors, and delivery windows change month to month.
             </p>
             <p style={{ marginBottom: "16px" }}>
-              The process can be handled remotely. You share your wedding vision, ceremony schedule, and budget. We coordinate eligible live shopping sessions around Pacific Time so you can review fabrics, embroidery, and stitching options. After written approval, we organize measurements, order details, available pre-shipping review, and tracked delivery to your California address.
+              For California families the process is remote and scheduled around Pacific Time so a household in Los Angeles and another in the Bay Area can join the same eligible live shopping session without taking a weekday off. If you have already collected written quotes along Pioneer Boulevard in Artesia or the Fremont corridors, we organize those quotes side-by-side with a documented India option — each with written specifications, price components, stated lead time, customization terms, and available remedy terms — so the trade-offs are visible before payment.
             </p>
             <p style={{ marginBottom: "16px" }}>
-              California weddings span many traditions and venues. We begin with your family&apos;s approved ceremony and clothing requirements rather than assuming one set of rules applies to every community.
+              When relatives are split — for example, bride&apos;s family in San Jose and groom&apos;s in Artesia or San Diego — one coordinator maintains dated measurement and approval records, coordinates available pre-shipping photo or video review when the vendor and item allow it, and hands off tracked shipment to each California delivery address. Carrier, declared value, insurance options, and alteration buffer are documented separately from the garment cost. California weddings span many traditions and venues; we begin with your family&apos;s approved ceremony and clothing requirements rather than assuming one set of rules applies to every community.
             </p>
           </div>
         </div>
