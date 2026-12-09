@@ -334,10 +334,10 @@ export default function PricingPage() {
                 </ul>
 
                 <Link
-                  href={tier.name === "Guided Sourcing" ? buildCheckoutHref("f799", "pricing-guided-sourcing") : "/schedule/?from=pricing-full-bridal-concierge"}
+                  href={tier.name === "Guided Sourcing" ? buildCheckoutHref("f799", "pricing-guided-sourcing") : buildCheckoutHref("f2499", "pricing-full-bridal-concierge")}
                   className="inline-flex items-center justify-center rounded-full bg-[#7a6841] px-6 py-3.5 text-sm font-semibold text-white"
                 >
-                  {tier.name === "Guided Sourcing" ? "Get Guided India Sourcing — $799" : "Discuss Full Bridal Concierge — $2,499"}
+                  {tier.name === "Guided Sourcing" ? "Get Guided India Sourcing — $799" : "Get Full Bridal Concierge — $2,499"}
                 </Link>
               </article>
             ))}

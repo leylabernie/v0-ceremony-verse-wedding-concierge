@@ -17,6 +17,14 @@ export const OFFERS = {
     description:
       "Guided remote sourcing support for wedding outfits from India. Products, shipping, customs, taxes, brokerage, and alterations are separate unless agreed in writing.",
   },
+  f2499: {
+    id: "f2499",
+    name: "Full Bridal Concierge",
+    amount: 249_900,
+    priceLabel: "$2,499",
+    description:
+      "Full coordination for wedding outfits from India for the couple and wedding party up to eight people. Products, shipping, customs, taxes, brokerage, and alterations are separate unless agreed in writing.",
+  },
 } as const
 
 export type OfferId = keyof typeof OFFERS
