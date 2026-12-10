@@ -41,6 +41,7 @@ const companyLinks = [
   { label: "12-Month Wedding Timeline", href: "/nri-gujarati-wedding-timeline-12-months/" },
   { label: "How It Works", href: "/how-it-works/" },
   { label: "Pricing", href: "/pricing/" },
+  { label: "Preview Client Portal", href: "/portal/" },
   { label: "FAQ", href: "/faq/" },
   { label: "Blog", href: "/blog/" },
   { label: "Wedding Planning Tools", href: "/planning-tools/" },

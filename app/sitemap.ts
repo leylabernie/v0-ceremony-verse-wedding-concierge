@@ -115,6 +115,7 @@ const pages: Entry[] = [
   { path: "/blog/nri-wedding-planning-timeline/", changeFrequency: "monthly", priority: 0.6, lastModified: new Date("2026-09-13T12:00:00Z") },
   { path: "/blog/gujarati-wedding-outfit-guide/", changeFrequency: "monthly", priority: 0.6, lastModified: new Date("2026-09-13T12:00:00Z") },
   { path: "/blog/us-tariffs-indian-wedding-outfits-2026/", changeFrequency: "monthly", priority: 0.6, lastModified: new Date("2026-09-13T12:00:00Z") },
+  { path: "/portal/", changeFrequency: "weekly", priority: 0.85, lastModified: new Date("2026-12-09T12:00:00-05:00") },
   { path: "/faq/", changeFrequency: "monthly", priority: 0.6 },
   { path: "/privacy/", changeFrequency: "yearly", priority: 0.4 },
 ]
