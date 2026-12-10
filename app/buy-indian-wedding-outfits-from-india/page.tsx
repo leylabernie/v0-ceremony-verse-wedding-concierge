@@ -178,6 +178,23 @@ export default function BuyFromIndiaPage() {
         </div>
       </section>
 
+      <section className="px-6 py-8">
+        <div className="max-w-6xl mx-auto rounded-2xl border border-[var(--cv-border)] bg-white p-6 sm:p-7">
+          <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
+            <div className="flex-1">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--cv-accent)]">Proof &amp; trust</p>
+              <h3 className="mt-2 text-xl font-semibold">Founder experience, independent reviews</h3>
+              <p className="mt-3 max-w-2xl text-sm leading-6 text-[var(--cv-muted)]">
+                Photos show Mini&apos;s three family destination weddings in Mexico — the origin of CeremonyVerse. They are not client projects. Client case studies will be added only with written permission. Until then, see our independent profile and book a free 30-minute consultation — replies within 24 hours.
+              </p>
+            </div>
+            <a href="https://www.trustpilot.com/review/ceremonyverse.com" target="_blank" rel="noopener noreferrer" className="inline-flex shrink-0 items-center justify-center rounded-full bg-[var(--cv-accent)] px-6 py-3 text-sm font-semibold text-white">
+              Read independent reviews on Trustpilot →
+            </a>
+          </div>
+        </div>
+      </section>
+
       {/* Contextual guides for the 5 decisions GSC shows as "Crawled - currently not indexed" */}
       <section className="py-16 px-6 bg-[var(--cv-bg)]">
         <div className="max-w-6xl mx-auto">
@@ -264,16 +281,25 @@ export default function BuyFromIndiaPage() {
             Start Your Shopping Process
           </h2>
 
-          <p className="text-[var(--cv-muted)] mb-8">
+          <p className="text-[var(--cv-muted)] mb-4">
             Use a documented India-sourcing process without requiring an international shopping trip.
           </p>
+          <div className="mx-auto mb-6 max-w-xl rounded-2xl border border-[var(--cv-border)] bg-white p-4 text-left">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--cv-accent)]">What happens after you book</p>
+            <ol className="mt-2 space-y-1.5 text-sm leading-6 text-[var(--cv-muted)]">
+              <li>1. Instant calendar confirmation with video link</li>
+              <li>2. We review your dates, outfits needed, and budget before the call</li>
+              <li>3. 30-minute call — you leave with the right sourcing tier clearly named ($799 or $2,499)</li>
+            </ol>
+            <p className="mt-3 text-xs leading-5 text-[var(--cv-muted)]">Replies within 24 hours · bhamini@ceremonyverse.com · WhatsApp +1 (215) 341-9990</p>
+          </div>
 
           <div className="flex flex-col items-center gap-3.5">
             <Link href="/contact/?service=india&from=sourcing-page" className="inline-flex items-center bg-[var(--cv-accent)] text-white px-8 py-3.5 rounded-full text-[17px] font-semibold no-underline">
               Request a Free 30-Minute Consultation
             </Link>
             <a href="https://wa.me/12153419990" className="text-[17px] text-[var(--cv-body)] no-underline">
-              WhatsApp: +1 (215) 341-9990
+              WhatsApp: +1 (215) 341-9990 — replies within 24 hours
             </a>
           </div>
         </div>

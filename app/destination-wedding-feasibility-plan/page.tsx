@@ -101,6 +101,24 @@ export default function DestinationWeddingFeasibilityPlanPage() {
         </div>
       </section>
 
+      <section className="px-6 py-6">
+        <div className="mx-auto max-w-6xl rounded-2xl border border-[#e6dfd5] bg-white p-6 sm:p-7">
+          <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
+            <div className="flex-1">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#7a6841]">Proof &amp; trust</p>
+              <h3 className="mt-2 font-serif text-xl font-semibold">Founder experience, independent reviews</h3>
+              <p className="mt-3 max-w-2xl text-sm leading-6 text-[#4d403a]">
+                This plan draws on Mini&apos;s three family destination weddings in Mexico and the written questions that secured satvik &amp; Jain confirmations. Event photos are family celebrations, not client projects. Client case studies will be published only with written permission — until then, see our independent profile.
+              </p>
+              <p className="mt-2 text-xs leading-5 text-[#6a5b52]">Prefer to talk first? <Link href="/schedule/?from=feasibility-trust" className="font-semibold text-[#7a6841] underline">Book a free 30-min consultation</Link> — replies within 24 hours.</p>
+            </div>
+            <a href="https://www.trustpilot.com/review/ceremonyverse.com" target="_blank" rel="noopener noreferrer" className="inline-flex shrink-0 items-center justify-center rounded-full bg-[#7a6841] px-6 py-3 text-sm font-semibold text-white">
+              Read independent reviews on Trustpilot →
+            </a>
+          </div>
+        </div>
+      </section>
+
       <section className="px-6 py-20 sm:py-24">
         <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-[0.8fr_1.2fr]">
           <article className="rounded-3xl border border-[#d9cfbf] bg-white p-8 shadow-sm sm:p-10">
@@ -205,6 +223,15 @@ export default function DestinationWeddingFeasibilityPlanPage() {
           <p className="mx-auto mt-5 max-w-2xl text-lg leading-8 !text-white/85">
             The free consultation determines whether CeremonyVerse can help with your needs and whether the {destinationFeasibilityPlan.shortName} is the appropriate next step. There is no payment or contract required to submit the inquiry.
           </p>
+          <div className="mx-auto mt-6 max-w-2xl rounded-2xl border border-white/20 bg-white/10 p-4 text-left backdrop-blur-sm">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#f0dfbd]">What happens after you book</p>
+            <ol className="mt-3 space-y-1.5 text-sm leading-6 text-white/90">
+              <li>1. Instant calendar confirmation with video link</li>
+              <li>2. We review your room-block, proposal, and budget notes before the call</li>
+              <li>3. 30-minute call — you leave knowing if the $300 written plan is the right next step</li>
+            </ol>
+            <p className="mt-3 text-xs leading-5 text-white/70">Replies within 24 hours · bhamini@ceremonyverse.com · WhatsApp +1 (215) 341-9990</p>
+          </div>
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Link
               href={destinationFeasibilityPlan.contactHref}
@@ -214,6 +241,7 @@ export default function DestinationWeddingFeasibilityPlanPage() {
             </Link>
             <ChatWithMinisAssistantButton variant="light" source="feasibility-final" className="px-8 py-4" />
           </div>
+          <p className="mt-4 text-xs leading-5 text-white/70">Replies within 24 hours · Prefer WhatsApp? <a href="https://wa.me/12153419990" className="underline">+1 (215) 341-9990</a></p>
         </div>
       </section>
     </main>
