@@ -224,6 +224,75 @@ export default function MexicoDestinationGuidePage() {
         </div>
       </section>
 
+
+      <section aria-label="What&apos;s Actually Included: Travel-Only Agency vs. CeremonyVerse" className="bg-white px-6 py-16 sm:py-20">
+        <div className="mx-auto max-w-6xl">
+          <div className="mx-auto max-w-3xl text-center">
+            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.22em] text-[#7a6841]">Transparency before you pay</p>
+            <h2 className="font-serif text-3xl font-semibold sm:text-4xl">What&apos;s Actually Included: Travel-Only Agency vs. CeremonyVerse</h2>
+            <p className="mt-4 text-sm leading-6 text-[#4d403a]">Most “free” agencies are paid by the resort. This table shows what that covers — and what you still have to hire separately.</p>
+          </div>
+          <div className="mt-10 overflow-hidden rounded-2xl border border-[#e6dfd5] bg-white">
+            <div className="overflow-x-auto">
+              <table className="w-full border-collapse text-left text-sm">
+                <thead>
+                  <tr className="bg-[#1f1f1f] text-white">
+                    <th className="p-4 font-semibold">Feature</th>
+                    <th className="p-4 font-semibold text-center">“Free” Travel-Only Agency</th>
+                    <th className="p-4 font-semibold text-center bg-[#7a6841]">CeremonyVerse</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#e6dfd5]">
+                  <tr className="bg-white">
+                    <th className="p-4 font-semibold text-[#1f1f1f]">Resort shortlist &amp; room-block negotiations</th>
+                    <td className="p-4 text-center text-[#4d403a]">Included (paid via resort commission)</td>
+                    <td className="p-4 text-center font-medium text-[#1f1f1f] bg-[#f4eee4]">Included (plus outside-vendor &amp; hidden-fee audit first)</td>
+                  </tr>
+                  <tr className="bg-[#faf8f5]">
+                    <th className="p-4 font-semibold text-[#1f1f1f]">Guest room &amp; flight/transfer tracking</th>
+                    <td className="p-4 text-center text-[#4d403a]">Included (via ticketed portal)</td>
+                    <td className="p-4 text-center font-medium text-[#1f1f1f] bg-[#f4eee4]">Included (direct 24-hour reply SLA)</td>
+                  </tr>
+                  <tr className="bg-white">
+                    <th className="p-4 font-semibold text-[#1f1f1f]">Full contract shown before paying a deposit</th>
+                    <td className="p-4 text-center text-[#4d403a]">Often requires $500 deposit first</td>
+                    <td className="p-4 text-center font-medium text-[#1f1f1f] bg-[#f4eee4]">Always shared upfront before $1 is paid</td>
+                  </tr>
+                  <tr className="bg-[#faf8f5]">
+                    <th className="p-4 font-semibold text-[#1f1f1f]">Hidden AV, mandap &amp; outside-vendor audit</th>
+                    <td className="p-4 text-center text-[#4d403a]">Often discovered after signing</td>
+                    <td className="p-4 text-center font-medium text-[#1f1f1f] bg-[#f4eee4]">Audited upfront in our $300 Feasibility Plan (100% credited in 30 days)</td>
+                  </tr>
+                  <tr className="bg-white">
+                    <th className="p-4 font-semibold text-[#1f1f1f]">Ceremony timelines, decor &amp; vendor contracts</th>
+                    <td className="p-4 text-center text-[#4d403a]">Not included ($4,500–$10,000+ extra hire)</td>
+                    <td className="p-4 text-center font-medium text-[#1f1f1f] bg-[#f4eee4]">Included in Full Planning ($4,000+ / $5,500+ / $8,000+)</td>
+                  </tr>
+                  <tr className="bg-[#faf8f5]">
+                    <th className="p-4 font-semibold text-[#1f1f1f]">Jain / satvik / Indian catering specs</th>
+                    <td className="p-4 text-center text-[#4d403a]">Resort-dependent</td>
+                    <td className="p-4 text-center font-medium text-[#1f1f1f] bg-[#f4eee4]">Written prep &amp; menu verification before signing</td>
+                  </tr>
+                  <tr className="bg-white">
+                    <th className="p-4 font-semibold text-[#1f1f1f]">Custom India outfit sourcing &amp; US shipping</th>
+                    <td className="p-4 text-center text-[#4d403a]">Not included</td>
+                    <td className="p-4 text-center font-medium text-[#1f1f1f] bg-[#f4eee4]">Included via $799 Guided Sourcing or $2,499 Full Bridal Concierge</td>
+                  </tr>
+                  <tr className="bg-[#faf8f5]">
+                    <th className="p-4 font-semibold text-[#1f1f1f]">On-site Mexico partner execution</th>
+                    <td className="p-4 text-center text-[#4d403a]">Separate external planner required</td>
+                    <td className="p-4 text-center font-medium text-[#1f1f1f] bg-[#f4eee4]">Coordinated directly with our Mexico planning partner</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div className="border-t border-[#e6dfd5] bg-[#f4eee4] p-5">
+              <p className="text-sm leading-6 text-[#4d403a]"><strong className="text-[#1f1f1f]">Takeaway:</strong> Most ‘free’ destination wedding agencies only handle hotel rooms and guest travel—meaning you still have to hire a separate $4,500–$10,000+ wedding planner. CeremonyVerse gives you transparent, contract-first pricing for feasibility, cultural planning, Mexico execution, and India outfit sourcing under one roof.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section className="bg-white px-6 py-16 sm:py-20">
         <div className="mx-auto grid max-w-6xl gap-8 rounded-3xl border border-[#d9cfbf] bg-[#faf8f5] p-8 sm:p-10 lg:grid-cols-[1.2fr_0.8fr] lg:items-center">
           <div>
