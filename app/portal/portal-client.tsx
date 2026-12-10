@@ -409,8 +409,9 @@ export default function PortalClient() {
           <div className="space-y-6">
             <div className="rounded-2xl border border-[#e6dfd5] bg-white p-6">
               <h2 className="font-serif text-2xl font-semibold text-[#1f1f1f]">Resort Proposal & Room-Block Tracker</h2>
-              <p className="mt-1 text-sm text-[#4d403a]">Sample data for 150-guest Cancún wedding — contracted vs. booked, comps, attrition, price-match, and outside-vendor math. Nothing hidden.</p>
-              <div className="mt-6 grid gap-4 sm:grid-cols-3">
+              <p className="mt-1 text-sm text-[#4d403a]"><span className="font-semibold text-[#7a6841]">Illustrative demo data</span> for 150-guest Cancún wedding — contracted 80 vs. booked 62 nights, $8,520 outside-vendor math, comps, attrition & price-match. Nothing hidden.</p>
+              <p className="mt-2 text-xs italic text-[#6a5b52]">All numbers below are illustrative samples — your live contract figures replace them once onboarded.</p>
+              <div className="mt-4 grid gap-4 sm:grid-cols-3">
                 <div className="rounded-xl bg-[#1f1f1f] p-5 text-white">
                   <p className="text-xs uppercase tracking-[0.14em] text-[#c5a059]">Contracted</p>
                   <p className="mt-1 font-serif text-3xl">80</p>
@@ -538,7 +539,7 @@ export default function PortalClient() {
               <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                   <h2 className="font-serif text-2xl font-semibold text-[#1f1f1f]">Guest Reservations & Airport Transfer Manifest</h2>
-                  <p className="mt-1 text-sm text-[#4d403a]">{filteredGuests.length} guests shown · Search by name, confirmation, flight, or diet · Filter by transfer</p>
+                  <p className="mt-1 text-sm text-[#4d403a]"><span className="font-semibold text-[#7a6841]">Illustrative demo data — 12 sample guests</span> · {filteredGuests.length} shown · Search by name, confirmation, flight, or diet · Filter by transfer</p>
                 </div>
                 <button onClick={handleExportCsv} className="rounded-full bg-[#1f1f1f] px-5 py-2.5 text-sm font-semibold text-white">
                   Export CSV
@@ -599,7 +600,7 @@ export default function PortalClient() {
                 </table>
               </div>
             </div>
-            <p className="text-xs text-[#6a5b52]">Transfers marked “Pending” need flight confirmation. Day-pass warning: guests booking outside block may incur resort day-pass fees at check-in.</p>
+            <p className="text-xs text-[#6a5b52]">All 12 rows above are illustrative sample guests — your live manifest replaces them. Transfers marked “Pending” need flight confirmation. Day-pass warning: guests booking outside block may incur resort day-pass fees at check-in.</p>
           </div>
         )}
 
@@ -608,7 +609,7 @@ export default function PortalClient() {
           <div className="space-y-6">
             <div className="rounded-2xl border border-[#e6dfd5] bg-white p-6">
               <h2 className="font-serif text-2xl font-semibold text-[#1f1f1f]">Curated Destination & India Vendor Directory</h2>
-              <p className="mt-1 text-sm text-[#4d403a]">Transparent price ranges + outside-vendor fee notes — filtered by category. Tap “Inquire” to email Mini directly.</p>
+              <p className="mt-1 text-sm text-[#4d403a]"><span className="font-semibold text-[#7a6841]">Illustrative demo data — 8 sample listings</span> · Transparent price ranges + outside-vendor fee notes — filtered by category. Tap “Inquire” to email <span className="font-mono text-xs">bhamini@ceremonyverse.com</span>.</p>
               <div className="mt-4 flex flex-wrap gap-2">
                 {vendorCategories.map((c) => (
                   <button
@@ -621,6 +622,7 @@ export default function PortalClient() {
                 ))}
               </div>
             </div>
+                        <p className="text-xs italic text-[#6a5b52]">All 8 listings below are illustrative samples with transparent fee notes — your vetted roster replaces them.</p>
             <div className="grid gap-4 md:grid-cols-2">
               {filteredVendors.map((v) => (
                 <div key={v.name} className="rounded-2xl border border-[#e6dfd5] bg-white p-6">
