@@ -57,7 +57,7 @@ export function Navigation() {
 
   return (
     <header className="cv-site-header fixed left-0 right-0 z-50 bg-muted-rose/95 backdrop-blur-md border-b-2 border-brushed-gold">
-      <nav className="mx-auto w-full max-w-[1800px] px-4 sm:px-6 lg:px-8" aria-label="Main navigation">
+      <nav className="mx-auto w-full max-w-[1600px] px-3 sm:px-4 lg:px-6 xl:px-8" aria-label="Main navigation">
         <div className="cv-navigation-row flex items-center justify-between gap-3">
           {/* Logo - Far Left with Two-Tone Styling */}
           <div className="flex-shrink-0">
@@ -66,7 +66,7 @@ export function Navigation() {
               className="flex flex-col items-start group"
               onClick={handleLinkClick}
             >
-              <span className="text-2xl sm:text-3xl uppercase tracking-[0.2em] font-semibold text-[#1f1f1f]">
+              <span className="text-xl lg:text-2xl xl:text-3xl uppercase tracking-[0.18em] xl:tracking-[0.2em] font-semibold text-[#1f1f1f]">
                 CEREMONY<span className="font-light text-[#7a6841]">VERSE</span>
               </span>
               <span className="text-[10px] uppercase tracking-[0.2em] text-[#5e4a40] mt-0.5">
@@ -76,8 +76,8 @@ export function Navigation() {
           </div>
 
           {/* Desktop Navigation - Center, vertically aligned */}
-          <div className="hidden min-w-0 flex-1 items-center justify-center px-3 min-[1280px]:flex">
-            <div className="flex items-center gap-1">
+          <div className="hidden min-w-0 flex-1 items-center justify-center px-1 xl:px-3 min-[1360px]:flex">
+            <div className="flex items-center gap-0.5 xl:gap-1">
               {navItems.map((item) =>
                 item.hasDestinationsMenu ? (
                   <div
@@ -89,7 +89,7 @@ export function Navigation() {
                     <Link
                       href={item.href}
                       className={cn(
-                        "inline-flex items-center gap-1 whitespace-nowrap px-2 py-2 text-sm font-medium transition-all duration-200",
+                        "inline-flex items-center gap-1 whitespace-nowrap px-1.5 xl:px-2 py-2 text-[13px] xl:text-sm font-medium transition-all duration-200",
                         isActive(item.href)
                           ? "text-brushed-gold"
                           : "text-midnight-navy hover:text-brushed-gold"
@@ -120,7 +120,7 @@ export function Navigation() {
                     key={item.label}
                     href={item.href}
                     className={cn(
-                      "whitespace-nowrap px-2 py-2 text-sm font-medium transition-all duration-200",
+                      "whitespace-nowrap px-1.5 xl:px-2 py-2 text-[13px] xl:text-sm font-medium transition-all duration-200",
                       isActive(item.href)
                         ? "text-brushed-gold"
                         : "text-midnight-navy hover:text-brushed-gold"
@@ -135,7 +135,7 @@ export function Navigation() {
           </div>
 
           {/* CTA Buttons - Far Right */}
-          <div className="hidden flex-shrink-0 items-center gap-3 min-[1280px]:flex">
+          <div className="hidden flex-shrink-0 items-center gap-2 xl:gap-3 min-[1360px]:flex">
             <a
               href="https://wa.me/12153419990?text=Hello%20CeremonyVerse!%20I%20found%20your%20website%20and%20want%20to%20learn%20more."
               target="_blank"
@@ -152,7 +152,7 @@ export function Navigation() {
             </a>
             <Link
               href="/schedule/?from=site-navigation"
-              className="inline-block whitespace-nowrap px-6 py-3 bg-transparent text-midnight-navy border border-midnight-navy font-bold text-base rounded-full
+              className="inline-block whitespace-nowrap px-4 xl:px-6 py-2.5 xl:py-3 bg-transparent text-midnight-navy border border-midnight-navy font-bold text-sm xl:text-base rounded-full
                 transition-all duration-300
                 hover:bg-brushed-gold hover:border-brushed-gold hover:text-white hover:shadow-[0_4px_20px_rgba(197,160,89,0.3)]"
             >
@@ -162,7 +162,7 @@ export function Navigation() {
 
           {/* Mobile Menu Button */}
           <button
-            className="flex-shrink-0 p-2 text-midnight-navy transition-colors hover:text-brushed-gold min-[1280px]:hidden"
+            className="flex-shrink-0 p-2 text-midnight-navy transition-colors hover:text-brushed-gold min-[1360px]:hidden"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-expanded={mobileMenuOpen}
             aria-label="Toggle navigation menu"
@@ -173,7 +173,7 @@ export function Navigation() {
 
         {/* Mobile Navigation */}
         {mobileMenuOpen && (
-          <div className="max-h-[calc(100vh-var(--cv-announcement-height)-var(--cv-navigation-height))] overflow-y-auto border-t border-brushed-gold/30 py-6 animate-fade-in min-[1280px]:hidden">
+          <div className="max-h-[calc(100vh-var(--cv-announcement-height)-var(--cv-navigation-height))] overflow-y-auto border-t border-brushed-gold/30 py-6 animate-fade-in min-[1360px]:hidden">
             <div className="flex flex-col gap-2">
               {navItems.map((item) => (
                 <div key={item.label}>

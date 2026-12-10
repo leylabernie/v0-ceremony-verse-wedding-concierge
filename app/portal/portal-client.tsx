@@ -275,7 +275,7 @@ export default function PortalClient() {
                     </button>
                   </form>
                   {authError && <p className="mt-2 text-xs text-[#8b3f3f]">{authError}</p>}
-                  <p className="mt-2 text-[11px] leading-4 text-[#6a5b52]">Demo codes: <span className="font-mono">DEMO2026</span>, <span className="font-mono">CANCUN150</span>, <span className="font-mono">CEREMONY2026</span> — or any code added via <span className="font-mono">CEREMONYVERSE_PORTAL_CODES</span>.</p>
+                  <p className="mt-2 text-[11px] leading-4 text-[#6a5b52]">Enter the private access code from your welcome email, or explore with demo code <span className="font-mono">DEMO2026</span>.</p>
                 </>
               ) : (
                 <>
@@ -306,12 +306,12 @@ export default function PortalClient() {
       {/* Tabs */}
       <div className="sticky top-[65px] z-20 border-b border-[#e6dfd5] bg-[#faf8f5]/95 backdrop-blur">
         <div className="mx-auto max-w-6xl px-6">
-          <div className="flex gap-1 overflow-x-auto py-2">
+          <div className="flex flex-wrap gap-1.5 py-2 md:grid md:grid-cols-5 md:gap-2">
             {tabs.map((t) => (
               <button
                 key={t.id}
                 onClick={() => setActiveTab(t.id)}
-                className={`whitespace-nowrap rounded-full px-5 py-2.5 text-sm font-semibold transition ${
+                className={`whitespace-nowrap rounded-full px-3 xl:px-4 py-2 xl:py-2.5 text-xs xl:text-sm font-semibold transition text-center flex-1 md:flex-none min-w-0 ${
                   activeTab === t.id ? "bg-[#1f1f1f] text-white" : "bg-white text-[#4d403a] border border-[#e6dfd5] hover:border-[#7a6841] hover:text-[#1f1f1f]"
                 }`}
               >
