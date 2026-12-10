@@ -76,7 +76,51 @@ const faqItems = [
   },
 ];
 
-const faqSchema = buildFaqSchema(faqItems);
+const protectsFaqItems = [
+  {
+    question: "Can I read your full contract and scope before paying a deposit?",
+    answer:
+      "Yes—always. We never ask for a blind deposit before you see our agreement. You receive our full scope of work, fee structure, and refund/credit terms in writing before you pay a dollar.",
+  },
+  {
+    question: "Why do you charge a flat planning fee instead of being \"free\"?",
+    answer:
+      "\"Free\" destination-wedding travel agencies aren&apos;t actually free—they&apos;re compensated solely through resort room-block commissions and preferred-vendor incentives, and most stop at hotel rooms and airport transfers. Charging a transparent flat fee (starting with our $300 Feasibility & Action Plan, 100% credited within 30 days) ensures we work for you, not the resort&apos;s highest commission tier, and covers the real cultural and ceremony planning big travel agencies don&apos;t handle.",
+  },
+  {
+    question: "Will my guests pay more for rooms in our block than if they booked online?",
+    answer:
+      "No. We review group-block rates against public resort pricing and negotiate price-matching and attrition protections into your resort contract before you sign, so your guests aren&apos;t penalized or overcharged to subsidize your wedding.",
+  },
+  {
+    question: "What happens if a guest books outside the room block?",
+    answer:
+      "Many resorts charge day-pass fees or outside-guest penalties if a guest books separately. Before you sign a single resort contract, we walk you through the exact outside-guest policy, attrition deadlines, and complimentary room-night thresholds in plain English—and give your guests clear booking instructions so nobody gets blindsided at check-in.",
+  },
+  {
+    question: "Do you only book rooms, or do you actually plan the Indian wedding events?",
+    answer:
+      "We handle the cultural, logistical, and guest-facing pieces that travel-only agencies leave behind: shortlist feasibility, resort contract audits, outside-vendor vs. in-house AV/decor math, Jain/satvik/vegetarian catering specs, local Mexico South Asian vendor coordination, and custom India outfit sourcing.",
+  },
+  {
+    question: "How do you prevent surprise $100,000+ in-house AV and decor quotes after we book?",
+    answer:
+      "Before you lock in a resort, our $300 Feasibility & Action Plan audits the hidden costs most initial proposals leave out—mandatory in-house AV/mandap monopolies, outside-vendor fees ($800–$1,500+ per vendor), 3-night vendor room minimums, baraat sound curfews, and overtime rates. You see the real all-in math before signing.",
+  },
+  {
+    question: "How fast do you reply, and who manages guest airport transfers?",
+    answer:
+      "We maintain a 24-hour reply guarantee—you communicate directly with Mini and our dedicated planning team, never a multi-day corporate ticket queue. For guest travel, we track flight manifests and arrival windows directly so guests aren&apos;t left stranded at the airport.",
+  },
+  {
+    question: "What if we&apos;re just starting out and aren&apos;t ready for full planning?",
+    answer:
+      "Start with our $300 Feasibility & Action Plan (100% credited toward full planning within 30 days) or schedule a free intro call. You&apos;ll get an honest, zero-pressure breakdown of whether Cancún/Riviera Maya fits your guest count and budget—with zero budget-shaming and zero obligation to book more.",
+  },
+]
+
+const faqSchema = buildFaqSchema([...faqItems, ...protectsFaqItems])
+
 
 const howToSchema = buildHowToSchema({
   name: "How to Compare Indian Destination Wedding Options in Mexico",
@@ -502,6 +546,24 @@ export default function MexicoDestinationGuidePage() {
             provider, directly by the resort, or through another legally appropriate arrangement. The private proposal
             identifies the selected scope, fees, payment terms, exclusions, and third-party costs before paid work begins.
           </p>
+        </div>
+      </section>
+
+      <section aria-label="Frequently Asked Questions: How CeremonyVerse Protects You" className="bg-[#faf8f5] px-6 py-16 sm:py-20">
+        <div className="mx-auto max-w-5xl">
+          <div className="mx-auto max-w-3xl text-center">
+            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.22em] text-[#7a6841]">How we protect you</p>
+            <h2 className="font-serif text-3xl font-semibold sm:text-4xl">Frequently Asked Questions: How CeremonyVerse Protects You</h2>
+            <p className="mt-4 text-sm leading-6 text-[#4d403a]">Contract-first, flat-fee answers before you pay a deposit.</p>
+          </div>
+          <div className="mt-10 space-y-4">
+            {protectsFaqItems.map((item) => (
+              <details key={item.question} className="rounded-xl border border-[#e6dfd5] bg-white p-6">
+                <summary className="cursor-pointer font-semibold text-[#1f1f1f]">{item.question}</summary>
+                <p className="mt-4 leading-relaxed text-[#4d403a]">{item.answer}</p>
+              </details>
+            ))}
+          </div>
         </div>
       </section>
 
