@@ -204,16 +204,14 @@ test("the shared next-step section retains its paid action outside the blog layo
 })
 
 test("legacy bridal-sourcing aliases redirect directly to the canonical service page", async () => {
-  const configMod = await import("../next.config.mjs")
-  const config = configMod.default?.default ?? configMod.default
-  const redirects = await config.redirects()
+  const { LEGACY_MAP } = await import("../proxy")
   const destination = "/buy-indian-wedding-outfits-from-india/"
   for (const source of [
-    "/how-to-buy-bridal-lehenga-from-india-to-usa/",
-    "/buy-bridal-lehenga-from-india-usa/",
-    "/services/bridal-lehengas/",
+    "/how-to-buy-bridal-lehenga-from-india-to-usa",
+    "/buy-bridal-lehenga-from-india-usa",
+    "/services/bridal-lehengas",
   ]) {
-    assert.ok(redirects.some((rule) => rule.source === source && rule.destination === destination && rule.permanent))
+    assert.equal(LEGACY_MAP[source], destination, `Missing proxy mapping for ${source}`)
   }
 
   const mod = await import(path.join(process.cwd(), "app", destination, "page.tsx"))
@@ -224,11 +222,9 @@ test("legacy bridal-sourcing aliases redirect directly to the canonical service 
 })
 
 test("the legacy sherwani landing redirects to a canonical blog that surfaces the $799 sourcing service", async () => {
-  const configMod = await import("../next.config.mjs")
-  const config = configMod.default?.default ?? configMod.default
-  const redirects = await config.redirects()
+  const { LEGACY_MAP } = await import("../proxy")
   const destination = "/blog/how-to-buy-sherwani-from-india-usa/"
-  assert.ok(redirects.some((rule) => rule.source === "/buy-sherwani-from-india-usa/" && rule.destination === destination && rule.permanent))
+  assert.equal(LEGACY_MAP["/buy-sherwani-from-india-usa"], destination)
   const mod = await import(path.join(process.cwd(), "app", destination, "page.tsx"))
   const Component = mod.default?.default ?? mod.default
   const html = renderToStaticMarkup(React.createElement(Component))

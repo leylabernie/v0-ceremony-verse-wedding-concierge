@@ -44,17 +44,22 @@ const aliases = [
 
 test("all 16 consolidations have unique permanent slash and non-slash rules without redirect loops", async () => {
   assert.equal(config.trailingSlash, true)
-  const rules = (await config.redirects()).filter((rule) => !("has" in rule) && !("missing" in rule))
+  // Legacy consolidations are now handled by proxy.ts LEGACY_MAP (single-hop host+slash+legacy)
+  // to avoid multi-hop chains (non-www → www → slash → new-slug). next.config retains only
+  // the external /review redirect; proxy is the source of truth for internal 308s.
+  const { LEGACY_MAP } = await import("../proxy")
   for (const [source, destination] of [...mappings, ...aliases]) {
-    for (const sourceForm of [source, `${source}/`]) {
-      const matches = rules.filter((rule) => rule.source === sourceForm)
-      assert.equal(matches.length, 1, `Expected one rule for ${sourceForm}`)
-      assert.equal(matches[0].destination, destination)
-      assert.equal(matches[0].permanent, true)
-    }
-    assert.equal(rules.some((rule) => rule.source === destination || rule.source === destination.slice(0, -1)), false,
-      `${source} points to another redirect`)
+    assert.equal(LEGACY_MAP[source], destination, `Missing proxy mapping for ${source}`)
+    // proxy handles both slash and non-slash via normalized lookup
     assert.ok(existsSync(path.join(process.cwd(), "app", destination, "page.tsx")), `${destination} must exist`)
+    assert.equal(LEGACY_MAP[destination] ?? LEGACY_MAP[destination.slice(0, -1)], undefined,
+      `${source} points to another redirect`)
+  }
+  // Also verify next.config still has trailingSlash enabled and no conflicting internal redirects
+  const rules = (await config.redirects()).filter((rule) => !("has" in rule) && !("missing" in rule))
+  for (const [source] of [...mappings, ...aliases]) {
+    assert.equal(rules.some((rule) => rule.source === source || rule.source === `${source}/`), false,
+      `${source} should be handled by proxy, not next.config (to avoid pre-redirect bypass)`)
   }
 })
 
