@@ -144,6 +144,9 @@ export default function ResortsPage() {
               ))}
             </ul>
           </div>
+          <div className="mt-10 rounded-2xl border border-[#e6dfd5] bg-[#faf8f5] p-6 text-center">
+            <p className="text-sm leading-6 text-[#4d403a]">See how $60k–$80k proposals rise after AV, decor, and vendor rules: <Link href="/blog/indian-destination-wedding-resort-proposal-traps/" className="font-semibold text-[#7a6841] underline underline-offset-4">5 Hidden Traps in Resort Proposals (Before You Sign)</Link>.</p>
+          </div>
         </div>
       </section>
 

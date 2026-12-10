@@ -417,6 +417,38 @@ export default function PricingPage() {
         </div>
       </section>
 
+      <section aria-label="Why Couples Switch to CeremonyVerse" className="bg-white px-6 py-16 sm:py-20">
+        <div className="mx-auto max-w-6xl">
+          <div className="mx-auto max-w-3xl text-center">
+            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.22em] text-[#7a6841]">Why couples switch</p>
+            <h2 className="font-serif text-3xl font-semibold sm:text-4xl">Why Couples Switch to CeremonyVerse</h2>
+            <p className="mt-4 text-sm leading-6 text-[#4d403a]">Four boundaries families ask for before they move a proposal or an outfit order.</p>
+          </div>
+          <div className="mt-10 grid gap-6 md:grid-cols-2">
+            <article className="rounded-2xl border border-[#e6dfd5] bg-[#faf8f5] p-6">
+              <h3 className="font-semibold text-[#1f1f1f]">Contract before payment</h3>
+              <p className="mt-2 text-sm leading-6 text-[#4d403a]">Written scope, fees, milestones, inclusions, and exclusions are shared before checkout. No payment window opens until you approve the scope.</p>
+            </article>
+            <article className="rounded-2xl border border-[#e6dfd5] bg-[#faf8f5] p-6">
+              <h3 className="font-semibold text-[#1f1f1f]">Zero hidden room-block markups</h3>
+              <p className="mt-2 text-sm leading-6 text-[#4d403a]">$300, $799, and $2,499 are flat service fees. Resort, travel, production, and vendor costs are itemized outside — no percentage commission or hidden room-block markup.</p>
+            </article>
+            <article className="rounded-2xl border border-[#e6dfd5] bg-[#faf8f5] p-6">
+              <h3 className="font-semibold text-[#1f1f1f]">Line-item resort audits first</h3>
+              <p className="mt-2 text-sm leading-6 text-[#4d403a]">The optional $300 Feasibility &amp; Action Plan audits up to two current resort proposals line by line. The full $300 is credited within 30 days toward an eligible CeremonyVerse planning contract.</p>
+            </article>
+            <article className="rounded-2xl border border-[#e6dfd5] bg-[#faf8f5] p-6">
+              <h3 className="font-semibold text-[#1f1f1f]">24-hour reply guarantee</h3>
+              <p className="mt-2 text-sm leading-6 text-[#4d403a]">Every paid plan includes replies within 24 hours, and your first 30-minute consultation is free — no payment or contract required for the call.</p>
+            </article>
+          </div>
+          <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+            <Link href="/schedule/?from=pricing-why-switch" className="inline-flex justify-center rounded-full bg-[#7a6841] px-7 py-3 text-sm font-semibold text-white">Schedule a Free 30-Minute Call</Link>
+            <Link href="/pricing/#mexico-concierge" className="inline-flex justify-center rounded-full border border-[#7a6841] px-7 py-3 text-sm font-semibold text-[#7a6841]">Compare Packages</Link>
+          </div>
+        </div>
+      </section>
+
 <div className="bg-[#1f1f1f] px-6 py-12"><div className="mx-auto max-w-6xl">          <section className="mb-10 rounded-3xl border border-white/15 bg-white/5 p-7 sm:p-9">
             <div className="max-w-3xl">
               <p className="text-xs font-semibold uppercase tracking-[0.2em] !text-[#c5a059]">Choose your next conversation</p>

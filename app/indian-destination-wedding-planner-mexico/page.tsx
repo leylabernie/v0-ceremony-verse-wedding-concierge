@@ -195,6 +195,35 @@ export default function MexicoDestinationGuidePage() {
 
       <PlanningPackageSummary />
 
+      <section aria-label="Why Couples Switch to CeremonyVerse" className="bg-[#faf8f5] px-6 py-16 sm:py-20">
+        <div className="mx-auto max-w-6xl">
+          <div className="mx-auto max-w-3xl text-center">
+            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.22em] text-[#7a6841]">Why couples switch</p>
+            <h2 className="font-serif text-3xl font-semibold sm:text-4xl" style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}>Why Couples Switch to CeremonyVerse</h2>
+            <p className="mt-4 text-sm leading-6 text-[#4d403a]">Four boundaries families ask for before they sign a resort contract or book outfit sourcing.</p>
+          </div>
+          <div className="mt-10 grid gap-6 md:grid-cols-2">
+            <article className="rounded-2xl border border-[#e6dfd5] bg-white p-6">
+              <h3 className="font-semibold text-[#1f1f1f]">Contract before payment</h3>
+              <p className="mt-2 text-sm leading-6 text-[#4d403a]">Written scope, fees, milestones, and exclusions are shared before checkout. No payment window opens until you approve.</p>
+            </article>
+            <article className="rounded-2xl border border-[#e6dfd5] bg-white p-6">
+              <h3 className="font-semibold text-[#1f1f1f]">Zero hidden room-block markups</h3>
+              <p className="mt-2 text-sm leading-6 text-[#4d403a]">$300, $799, and $2,499 are flat service fees. Resort, travel, and vendor costs are itemized outside — no hidden commission.</p>
+            </article>
+            <article className="rounded-2xl border border-[#e6dfd5] bg-white p-6">
+              <h3 className="font-semibold text-[#1f1f1f]">Line-item resort audits first</h3>
+              <p className="mt-2 text-sm leading-6 text-[#4d403a]">The optional $300 Feasibility &amp; Action Plan audits up to two proposals line by line. The full $300 is credited within 30 days toward an eligible planning contract.</p>
+            </article>
+            <article className="rounded-2xl border border-[#e6dfd5] bg-white p-6">
+              <h3 className="font-semibold text-[#1f1f1f]">24-hour reply guarantee</h3>
+              <p className="mt-2 text-sm leading-6 text-[#4d403a]">Every paid plan includes replies within 24 hours, and your first 30-minute consultation is free.</p>
+            </article>
+          </div>
+          <p className="mt-8 text-center text-sm leading-6 text-[#4d403a]">See the 5 written checks that catch $60k–$80k proposal gaps: <Link href="/blog/indian-destination-wedding-resort-proposal-traps/" className="font-semibold text-[#7a6841] underline underline-offset-4">5 Hidden Traps in Resort Proposals</Link>.</p>
+        </div>
+      </section>
+
       <section className="bg-white px-6 py-16 sm:py-20">
         <div className="mx-auto grid max-w-6xl gap-8 rounded-3xl border border-[#d9cfbf] bg-[#faf8f5] p-8 sm:p-10 lg:grid-cols-[1.2fr_0.8fr] lg:items-center">
           <div>

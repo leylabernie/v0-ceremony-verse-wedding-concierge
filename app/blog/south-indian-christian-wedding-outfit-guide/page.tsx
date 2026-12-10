@@ -96,6 +96,16 @@ export default function SouthIndianChristianWeddingOutfitGuide() {
           code or set religious customs.
         </p>
 
+        <div className="my-8 rounded-2xl bg-[#1f1f1f] p-6 text-white border border-[#c5a059]/40">
+            <p className="text-base leading-7 text-white">
+              Planning outfits and a destination wedding? <strong className="text-[#c5a059]">$799 Guided India Sourcing</strong> (or $300 Feasibility &amp; Action Plan, 100% credited within 30 days) keeps both decisions documented — measurements, approvals, and resort logistics in one written plan.
+            </p>
+            <div className="mt-4 flex flex-wrap gap-3">
+              <Link href="/pricing/" className="inline-flex rounded-full bg-[#c5a059] px-5 py-2.5 text-sm font-semibold text-[#1f1f1f] no-underline">See Pricing</Link>
+              <Link href="/schedule/" className="inline-flex rounded-full border border-[#c5a059] px-5 py-2.5 text-sm font-semibold text-white no-underline">Schedule a Call</Link>
+            </div>
+          </div>
+
         <div className="space-y-8 text-[1.06rem] leading-8 text-[#4d403a]">
           <section>
             <h2 className="mb-4 font-serif text-3xl font-semibold text-[#1f1f1f]">

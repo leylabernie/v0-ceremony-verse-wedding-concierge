@@ -54,6 +54,15 @@ export default function TimelineGuidePage() {
           <p style={{ marginTop: "1.2rem" }}>
             For a multi-day celebration in Mexico, add the flight departure and resort event schedule to the same calendar as production, delivery, and the first fitting. The <Link href="/indian-destination-wedding-planner-mexico/" style={{ color: "#7a6841", fontWeight: 600 }}>Indian destination wedding planner in Mexico guide</Link> covers the guest, resort, and event decisions families can coordinate with outfit deadlines.
           </p>
+          <div style={{ background: "#1f1f1f", borderRadius: "12px", padding: "1.5rem", marginTop: "1.5rem", marginBottom: "1.5rem", border: "1px solid #c5a059" }}>
+            <p style={{ color: "#f8f6f2", fontSize: "1rem", lineHeight: 1.7, margin: 0 }}>
+              Planning outfits and a destination wedding? <strong style={{ color: "#c5a059" }}>$799 Guided India Sourcing</strong> (or $300 Feasibility &amp; Action Plan, 100% credited within 30 days) keeps both decisions documented — measurements, approvals, and resort logistics in one written plan.
+            </p>
+            <div style={{ marginTop: "1rem", display: "flex", gap: "0.75rem", flexWrap: "wrap" }}>
+              <Link href="/pricing/" style={{ display: "inline-block", background: "#c5a059", color: "#1f1f1f", padding: "10px 20px", borderRadius: "999px", fontSize: "0.9rem", fontWeight: 600, textDecoration: "none" }}>See Pricing</Link>
+              <Link href="/schedule/" style={{ display: "inline-block", border: "1px solid #c5a059", color: "#c5a059", padding: "10px 20px", borderRadius: "999px", fontSize: "0.9rem", fontWeight: 600, textDecoration: "none" }}>Schedule a Call</Link>
+            </div>
+          </div>
 
           <h2 style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: "1.7rem", fontWeight: 600, color: "#2f2f2f", marginTop: "2.5rem", marginBottom: "1rem" }}>Build the Timeline Backward from Your Event</h2>
           <div style={{ background: "#fff", border: "1px solid #e6dfd5", borderRadius: "12px", padding: "1.5rem", marginTop: "1rem" }}>
