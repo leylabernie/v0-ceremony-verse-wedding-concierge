@@ -52,6 +52,15 @@ export default function ShippingGuidePage() {
 
           <p>International delivery adds carrier, documentation, customs, insurance, packaging, and claim decisions to the outfit plan. No guide can guarantee timing, charges, or condition on arrival.</p>
           <p style={{ marginTop: "1.2rem" }}>Shipping Indian wedding outfits to the U.S. requires item-specific information about classification, fiber, construction, declared value, carrier service, insurance, and the tariff rules in effect when the shipment enters the country. Use this guide as general planning information, then confirm the actual shipment with the carrier or customs professional. Read our <Link href="/blog/when-to-order-indian-wedding-outfits-nri-bride/" style={{ color: "#7a6841" }}>ordering-timeline guide</Link> alongside this one.</p>
+          <div style={{ background: "#1f1f1f", borderRadius: "12px", padding: "1.5rem", marginTop: "1.5rem", marginBottom: "1.5rem", border: "1px solid #c5a059" }}>
+            <p style={{ color: "#f8f6f2", fontSize: "1rem", lineHeight: 1.7, margin: 0 }}>
+              Planning outfits and a destination wedding? <strong style={{ color: "#c5a059" }}>$799 Guided India Sourcing</strong> (or $300 Feasibility &amp; Action Plan, 100% credited within 30 days) keeps both decisions documented — measurements, approvals, and resort logistics in one written plan.
+            </p>
+            <div style={{ marginTop: "1rem", display: "flex", gap: "0.75rem", flexWrap: "wrap" }}>
+              <Link href="/pricing/" style={{ display: "inline-block", background: "#c5a059", color: "#1f1f1f", padding: "10px 20px", borderRadius: "999px", fontSize: "0.9rem", fontWeight: 600, textDecoration: "none" }}>See Pricing</Link>
+              <Link href="/schedule/" style={{ display: "inline-block", border: "1px solid #c5a059", color: "#c5a059", padding: "10px 20px", borderRadius: "999px", fontSize: "0.9rem", fontWeight: 600, textDecoration: "none" }}>Schedule a Call</Link>
+            </div>
+          </div>
 
           <h2 style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: "1.7rem", fontWeight: 600, color: "#2f2f2f", marginTop: "2.5rem", marginBottom: "1rem" }}>How to Request a Shipment-Specific Quote</h2>
           <div style={{ background: "#fff", border: "1px solid #e6dfd5", borderRadius: "12px", padding: "1.5rem", marginTop: "1rem" }}>

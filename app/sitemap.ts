@@ -96,6 +96,7 @@ const pages: Entry[] = [
   { path: "/vendors/", changeFrequency: "monthly", priority: 0.6, lastModified: new Date("2026-09-08T12:00:00-04:00") },
   { path: "/blog/hidden-resort-fees-4-day-indian-wedding-cancun/", changeFrequency: "monthly", priority: 0.8, lastModified: new Date("2026-09-13T12:00:00Z") },
   { path: "/blog/indian-wedding-catering-mexico-all-inclusive-resorts/", changeFrequency: "monthly", priority: 0.8, lastModified: new Date("2026-12-07T12:00:00-05:00") },
+  { path: "/blog/indian-destination-wedding-resort-proposal-traps/", changeFrequency: "monthly", priority: 0.8, lastModified: new Date("2026-12-09T12:00:00-05:00") },
   { path: "/blog/mexico-or-punta-cana-indian-destination-wedding/", changeFrequency: "monthly", priority: 0.8, lastModified: new Date("2026-08-21T10:37:00-04:00") },
   { path: "/blog/ordering-indian-wedding-outfits-usa-canada/", changeFrequency: "monthly", priority: 0.8 },
   { path: "/blog/how-to-take-lehenga-measurements-at-home/", changeFrequency: "monthly", priority: 0.8, lastModified: new Date("2026-09-13T12:00:00Z") },
@@ -114,6 +115,7 @@ const pages: Entry[] = [
   { path: "/blog/nri-wedding-planning-timeline/", changeFrequency: "monthly", priority: 0.6, lastModified: new Date("2026-09-13T12:00:00Z") },
   { path: "/blog/gujarati-wedding-outfit-guide/", changeFrequency: "monthly", priority: 0.6, lastModified: new Date("2026-09-13T12:00:00Z") },
   { path: "/blog/us-tariffs-indian-wedding-outfits-2026/", changeFrequency: "monthly", priority: 0.6, lastModified: new Date("2026-09-13T12:00:00Z") },
+  { path: "/portal/", changeFrequency: "weekly", priority: 0.85, lastModified: new Date("2026-12-09T12:00:00-05:00") },
   { path: "/faq/", changeFrequency: "monthly", priority: 0.6 },
   { path: "/privacy/", changeFrequency: "yearly", priority: 0.4 },
 ]

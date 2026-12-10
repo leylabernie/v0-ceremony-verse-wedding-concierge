@@ -76,7 +76,51 @@ const faqItems = [
   },
 ];
 
-const faqSchema = buildFaqSchema(faqItems);
+const protectsFaqItems = [
+  {
+    question: "Can I read your full contract and scope before paying a deposit?",
+    answer:
+      "Yes—always. We never ask for a blind deposit before you see our agreement. You receive our full scope of work, fee structure, and refund/credit terms in writing before you pay a dollar.",
+  },
+  {
+    question: "Why do you charge a flat planning fee instead of being \"free\"?",
+    answer:
+      "\"Free\" destination-wedding travel agencies aren&apos;t actually free—they&apos;re compensated solely through resort room-block commissions and preferred-vendor incentives, and most stop at hotel rooms and airport transfers. Charging a transparent flat fee (starting with our $300 Feasibility & Action Plan, 100% credited within 30 days) ensures we work for you, not the resort&apos;s highest commission tier, and covers the real cultural and ceremony planning big travel agencies don&apos;t handle.",
+  },
+  {
+    question: "Will my guests pay more for rooms in our block than if they booked online?",
+    answer:
+      "No. We review group-block rates against public resort pricing and negotiate price-matching and attrition protections into your resort contract before you sign, so your guests aren&apos;t penalized or overcharged to subsidize your wedding.",
+  },
+  {
+    question: "What happens if a guest books outside the room block?",
+    answer:
+      "Many resorts charge day-pass fees or outside-guest penalties if a guest books separately. Before you sign a single resort contract, we walk you through the exact outside-guest policy, attrition deadlines, and complimentary room-night thresholds in plain English—and give your guests clear booking instructions so nobody gets blindsided at check-in.",
+  },
+  {
+    question: "Do you only book rooms, or do you actually plan the Indian wedding events?",
+    answer:
+      "We handle the cultural, logistical, and guest-facing pieces that travel-only agencies leave behind: shortlist feasibility, resort contract audits, outside-vendor vs. in-house AV/decor math, Jain/satvik/vegetarian catering specs, local Mexico South Asian vendor coordination, and custom India outfit sourcing.",
+  },
+  {
+    question: "How do you prevent surprise $100,000+ in-house AV and decor quotes after we book?",
+    answer:
+      "Before you lock in a resort, our $300 Feasibility & Action Plan audits the hidden costs most initial proposals leave out—mandatory in-house AV/mandap monopolies, outside-vendor fees ($800–$1,500+ per vendor), 3-night vendor room minimums, baraat sound curfews, and overtime rates. You see the real all-in math before signing.",
+  },
+  {
+    question: "How fast do you reply, and who manages guest airport transfers?",
+    answer:
+      "We maintain a 24-hour reply guarantee—you communicate directly with Mini and our dedicated planning team, never a multi-day corporate ticket queue. For guest travel, we track flight manifests and arrival windows directly so guests aren&apos;t left stranded at the airport.",
+  },
+  {
+    question: "What if we&apos;re just starting out and aren&apos;t ready for full planning?",
+    answer:
+      "Start with our $300 Feasibility & Action Plan (100% credited toward full planning within 30 days) or schedule a free intro call. You&apos;ll get an honest, zero-pressure breakdown of whether Cancún/Riviera Maya fits your guest count and budget—with zero budget-shaming and zero obligation to book more.",
+  },
+]
+
+const faqSchema = buildFaqSchema([...faqItems, ...protectsFaqItems])
+
 
 const howToSchema = buildHowToSchema({
   name: "How to Compare Indian Destination Wedding Options in Mexico",
@@ -194,6 +238,104 @@ export default function MexicoDestinationGuidePage() {
       </section>
 
       <PlanningPackageSummary />
+
+      <section aria-label="Why Couples Switch to CeremonyVerse" className="bg-[#faf8f5] px-6 py-16 sm:py-20">
+        <div className="mx-auto max-w-6xl">
+          <div className="mx-auto max-w-3xl text-center">
+            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.22em] text-[#7a6841]">Why couples switch</p>
+            <h2 className="font-serif text-3xl font-semibold sm:text-4xl" style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}>Why Couples Switch to CeremonyVerse</h2>
+            <p className="mt-4 text-sm leading-6 text-[#4d403a]">Four boundaries families ask for before they sign a resort contract or book outfit sourcing.</p>
+          </div>
+          <div className="mt-10 grid gap-6 md:grid-cols-2">
+            <article className="rounded-2xl border border-[#e6dfd5] bg-white p-6">
+              <h3 className="font-semibold text-[#1f1f1f]">Contract before payment</h3>
+              <p className="mt-2 text-sm leading-6 text-[#4d403a]">Written scope, fees, milestones, and exclusions are shared before checkout. No payment window opens until you approve.</p>
+            </article>
+            <article className="rounded-2xl border border-[#e6dfd5] bg-white p-6">
+              <h3 className="font-semibold text-[#1f1f1f]">Zero hidden room-block markups</h3>
+              <p className="mt-2 text-sm leading-6 text-[#4d403a]">$300, $799, and $2,499 are flat service fees. Resort, travel, and vendor costs are itemized outside — no hidden commission.</p>
+            </article>
+            <article className="rounded-2xl border border-[#e6dfd5] bg-white p-6">
+              <h3 className="font-semibold text-[#1f1f1f]">Line-item resort audits first</h3>
+              <p className="mt-2 text-sm leading-6 text-[#4d403a]">The optional $300 Feasibility &amp; Action Plan audits up to two proposals line by line. The full $300 is credited within 30 days toward an eligible planning contract.</p>
+            </article>
+            <article className="rounded-2xl border border-[#e6dfd5] bg-white p-6">
+              <h3 className="font-semibold text-[#1f1f1f]">24-hour reply guarantee</h3>
+              <p className="mt-2 text-sm leading-6 text-[#4d403a]">Every paid plan includes replies within 24 hours, and your first 30-minute consultation is free.</p>
+            </article>
+          </div>
+          <p className="mt-8 text-center text-sm leading-6 text-[#4d403a]">See the 5 written checks that catch $60k–$80k proposal gaps: <Link href="/blog/indian-destination-wedding-resort-proposal-traps/" className="font-semibold text-[#7a6841] underline underline-offset-4">5 Hidden Traps in Resort Proposals</Link>.</p>
+        </div>
+      </section>
+
+
+      <section aria-label="What&apos;s Actually Included: Travel-Only Agency vs. CeremonyVerse" className="bg-white px-6 py-16 sm:py-20">
+        <div className="mx-auto max-w-6xl">
+          <div className="mx-auto max-w-3xl text-center">
+            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.22em] text-[#7a6841]">Transparency before you pay</p>
+            <h2 className="font-serif text-3xl font-semibold sm:text-4xl">What&apos;s Actually Included: Travel-Only Agency vs. CeremonyVerse</h2>
+            <p className="mt-4 text-sm leading-6 text-[#4d403a]">Most “free” agencies are paid by the resort. This table shows what that covers — and what you still have to hire separately.</p>
+          </div>
+          <div className="mt-10 overflow-hidden rounded-2xl border border-[#e6dfd5] bg-white">
+            <div className="overflow-x-auto">
+              <table className="w-full border-collapse text-left text-sm">
+                <thead>
+                  <tr className="bg-[#1f1f1f] text-white">
+                    <th className="p-4 font-semibold">Feature</th>
+                    <th className="p-4 font-semibold text-center">“Free” Travel-Only Agency</th>
+                    <th className="p-4 font-semibold text-center bg-[#7a6841]">CeremonyVerse</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#e6dfd5]">
+                  <tr className="bg-white">
+                    <th className="p-4 font-semibold text-[#1f1f1f]">Resort shortlist &amp; room-block negotiations</th>
+                    <td className="p-4 text-center text-[#4d403a]">Included (paid via resort commission)</td>
+                    <td className="p-4 text-center font-medium text-[#1f1f1f] bg-[#f4eee4]">Included (plus outside-vendor &amp; hidden-fee audit first)</td>
+                  </tr>
+                  <tr className="bg-[#faf8f5]">
+                    <th className="p-4 font-semibold text-[#1f1f1f]">Guest room &amp; flight/transfer tracking</th>
+                    <td className="p-4 text-center text-[#4d403a]">Included (via ticketed portal)</td>
+                    <td className="p-4 text-center font-medium text-[#1f1f1f] bg-[#f4eee4]">Included (direct 24-hour reply SLA)</td>
+                  </tr>
+                  <tr className="bg-white">
+                    <th className="p-4 font-semibold text-[#1f1f1f]">Full contract shown before paying a deposit</th>
+                    <td className="p-4 text-center text-[#4d403a]">Often requires $500 deposit first</td>
+                    <td className="p-4 text-center font-medium text-[#1f1f1f] bg-[#f4eee4]">Always shared upfront before $1 is paid</td>
+                  </tr>
+                  <tr className="bg-[#faf8f5]">
+                    <th className="p-4 font-semibold text-[#1f1f1f]">Hidden AV, mandap &amp; outside-vendor audit</th>
+                    <td className="p-4 text-center text-[#4d403a]">Often discovered after signing</td>
+                    <td className="p-4 text-center font-medium text-[#1f1f1f] bg-[#f4eee4]">Audited upfront in our $300 Feasibility Plan (100% credited in 30 days)</td>
+                  </tr>
+                  <tr className="bg-white">
+                    <th className="p-4 font-semibold text-[#1f1f1f]">Ceremony timelines, decor &amp; vendor contracts</th>
+                    <td className="p-4 text-center text-[#4d403a]">Not included ($4,500–$10,000+ extra hire)</td>
+                    <td className="p-4 text-center font-medium text-[#1f1f1f] bg-[#f4eee4]">Included in Full Planning ($4,000+ / $5,500+ / $8,000+)</td>
+                  </tr>
+                  <tr className="bg-[#faf8f5]">
+                    <th className="p-4 font-semibold text-[#1f1f1f]">Jain / satvik / Indian catering specs</th>
+                    <td className="p-4 text-center text-[#4d403a]">Resort-dependent</td>
+                    <td className="p-4 text-center font-medium text-[#1f1f1f] bg-[#f4eee4]">Written prep &amp; menu verification before signing</td>
+                  </tr>
+                  <tr className="bg-white">
+                    <th className="p-4 font-semibold text-[#1f1f1f]">Custom India outfit sourcing &amp; US shipping</th>
+                    <td className="p-4 text-center text-[#4d403a]">Not included</td>
+                    <td className="p-4 text-center font-medium text-[#1f1f1f] bg-[#f4eee4]">Included via $799 Guided Sourcing or $2,499 Full Bridal Concierge</td>
+                  </tr>
+                  <tr className="bg-[#faf8f5]">
+                    <th className="p-4 font-semibold text-[#1f1f1f]">On-site Mexico partner execution</th>
+                    <td className="p-4 text-center text-[#4d403a]">Separate external planner required</td>
+                    <td className="p-4 text-center font-medium text-[#1f1f1f] bg-[#f4eee4]">Coordinated directly with our Mexico planning partner</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div className="border-t border-[#e6dfd5] bg-[#f4eee4] p-5">
+              <p className="text-sm leading-6 text-[#4d403a]"><strong className="text-[#1f1f1f]">Takeaway:</strong> Most ‘free’ destination wedding agencies only handle hotel rooms and guest travel—meaning you still have to hire a separate $4,500–$10,000+ wedding planner. CeremonyVerse gives you transparent, contract-first pricing for feasibility, cultural planning, Mexico execution, and India outfit sourcing under one roof.</p>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <section className="bg-white px-6 py-16 sm:py-20">
         <div className="mx-auto grid max-w-6xl gap-8 rounded-3xl border border-[#d9cfbf] bg-[#faf8f5] p-8 sm:p-10 lg:grid-cols-[1.2fr_0.8fr] lg:items-center">
@@ -404,6 +546,24 @@ export default function MexicoDestinationGuidePage() {
             provider, directly by the resort, or through another legally appropriate arrangement. The private proposal
             identifies the selected scope, fees, payment terms, exclusions, and third-party costs before paid work begins.
           </p>
+        </div>
+      </section>
+
+      <section aria-label="Frequently Asked Questions: How CeremonyVerse Protects You" className="bg-[#faf8f5] px-6 py-16 sm:py-20">
+        <div className="mx-auto max-w-5xl">
+          <div className="mx-auto max-w-3xl text-center">
+            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.22em] text-[#7a6841]">How we protect you</p>
+            <h2 className="font-serif text-3xl font-semibold sm:text-4xl">Frequently Asked Questions: How CeremonyVerse Protects You</h2>
+            <p className="mt-4 text-sm leading-6 text-[#4d403a]">Contract-first, flat-fee answers before you pay a deposit.</p>
+          </div>
+          <div className="mt-10 space-y-4">
+            {protectsFaqItems.map((item) => (
+              <details key={item.question} className="rounded-xl border border-[#e6dfd5] bg-white p-6">
+                <summary className="cursor-pointer font-semibold text-[#1f1f1f]">{item.question}</summary>
+                <p className="mt-4 leading-relaxed text-[#4d403a]">{item.answer}</p>
+              </details>
+            ))}
+          </div>
         </div>
       </section>
 

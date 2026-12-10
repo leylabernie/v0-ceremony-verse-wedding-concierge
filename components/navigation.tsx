@@ -27,6 +27,7 @@ const navItems: { label: string; href: string; hasDestinationsMenu?: boolean }[]
   { label: "How It Works", href: "/how-it-works/" },
   { label: "Blog", href: "/blog/" },
   { label: "FAQ", href: "/faq/" },
+  { label: "Client Portal", href: "/portal/" },
 ]
 
 export function Navigation() {
