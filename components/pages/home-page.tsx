@@ -105,7 +105,7 @@ const faqs = [
   {
     question: "What is included in the $300 Feasibility & Action Plan?",
     answer:
-      "The optional $300 Destination Wedding Feasibility & Action Plan stress-tests your guest count, room-block exposure, resort contract minimums, and multi-day catering assumptions against up to two current proposals in writing before you commit to full planning. Signing an eligible CeremonyVerse destination-planning contract within 30 days after written plan delivery credits the full $300 toward the planning service fee.",
+      "The optional $300 Destination Wedding Feasibility & Action Plan stress-tests your guest count, room-block exposure, resort contract minimums, and multi-day catering assumptions against up to two current proposals in writing before you commit to full planning. Signing an eligible CeremonyVerse destination-planning contract within 30 days of written plan delivery credits the full $300 toward the planning service fee.",
   },
   {
     question: "Who handles the work in Mexico, Jamaica, or Punta Cana?",

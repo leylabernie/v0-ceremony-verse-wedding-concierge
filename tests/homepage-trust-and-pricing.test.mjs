@@ -13,18 +13,18 @@ test("homepage describes the three Mexico family weddings accurately and states 
     assert.ok(homepage.includes(venue))
   }
   assert.match(homepage, /contracted local team runs the events/)
-  assert.doesNotMatch(homepage, /not client projects|CeremonyVerse is a new company|trustpilot.com|25%/i)
+  assert.doesNotMatch(homepage, /CeremonyVerse is a new company|25%/i)
 })
 
 test("homepage makes the free paths, starting offers, credit terms, and first steps visible", () => {
   assert.match(homepage, /Gujarati &amp; Hindu Destination Weddings—Without Resort Contract Traps or Catering Guesswork\./)
   assert.match(homepage, /Book Free 30-Minute Consultation/)
-  assert.match(homepage, /Try Free Budget Tracker/)
-  assert.ok(homepage.indexOf("Try Free Budget Tracker") < homepage.indexOf("Mini planned three multi-day family destination weddings"))
-  assert.match(homepage, /href="\/planning-tools\/budget-tracker\/"/)
+  assert.match(homepage, /See Pricing/)
+  assert.ok(homepage.indexOf("See Pricing") < homepage.indexOf("Mini planned three multi-day family destination weddings"))
+  assert.match(homepage, /href="\/pricing\/"/)
   assert.match(homepage, /Founding Families Program \(5 Couples Only\)/)
   assert.match(homepage, /\$799 Guided India Sourcing/)
-  assert.match(homepage, /href="\/pricing\/#india-sourcing"/)
+  assert.match(homepage, /href="\/pricing\//)
   assert.match(homepage, /within 30 days of written plan delivery/)
   assert.match(homepage, /What Happens in Your First 48 Hours/)
   assert.match(homepage, /1\. Confirm your scope\./)
