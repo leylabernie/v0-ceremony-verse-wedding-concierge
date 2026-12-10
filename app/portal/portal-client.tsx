@@ -5,12 +5,12 @@ import Link from "next/link"
 
 type TabId = "roadmap" | "roomblock" | "guests" | "vendors" | "requests"
 
-const tabs: { id: TabId; label: string; desc: string }[] = [
-  { id: "roadmap", label: "Roadmap & To-Dos", desc: "12→0 mo checklist" },
-  { id: "roomblock", label: "Room Block & Proposals", desc: "Contracts & comps" },
-  { id: "guests", label: "Guests & Transfers", desc: "Manifest & flights" },
-  { id: "vendors", label: "Vendor Directory", desc: "Curated & vetted" },
-  { id: "requests", label: "Request Hub", desc: "24-hr reply" },
+const tabs: { id: TabId; label: string; shortLabel: string; desc: string; shortDesc: string }[] = [
+  { id: "roadmap", label: "Roadmap & To-Dos", shortLabel: "Roadmap", desc: "12→0 mo checklist", shortDesc: "12→0 mo" },
+  { id: "roomblock", label: "Room Block & Proposals", shortLabel: "Room Block", desc: "Contracts & comps", shortDesc: "Contracts" },
+  { id: "guests", label: "Guests & Transfers", shortLabel: "Guests", desc: "Manifest & flights", shortDesc: "Manifest" },
+  { id: "vendors", label: "Vendor Directory", shortLabel: "Vendors", desc: "Curated & vetted", shortDesc: "Curated" },
+  { id: "requests", label: "Request Hub", shortLabel: "Requests", desc: "24-hr reply", shortDesc: "24-hr reply" },
 ]
 
 type ChecklistItem = { id: string; label: string; phase: string; link?: { href: string; label: string } }
@@ -311,11 +311,14 @@ export default function PortalClient() {
               <button
                 key={t.id}
                 onClick={() => setActiveTab(t.id)}
-                className={`whitespace-nowrap rounded-full px-3 xl:px-4 py-2 xl:py-2.5 text-xs xl:text-sm font-semibold transition text-center flex-1 md:flex-none min-w-0 ${
+                className={`inline-flex items-center justify-center whitespace-nowrap rounded-full px-2.5 md:px-2 lg:px-3 xl:px-4 py-2 xl:py-2.5 text-[11px] md:text-xs xl:text-sm font-semibold transition text-center flex-1 md:flex-none min-w-0 overflow-hidden ${
                   activeTab === t.id ? "bg-[#1f1f1f] text-white" : "bg-white text-[#4d403a] border border-[#e6dfd5] hover:border-[#7a6841] hover:text-[#1f1f1f]"
                 }`}
               >
-                {t.label} <span className={`ml-1 hidden text-xs font-normal sm:inline ${activeTab === t.id ? "text-white/60" : "text-[#6a5b52]"}`}>· {t.desc}</span>
+                {/* Mobile: full label + desc (flex-wrap allows wrapping) */}
+                <span className="md:hidden">{t.label} · {t.desc}</span>
+                {/* Desktop (md+): short label + short desc to fit 5-col grid without clipping */}
+                <span className="hidden md:inline truncate">{t.shortLabel} · {t.shortDesc}</span>
               </button>
             ))}
           </div>
