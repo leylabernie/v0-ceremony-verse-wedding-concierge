@@ -220,20 +220,50 @@ export function HomePage() {
                 Book Free 30-Minute Consultation
               </Link>
               <Link
-                href="/planning-tools/budget-tracker/"
+                href="/pricing/"
                 className="inline-flex items-center justify-center rounded-full border border-white/60 px-2 py-2.5 text-center text-sm font-semibold leading-5 text-white transition hover:bg-white/10 min-[375px]:px-4 min-[375px]:py-3 sm:px-7 sm:py-4"
               >
-                Try Free Budget Tracker
+                See Pricing
               </Link>
             </div>
-            <p className="mt-4 text-xs leading-5 text-white/75 sm:mt-6 sm:text-sm sm:leading-6">
-              Ready for a written plan? <Link href="/destination-wedding-feasibility-plan/" className="font-semibold text-[#e8cf9d] underline underline-offset-4">$300 Feasibility &amp; Action Plan</Link> — 100% credited toward the planning service fee when you sign an eligible CeremonyVerse destination-planning contract within 30 days of written plan delivery.
+            <p className="mt-4 max-w-2xl text-sm leading-6 text-white/85 sm:text-base sm:leading-7">
+              Mini planned three multi-day family destination weddings in Mexico — at Hard Rock Hotel Cancún, Generations Riviera Maya, and Royalton — with written satvik &amp; Jain catering confirmations. That founder experience informs every written question we ask your resort.
             </p>
-            <p className="mb-5 mt-5 max-w-2xl text-base leading-7 text-white/90 sm:text-xl sm:leading-8">
-              Mini planned three multi-day family destination weddings in Mexico — at Hard Rock Hotel Cancún,
-              Generations Riviera Maya, and Royalton — with written satvik &amp; Jain catering confirmations.
-            </p>
-            <p className="max-w-2xl text-xs leading-5 text-white/90 sm:text-sm sm:leading-6">Mehndi to Reception event flow · Room-block risk review · <Link href="/pricing/#india-sourcing" className="underline underline-offset-4">$799 Guided India Sourcing</Link></p>
+            <p className="mt-3 text-xs leading-5 text-white/70">Replies within 24 hours · Consultation hours: Mon–Fri after 5pm ET, Sat–Sun after 12pm ET</p>
+            <div className="mt-5 rounded-2xl border border-white/15 bg-black/30 p-4 backdrop-blur-sm sm:p-5">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#e8cf9d]">What CeremonyVerse does — and does not do</p>
+              <div className="mt-3 grid gap-3 text-xs leading-5 text-white/85 sm:grid-cols-2 sm:text-sm sm:leading-6">
+                <p><span className="font-semibold text-white">We do:</span> compare proposals, identify missing costs, coordinate family decisions, manage the agreed planning scope, and support the wedding-week handoff.</p>
+                <p><span className="font-semibold text-white">We don’t:</span> replace the resort contract or guarantee third-party vendor performance, customs decisions, or final fit — your written proposal defines who is responsible for what.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-white px-6 py-8">
+        <div className="mx-auto max-w-6xl">
+          <p className="mb-1 text-center text-xs font-semibold uppercase tracking-[0.22em] text-[#7a6841]">Start with your situation</p>
+          <h2 className="mb-6 text-center font-serif text-2xl font-semibold">Three plain routes — pick the one that fits you now</h2>
+          <div className="grid gap-4 md:grid-cols-3">
+            <Link href="/destinations/" className="rounded-2xl border border-[#e6dfd5] bg-[#faf8f5] p-6 transition hover:border-[#7a6841]">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#7a6841]">Route 1</p>
+              <h3 className="mt-2 font-serif text-xl font-semibold">We are choosing a destination</h3>
+              <p className="mt-3 text-sm leading-6 text-[#4d403a]">Compare guest access, room blocks, event feasibility, complete host cost, food and culture, and execution across Mexico, Jamaica, and Punta Cana.</p>
+              <span className="mt-4 inline-block text-sm font-semibold text-[#7a6841] underline underline-offset-4">Compare destinations →</span>
+            </Link>
+            <Link href="/destination-wedding-feasibility-plan/" className="rounded-2xl border border-[#e6dfd5] bg-[#faf8f5] p-6 transition hover:border-[#7a6841]">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#7a6841]">Route 2</p>
+              <h3 className="mt-2 font-serif text-xl font-semibold">We have a resort proposal</h3>
+              <p className="mt-3 text-sm leading-6 text-[#4d403a]">Turn your guest count, budget, and up to two current proposals into a written $300 Feasibility &amp; Action Plan — credited to planning if you sign within 30 days.</p>
+              <span className="mt-4 inline-block text-sm font-semibold text-[#7a6841] underline underline-offset-4">See the $300 plan →</span>
+            </Link>
+            <Link href="/buy-indian-wedding-outfits-from-india/" className="rounded-2xl border border-[#e6dfd5] bg-[#faf8f5] p-6 transition hover:border-[#7a6841]">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#7a6841]">Route 3</p>
+              <h3 className="mt-2 font-serif text-xl font-semibold">We need India outfits</h3>
+              <p className="mt-3 text-sm leading-6 text-[#4d403a]">Documented sourcing for bridal, groom, and party outfits — $799 Guided for a few outfits, $2,499 Full Concierge for up to eight people.</p>
+              <span className="mt-4 inline-block text-sm font-semibold text-[#7a6841] underline underline-offset-4">Explore India sourcing →</span>
+            </Link>
           </div>
         </div>
       </section>
@@ -248,6 +278,24 @@ export function HomePage() {
             <p>Gujarati &amp; Hindu focus · satvik &amp; Jain catering confirmed in writing</p>
             <p>Registered Seller of Travel · FL, CA &amp; WA</p>
             <p>United States &amp; Canada family support</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-[#faf8f5] px-6 py-6">
+        <div className="mx-auto max-w-6xl rounded-2xl border border-[#e6dfd5] bg-white p-6 sm:p-7">
+          <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
+            <div className="flex-1">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#7a6841]">Proof &amp; trust</p>
+              <h3 className="mt-2 font-serif text-xl font-semibold">Founder experience — not yet client weddings</h3>
+              <p className="mt-3 max-w-2xl text-sm leading-6 text-[#4d403a]">
+                Photos and stories on this site show Mini&apos;s three family destination weddings in Mexico — Hard Rock Hotel Cancún (2019), Generations Riviera Maya (Feb 2023), and Royalton (2024) — the celebrations that inspired CeremonyVerse. They demonstrate how we ask resorts for written satvik &amp; Jain catering confirmations, outside-vendor and mandap fees, and weather backups. They are <span className="font-semibold">not CeremonyVerse client projects</span> and not testimonials. Our first five client weddings will be featured only with written permission. Until then, you can read our independent review profile:
+              </p>
+              <p className="mt-3 text-xs leading-5 text-[#6a5b52]">Prefer to talk first? <Link href="/schedule/?from=homepage-trust" className="font-semibold text-[#7a6841] underline underline-offset-4">Book a free 30-min consultation</Link> — no payment, replies within 24 hours.</p>
+            </div>
+            <a href="https://www.trustpilot.com/review/ceremonyverse.com" target="_blank" rel="noopener noreferrer" className="inline-flex shrink-0 items-center justify-center rounded-full bg-[#7a6841] px-6 py-3 text-sm font-semibold text-white hover:bg-[#6b5a36]">
+              Read independent reviews on Trustpilot →
+            </a>
           </div>
         </div>
       </section>
@@ -448,15 +496,24 @@ export function HomePage() {
         <div className="mx-auto max-w-3xl">
           <p className="mb-3 text-xs font-semibold uppercase tracking-[0.22em] text-[#f0dfbd]">Start with clarity</p>
           <h2 className="mb-5 font-serif text-4xl font-semibold sm:text-5xl">Tell us where your destination-wedding plan stands</h2>
-          <p className="mb-8 text-lg leading-8 text-white/85">
+          <p className="mb-4 text-lg leading-8 text-white/85">
             Your first 30-minute consultation is free. We&apos;ll separate the event budget from rooms and travel,
             identify the right destination-planning scope, and explain any paid next step before you decide.
           </p>
-          <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <div className="mx-auto max-w-2xl rounded-2xl border border-white/15 bg-white/10 p-4 text-left backdrop-blur-sm">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#f0dfbd]">What happens after you book</p>
+            <ol className="mt-3 space-y-2 text-sm leading-6 text-white/90">
+              <li><span className="font-semibold text-white">1. Instant confirmation</span> — Google Calendar sends your invite and video link.</li>
+              <li><span className="font-semibold text-white">2. We prepare</span> — we review your destination, dates, guest count, and proposal notes before the call.</li>
+              <li><span className="font-semibold text-white">3. 30-minute call</span> — you leave with a clear next step, whether free tools, the $300 written plan, or a planning package.</li>
+            </ol>
+            <p className="mt-3 text-xs leading-5 text-white/70">Replies within 24 hours · Email bhamini@ceremonyverse.com · WhatsApp / call +1 (215) 341-9990</p>
+          </div>
+          <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Link href="/schedule/?from=homepage-final" className="inline-flex items-center justify-center rounded-full bg-white px-8 py-4 text-sm font-semibold text-[#1f1f1f]">
               Book your free 30-minute call
             </Link>
-            <a href="https://wa.me/12153419990" className="px-5 py-3 underline">WhatsApp Mini instead</a>
+            <a href="https://wa.me/12153419990" className="px-5 py-3 text-sm underline">WhatsApp Mini instead — replies within 24 hours</a>
           </div>
         </div>
       </section>

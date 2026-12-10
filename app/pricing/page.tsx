@@ -186,6 +186,24 @@ export default function PricingPage() {
         </div>
       </section>
 
+      <section className="bg-white px-6 py-6">
+        <div className="mx-auto max-w-6xl rounded-2xl border border-[#e6dfd5] bg-[#faf8f5] p-6 sm:p-7">
+          <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
+            <div className="flex-1">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#7a6841]">Proof &amp; trust — visible on every paid page</p>
+              <h3 className="mt-2 font-serif text-xl font-semibold">Founder experience, independent reviews</h3>
+              <p className="mt-3 max-w-2xl text-sm leading-6 text-[#4d403a]">
+                Event photos show Mini&apos;s three family destination weddings in Mexico (Hard Rock Cancún 2019, Generations Riviera Maya Feb 2023, Royalton 2024). They are not CeremonyVerse client weddings. Client case studies will be added only with written permission. Until then, read our independent profile:
+              </p>
+              <p className="mt-3 text-xs leading-5 text-[#6a5b52]">Questions first? <Link href="/schedule/?from=pricing-trust" className="font-semibold text-[#7a6841] underline underline-offset-4">Book a free 30-min consultation</Link> — replies within 24 hours.</p>
+            </div>
+            <a href="https://www.trustpilot.com/review/ceremonyverse.com" target="_blank" rel="noopener noreferrer" className="inline-flex shrink-0 items-center justify-center rounded-full bg-[#7a6841] px-6 py-3 text-sm font-semibold text-white hover:bg-[#6b5a36]">
+              Read independent reviews on Trustpilot →
+            </a>
+          </div>
+        </div>
+      </section>
+
       <section id="founding-families" className="scroll-mt-40 bg-[#f4eee4] px-6 py-14">
         <div className="mx-auto max-w-6xl">
           <h2 className="font-serif text-3xl">Founding Families: a written offer, not a mystery rate</h2>
@@ -232,12 +250,17 @@ export default function PricingPage() {
                   ))}
                 </ul>
                 <p className="mt-5 text-sm leading-6 !text-[#e8cf9d]">{destinationFeasibilityCredit}</p>
+                <div className="mt-4 rounded-xl border border-[#c5a059]/30 bg-white/10 p-4">
+                  <p className="text-xs font-semibold uppercase tracking-[0.14em] !text-[#c5a059]">Who this is for</p>
+                  <p className="mt-1 text-sm leading-6 !text-[#e7ded3]">Choose $300 if you already have proposals or a budget question and need a written decision plan — 60-min session, up to two proposals reviewed, action brief + 20-min follow-up.</p>
+                </div>
                 <Link
                   href={destinationFeasibilityPlan.href}
                   className="mt-6 inline-flex rounded-full bg-[#c5a059] px-6 py-3 text-sm font-semibold !text-[#1f1f1f]"
                 >
                   See the $300 Plan
                 </Link>
+                <p className="mt-3 text-xs leading-5 !text-white/60">Replies within 24 hours · What happens after you pay is listed on the $300 page</p>
               </div>
             </div>
           </article>
@@ -333,17 +356,67 @@ export default function PricingPage() {
                   ))}
                 </ul>
 
+                <div className="mb-4 rounded-xl border border-[#e6dfd5] bg-[#faf8f5] p-4">
+                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#7a6841]">Who this is for</p>
+                  <p className="mt-1 text-sm leading-6 text-[#4d403a]">
+                    {tier.name === "Guided Sourcing" ? "Choose $799 if you need help sourcing a few important outfits from India and want live video review, measurements, and written approvals." : "Choose $2,499 if you need coordinated outfit sourcing for the couple and wedding party of up to eight people with one organized process."}
+                  </p>
+                </div>
                 <Link
                   href={tier.name === "Guided Sourcing" ? buildCheckoutHref("f799", "pricing-guided-sourcing") : buildCheckoutHref("f2499", "pricing-full-bridal-concierge")}
                   className="inline-flex items-center justify-center rounded-full bg-[#7a6841] px-6 py-3.5 text-sm font-semibold text-white"
                 >
                   {tier.name === "Guided Sourcing" ? "Get Guided India Sourcing — $799" : "Get Full Bridal Concierge — $2,499"}
                 </Link>
+                <p className="mt-3 text-center text-xs leading-5 text-[#6a5b52]">Replies within 24 hours · Secure Stripe checkout</p>
               </article>
             ))}
           </div>
         </div>
       </section>
+      <section className="bg-[#f4eee4] px-6 py-16 sm:py-20">
+        <div className="mx-auto max-w-6xl">
+          <div className="mx-auto max-w-3xl text-center">
+            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.22em] text-[#7a6841]">After working together</p>
+            <h2 className="font-serif text-3xl font-semibold sm:text-4xl">What you actually receive</h2>
+            <p className="mt-4 text-sm leading-6 text-[#4d403a]">No “stress-free wedding” promise — just concrete deliverables you can use with your family, resort, and vendors. Examples are shown only with written permission once client work completes.</p>
+          </div>
+          <div className="mt-10 grid gap-6 md:grid-cols-3">
+            <article className="rounded-2xl border border-[#d9cfbf] bg-white p-6">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#7a6841]">After $300 plan</p>
+              <h3 className="mt-2 font-semibold">Written decision brief</h3>
+              <ul className="mt-3 space-y-2 text-sm leading-6 text-[#4d403a]">
+                <li>• Two guest-count / budget scenarios normalized</li>
+                <li>• Missing proposal answers and cost gaps listed</li>
+                <li>• Decision owners and next questions to ask resorts</li>
+                <li>• 20-min follow-up to clarify the brief</li>
+              </ul>
+            </article>
+            <article className="rounded-2xl border border-[#d9cfbf] bg-white p-6">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#7a6841]">After $799 Guided</p>
+              <h3 className="mt-2 font-semibold">Documented sourcing for a few outfits</h3>
+              <ul className="mt-3 space-y-2 text-sm leading-6 text-[#4d403a]">
+                <li>• Written brief + 2–4 live video sessions</li>
+                <li>• Measurements and written approvals on file</li>
+                <li>• Available pre-shipping photos/video vs. approved reference</li>
+                <li>• Carrier, tracking, and customs handoff documented</li>
+              </ul>
+            </article>
+            <article className="rounded-2xl border border-[#d9cfbf] bg-white p-6">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#7a6841]">After $2,499 Concierge</p>
+              <h3 className="mt-2 font-semibold">Coordinated party of up to eight</h3>
+              <ul className="mt-3 space-y-2 text-sm leading-6 text-[#4d403a]">
+                <li>• Same evidence checkpoints, centralized for bride, groom &amp; party</li>
+                <li>• One CeremonyVerse contact for all measurements/approvals</li>
+                <li>• Consolidated order and delivery buffer with tracking</li>
+                <li>• Local alteration plan where appropriate</li>
+              </ul>
+            </article>
+          </div>
+          <p className="mt-6 text-center text-xs leading-5 text-[#6a5b52]">Resorts, vendors, carriers, and customs retain responsibility for what they quote and deliver — your proposal defines the scope explicitly. <a href="https://www.trustpilot.com/review/ceremonyverse.com" target="_blank" rel="noopener noreferrer" className="font-semibold text-[#7a6841] underline">Independent reviews</a> will show approved client outcomes when available.</p>
+        </div>
+      </section>
+
 <div className="bg-[#1f1f1f] px-6 py-12"><div className="mx-auto max-w-6xl">          <section className="mb-10 rounded-3xl border border-white/15 bg-white/5 p-7 sm:p-9">
             <div className="max-w-3xl">
               <p className="text-xs font-semibold uppercase tracking-[0.2em] !text-[#c5a059]">Choose your next conversation</p>
@@ -431,17 +504,27 @@ export default function PricingPage() {
       <section className="bg-[#7a6841] px-6 py-20 text-center text-white">
         <div className="mx-auto max-w-3xl">
           <h2 className="mb-5 font-serif text-4xl font-semibold !text-white sm:text-5xl">Your first 30-minute consultation is free</h2>
-          <p className="mb-8 text-lg leading-8 text-white/85">
+          <p className="mb-4 text-lg leading-8 text-white/85">
             We&apos;ll review your dates, location, items, quantities, and budget, then tell you which India
             sourcing tier, $300 feasibility plan, or destination-planning package is appropriate. No payment or
             contract is required for the call; any paid next step is presented separately in writing.
           </p>
+          <div className="mx-auto mb-6 max-w-2xl rounded-2xl border border-white/20 bg-white/10 p-4 text-left">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#f0dfbd]">What happens after you book</p>
+            <ol className="mt-3 space-y-1.5 text-sm leading-6 text-white/90">
+              <li>1. Instant Google Calendar confirmation with video link</li>
+              <li>2. We review your destination, dates, guest count, and notes before the call</li>
+              <li>3. 30-minute call — you leave with the right next step clearly named</li>
+            </ol>
+            <p className="mt-3 text-xs leading-5 text-white/70">Replies within 24 hours · bhamini@ceremonyverse.com · WhatsApp / call +1 (215) 341-9990</p>
+          </div>
           <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Link href="/schedule/?from=pricing" className="inline-flex rounded-full bg-white px-8 py-4 text-sm font-semibold text-[#1f1f1f]">
               Request a Free 30-Minute Consultation
             </Link>
             <ChatWithMinisAssistantButton variant="light" source="pricing-final" className="px-8 py-4" />
           </div>
+          <p className="mt-4 text-xs leading-5 text-white/70">Prefer WhatsApp? <a href="https://wa.me/12153419990" className="underline">Message Mini</a> — replies within 24 hours</p>
         </div>
       </section>
       <WeddingBudgetExamples />
