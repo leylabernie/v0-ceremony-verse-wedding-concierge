@@ -20,6 +20,24 @@ const breadcrumbSchema = buildBreadcrumb([
 
 const posts = [
   {
+    slug: "indian-destination-wedding-mexico-cost-breakdown",
+    title: "How Much Does a 150-Guest Indian Destination Wedding in Mexico Actually Cost? (2027–2028 Breakdown)",
+    description: "A 150-guest Gujarati or Hindu wedding in Mexico in 2027–2028: resort events vs. room blocks, Indian and Jain catering, outside-vendor fees, photo, video, priest, and India outfit shipping, with a planning calculator.",
+    date: "December 2026",
+  },
+  {
+    slug: "indian-bridal-lehenga-sourcing-sizing-customs-guide",
+    title: "Buying Bridal Lehengas & Family Outfits From India Without Sizing Disasters or Customs Surprises",
+    description: "A sourcing playbook for NRI families: 12+ measurements and 2–3 inch seam allowance, 12–16 week buffer, itemized U.S. customs and HS codes, and live video palette checks.",
+    date: "December 2026",
+  },
+  {
+    slug: "punta-cana-vs-cancun-indian-destination-wedding",
+    title: "Punta Cana vs. Cancún for a Hindu or Gujarati Destination Wedding: Cost, Catering & Flight Reality",
+    description: "Compare Punta Cana and Cancún for a Gujarati or Hindu wedding: CUN vs. PUJ flights, Indian and Jain kitchen protocols, outside-vendor fees, and written cost reality.",
+    date: "December 2026",
+  },
+  {
     slug: "honeymoon-after-destination-wedding-stay-or-switch-resorts",
     title: "After the wedding, should you stay at the same resort for your honeymoon?",
     description: "Compare two written quotes for the nights after your destination wedding, including the room move, transfer and time you get together before your flight.",
@@ -196,6 +214,8 @@ const destinationPostSlugs = new Set([
   "indian-wedding-catering-mexico-all-inclusive-resorts",
   "how-to-plan-gujarati-hindu-destination-wedding-mexico",
   "mexico-or-punta-cana-indian-destination-wedding",
+  "indian-destination-wedding-mexico-cost-breakdown",
+  "punta-cana-vs-cancun-indian-destination-wedding",
 ])
 
 const postGroups = [
