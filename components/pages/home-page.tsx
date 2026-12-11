@@ -351,6 +351,7 @@ export function HomePage() {
                 <Link href={destination.href} className="mt-7 font-semibold text-[#7a6841] underline underline-offset-4">Plan an Indian destination wedding in {destination.name}</Link>
               </article>
             ))}
+                     <article className="flex flex-col rounded-2xl border border-[#e6dfd5] bg-[#f8f5f0] p-8"><h3 className="font-serif text-3xl font-semibold">Explore all destinations</h3><p className="mt-4 flex-1 leading-7 text-[#4d403a]">Compare additional resort hubs across Mexico, the Caribbean, and Costa Rica with room-block, guest-access, and ceremony-venue guidance.</p><Link href="/destinations/" className="mt-7 font-semibold text-[#7a6841] underline underline-offset-4">View All Destinations →</Link></article>
           </div>
           <div className="mt-8 text-center"><Link href="/destinations/" className="inline-flex rounded-full bg-[#7a6841] px-7 py-3.5 text-sm font-semibold text-white">Compare Current Destinations</Link></div>
         </div>
