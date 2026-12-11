@@ -98,7 +98,7 @@ export default function SouthIndianChristianWeddingOutfitGuide() {
 
         <div className="my-8 rounded-2xl bg-[#1f1f1f] p-6 text-white border border-[#c5a059]/40">
             <p className="text-base leading-7 text-white">
-              Planning outfits and a destination wedding? <strong className="text-[#c5a059]">$799 Guided India Sourcing</strong> (or $300 Feasibility &amp; Action Plan, 100% credited within 30 days) keeps both decisions documented — measurements, approvals, and resort logistics in one written plan.
+              Planning outfits and a destination wedding? <strong className="text-[#c5a059]">India Sourcing From $150</strong> — $150 Groom Outfit Sourcing, $200 Bridal Lehenga Sourcing, $799 Guided Sourcing, and $2,499 Full Bridal Concierge (or $300 Feasibility &amp; Action Plan, 100% credited within 30 days) keeps both decisions documented — measurements, approvals, and resort logistics in one written plan.
             </p>
             <div className="mt-4 flex flex-wrap gap-3">
               <Link href="/pricing/" className="inline-flex rounded-full bg-[#c5a059] px-5 py-2.5 text-sm font-semibold text-[#1f1f1f] no-underline">See Pricing</Link>
@@ -190,11 +190,10 @@ export default function SouthIndianChristianWeddingOutfitGuide() {
               CeremonyVerse can help turn a family- and church-approved wardrobe plan into a sourcing brief, vendor
               comparison, measurement record, approval trail, and delivery plan within the selected written scope.
               The family and church remain responsible for cultural and religious decisions, while vendors, carriers,
-              customs authorities, and local tailors control their own work and decisions. $799 Guided India Sourcing
-              is a separate service; products, shipping, and import costs are additional.
+              customs authorities, and local tailors control their own work and decisions. $150 Groom Outfit Sourcing, $200 Bridal Lehenga Sourcing, $799 Guided Sourcing, and $2,499 Full Bridal Concierge are separate services; products, stitching, shipping, and import costs are additional.
             </p>
             <Link href="/pricing/#india-sourcing" className="mt-6 mr-4 inline-flex rounded-full border border-[#7a6841] px-7 py-3 font-semibold text-[#7a6841] no-underline">
-              Explore $799 Guided India Sourcing
+              Explore India Sourcing From $150
             </Link>
             <Link
               href="/contact/?service=india"

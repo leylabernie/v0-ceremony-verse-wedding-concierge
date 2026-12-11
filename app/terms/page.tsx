@@ -78,8 +78,7 @@ export default function TermsPage() {
             2. Service Tiers and Payment
           </h2>
           <p>
-            CeremonyVerse offers two India-shopping service tiers: Guided Sourcing ($799) and Full Bridal
-            Concierge ($2,499). The Destination Wedding
+            CeremonyVerse offers four India-shopping service tiers: Groom Outfit Sourcing ($150), Bridal Lehenga Sourcing ($200), Guided Sourcing ($799), and Full Bridal Concierge ($2,499). The Destination Wedding
             Feasibility &amp; Action Plan is $300. Destination packages start at $4,000 for Event Coordination &amp;
             Management, $5,500 for Partial Planning &amp; Coordination, and $8,000 for Full Planning &amp; Design.
             The final written proposal reflects the selected destination, dates, events, guest count, travel,

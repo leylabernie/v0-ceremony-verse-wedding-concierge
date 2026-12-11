@@ -38,16 +38,24 @@ const serviceSchema = buildServiceSchema({
   areaServed: "NY-NJ-PA Metro Area, United States",
   offers: [
     {
+      name: "Groom Outfit Sourcing",
+      price: 150,
+      description: "One groom outfit — outfit cost, stitching, and shipping are client responsibility.",
+    },
+    {
+      name: "Bridal Lehenga Sourcing",
+      price: 200,
+      description: "One bridal lehenga with free jewelry recommendations — lehenga cost, stitching, and shipping are client responsibility.",
+    },
+    {
       name: "Guided Sourcing",
       price: 799,
-      description:
-        "Live video shopping sessions with India vendors for your bridal lehenga or sherwani.",
+      description: "Live video shopping sessions with India vendors for bride, groom, parents, and two siblings.",
     },
     {
       name: "Full Bridal Concierge",
       price: 2499,
-      description:
-        "End-to-end bridal wear sourcing for the entire NY/NJ wedding party.",
+      description: "End-to-end bridal wear sourcing for bride, groom, bridal party, and family for three events.",
     },
   ],
 });

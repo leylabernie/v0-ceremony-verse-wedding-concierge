@@ -27,14 +27,24 @@ const serviceSchema = buildServiceSchema({
   areaServed: "Canada",
   offers: [
     {
+      name: "Groom Outfit Sourcing",
+      price: 150,
+      description: "One groom outfit — outfit cost, stitching, and shipping are client responsibility.",
+    },
+    {
+      name: "Bridal Lehenga Sourcing",
+      price: 200,
+      description: "One bridal lehenga with free jewelry recommendations — lehenga cost, stitching, and shipping are client responsibility.",
+    },
+    {
       name: "Guided Sourcing",
       price: 799,
-      description: "Live shopping and order coordination with shipping-document and tracking support.",
+      description: "Live shopping and order coordination for bride, groom, parents, and two siblings, with shipping-document and tracking support.",
     },
     {
       name: "Full Bridal Concierge",
       price: 2499,
-      description: "End-to-end sourcing coordination for the couple and wedding party up to eight people.",
+      description: "End-to-end sourcing coordination for bride, groom, bridal party, and family for three events.",
     },
   ],
 })
@@ -164,7 +174,7 @@ export default function IndianWeddingShoppingCanadaPage() {
             <article className="rounded-2xl border border-[#e6dfd5] bg-[#faf8f5] p-8">
               <h3 className="font-serif text-2xl font-semibold">How local Canadian markups compare to a documented India estimate</h3>
               <p className="mt-3 leading-7 text-[#4d403a]">
-                Canadian boutiques factor in GTA and Vancouver-area showroom overhead, imported inventory carrying costs, and in-store tailoring. India sourcing shifts that cost structure to vendor price plus CeremonyVerse’s flat service tier ($799/$2,499 in USD), plus shipment, insurance, duties, GST/HST, provincial tax, brokerage, and local alterations. Both paths vary by item and season, and neither is uniformly cheaper. The comparison is organized as line items with written terms, not a savings guarantee.
+                Canadian boutiques factor in GTA and Vancouver-area showroom overhead, imported inventory carrying costs, and in-store tailoring. India sourcing shifts that cost structure to vendor price plus CeremonyVerse’s flat service tier ($150/$200/$799/$2,499 in USD), plus shipment, insurance, duties, GST/HST, provincial tax, brokerage, and local alterations. Both paths vary by item and season, and neither is uniformly cheaper. The comparison is organized as line items with written terms, not a savings guarantee.
               </p>
             </article>
           </div>

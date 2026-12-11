@@ -32,16 +32,24 @@ const serviceSchema = buildServiceSchema({
   category: "Indian Wedding Sourcing — Bridal Lehenga India to USA",
   offers: [
     {
+      name: "Groom Outfit Sourcing",
+      price: 150,
+      description: "One groom outfit — outfit cost, stitching, and shipping are client responsibility.",
+    },
+    {
+      name: "Bridal Lehenga Sourcing",
+      price: 200,
+      description: "One bridal lehenga with free jewelry recommendations — lehenga cost, stitching, and shipping are client responsibility.",
+    },
+    {
       name: "Guided Sourcing",
       price: 799,
-      description:
-        "Live shopping and order coordination for selected bridal outfits, subject to item and vendor availability.",
+      description: "Live shopping and order coordination for bride, groom, parents, and two siblings.",
     },
     {
       name: "Full Bridal Concierge",
       price: 2499,
-      description:
-        "One organized sourcing process for the bride, groom, and wedding party of up to eight people.",
+      description: "One organized sourcing process for bride, groom, bridal party, and family for three events.",
     },
   ],
 });
@@ -533,7 +541,7 @@ export default function HowToBuyBridalLehengaIndiaToUsaPage() {
             Book a free 30-minute consultation with CeremonyVerse. We&apos;ll
             review your wedding timeline, budget, and design references — and
             tell you honestly what&apos;s achievable sourcing from India to your
-            US door. <Link href="/pricing/#india-sourcing" className="font-semibold underline underline-offset-4">$799 Guided India Sourcing</Link> helps coordinate selections and orders; products, shipping, and import costs are separate.
+            US door. <Link href="/pricing/#india-sourcing" className="font-semibold underline underline-offset-4">India Sourcing From $150</Link> — $150 Groom Outfit, $200 Bridal Lehenga, $799 Guided, $2,499 Full Bridal — helps coordinate selections and orders; products, stitching, shipping, and import costs are separate.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link

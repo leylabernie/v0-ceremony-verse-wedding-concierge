@@ -27,7 +27,7 @@ type ChatRole = "user" | "assistant";
 type ChatMessage = { role: ChatRole; text: string };
 
 const OPENING_MESSAGE =
-  "Hi! I'm Mini's assistant for CeremonyVerse \uD83C\uDF38 Ask me about Mexico, Jamaica, or Punta Cana destination weddings, the $300 Feasibility & Action Plan, $799 Guided India Sourcing, or Jain and satvik catering—or tap a topic below.";
+  "Hi! I'm Mini's assistant for CeremonyVerse \uD83C\uDF38 Ask me about Mexico, Jamaica, or Punta Cana destination weddings, the $300 Feasibility & Action Plan, India Sourcing From $150 — $150 Groom Outfit, $200 Bridal Lehenga, $799 Guided, $2,499 Full Bridal, or Jain and satvik catering—or tap a topic below.";
 
 const ACCENT = "#7a6841";
 

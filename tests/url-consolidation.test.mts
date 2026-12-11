@@ -134,7 +134,7 @@ test("the two canonical outfit blogs use their own URLs in BlogPosting and bread
     assert.equal(blog.url, `${SITE_URL}${destination}`)
     assert.equal(blog.mainEntityOfPage["@id"], `${SITE_URL}${destination}`)
     assert.equal(breadcrumb.itemListElement.at(-1).item, `${SITE_URL}${destination}`)
-    assert.match(html, /\$799 Guided India Sourcing/)
+    assert.match(html, /India Sourcing From \$150/)
   }
 })
 

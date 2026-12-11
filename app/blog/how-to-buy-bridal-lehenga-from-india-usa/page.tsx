@@ -62,7 +62,7 @@ export default function LehengaBuyingGuideBlogPost() {
           </p>
           <div style={{ background: "#1f1f1f", borderRadius: "12px", padding: "1.5rem", marginTop: "1.5rem", marginBottom: "1.5rem", border: "1px solid #c5a059" }}>
             <p style={{ color: "#f8f6f2", fontSize: "1rem", lineHeight: 1.7, margin: 0 }}>
-              Planning outfits and a destination wedding? <strong style={{ color: "#c5a059" }}>$799 Guided India Sourcing</strong> (or $300 Feasibility &amp; Action Plan, 100% credited within 30 days) keeps both decisions documented — measurements, approvals, and resort logistics in one written plan.
+              Planning outfits and a destination wedding? <strong style={{ color: "#c5a059" }}>India Sourcing From $150</strong> — $150 Groom Outfit Sourcing, $200 Bridal Lehenga Sourcing, $799 Guided Sourcing, and $2,499 Full Bridal Concierge (or $300 Feasibility &amp; Action Plan, 100% credited within 30 days) keeps both decisions documented — measurements, approvals, and resort logistics in one written plan.
             </p>
             <div style={{ marginTop: "1rem", display: "flex", gap: "0.75rem", flexWrap: "wrap" }}>
               <Link href="/pricing/" style={{ display: "inline-block", background: "#c5a059", color: "#1f1f1f", padding: "10px 20px", borderRadius: "999px", fontSize: "0.9rem", fontWeight: 600, textDecoration: "none" }}>See Pricing</Link>

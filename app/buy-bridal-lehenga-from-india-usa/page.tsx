@@ -14,8 +14,10 @@ const serviceSchema = buildServiceSchema({
   description: "Bridal lehenga research and sourcing from India with documented approvals, guided measurements, optional pre-shipping review, and delivery coordination across the United States and Canada.",
   url: "/buy-bridal-lehenga-from-india-usa/",
   offers: [
-    { name: "Guided Sourcing", price: 799, description: "Live video shopping sessions with India vendors for your bridal lehenga." },
-    { name: "Full Bridal Concierge", price: 2499, description: "End-to-end bridal lehenga sourcing and coordination." },
+    { name: "Groom Outfit Sourcing", price: 150, description: "One groom outfit — outfit cost, stitching, and shipping are client responsibility." },
+    { name: "Bridal Lehenga Sourcing", price: 200, description: "One bridal lehenga with free jewelry recommendations — lehenga cost, stitching, and shipping are client responsibility." },
+    { name: "Guided Sourcing", price: 799, description: "Live video shopping sessions with India vendors for bride, groom, parents, and two siblings." },
+    { name: "Full Bridal Concierge", price: 2499, description: "End-to-end sourcing coordination for bride, groom, bridal party, and family for three events." },
   ],
 });
 
@@ -46,7 +48,7 @@ const faqSchema = buildFaqSchema([
   },
   {
     question: "Can I coordinate my bridal lehenga with bridesmaid and family outfits from India?",
-    answer: "Yes, when the selected service tier and written scope include those people and items. Full Bridal Concierge covers the couple and wedding party up to eight people; larger groups require a separate private scope. CeremonyVerse can organize the shared palette, measurements, approvals, order details, and delivery responsibilities identified in that scope.",
+    answer: "Yes, when the selected service tier and written scope include those people and items. Full Bridal Concierge covers bride, groom, bridal party, and family for three events; larger groups require a separate private scope. Guided Sourcing covers bride, groom, parents, and two siblings; Groom Outfit Sourcing and Bridal Lehenga Sourcing are single-outfit tiers. CeremonyVerse can organize the shared palette, measurements, approvals, order details, and delivery responsibilities identified in that scope.",
   },
 ]);
 
@@ -123,7 +125,7 @@ export default function BridalLehengaPage() {
                 <li>• Choose a transparent flat-fee CeremonyVerse sourcing tier</li>
                 <li>• Customization depends on the selected vendor, item, and written scope</li>
                 <li>• Live review may be available when the vendor and item allow it</li>
-                <li>• Full Bridal Concierge covers the couple and wedding party up to eight people</li>
+                <li>• $150 Groom Outfit Sourcing: one groom outfit; $200 Bridal Lehenga Sourcing: one bridal lehenga with free jewelry; $799 Guided Sourcing: bride, groom, parents, and two siblings; $2,499 Full Bridal Concierge: bride, groom, bridal party, and family for three events</li>
               </ul>
             </div>
           </div>
@@ -295,7 +297,7 @@ export default function BridalLehengaPage() {
                 <tr className="border-t border-[#e6dfd5]">
                   <td className="p-4 font-semibold">CeremonyVerse service</td>
                   <td className="p-4">Research, live shopping, order management, and party size</td>
-                  <td className="p-4">$799, $2,499, or a written custom scope</td>
+                  <td className="p-4">$150, $200, $799, $2,499, or a written custom scope</td>
                 </tr>
                 <tr className="border-t border-[#e6dfd5]">
                   <td className="p-4 font-semibold">Shipping</td>
@@ -422,7 +424,7 @@ export default function BridalLehengaPage() {
               <h3 className="font-semibold text-lg mb-2" style={{ color: "#1f1f1f" }}>Can I coordinate my bridal lehenga with bridesmaid and family outfits from India?</h3>
               <p className="text-[#4d403a] leading-relaxed">
                 Yes, when the selected service tier and written scope include those people and items.
-                Full Bridal Concierge covers the couple and wedding party up to eight people; larger
+                Full Bridal Concierge covers bride, groom, bridal party, and family for three events; larger
                 groups require a separate private scope with responsibilities and costs confirmed first.
               </p>
             </div>

@@ -141,7 +141,7 @@ export default function SherwaniPage() {
           </h2>
 
           <p className="text-[var(--cv-muted)] mb-8">
-            Organize vendor options, measurements, approvals, complete cost inputs, and delivery responsibilities in one documented process. <Link href="/pricing/#india-sourcing" className="font-semibold underline underline-offset-4">$799 Guided India Sourcing</Link> is a separate service; products, shipping, and import costs are additional.
+            Organize vendor options, measurements, approvals, complete cost inputs, and delivery responsibilities in one documented process. <Link href="/pricing/#india-sourcing" className="font-semibold underline underline-offset-4">India Sourcing From $150</Link> — $150 Groom Outfit, $200 Bridal Lehenga, $799 Guided, $2,499 Full Bridal — is a separate service; products, stitching, shipping, and import costs are additional.
           </p>
 
           <div className="flex flex-col items-center gap-3.5">

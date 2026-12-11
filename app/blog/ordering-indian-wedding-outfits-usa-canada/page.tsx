@@ -225,8 +225,8 @@ export default function BlogPost() {
           <div className="mt-12 rounded-2xl bg-[#1f1f1f] p-8 text-center text-white">
             <h2 className="font-serif text-3xl font-semibold">Want help organizing an India-sourcing order?</h2>
             <p className="mt-4 leading-7 text-[#e8dfd2]">
-              $799 Guided India Sourcing helps families in the United States and Canada coordinate selections,
-              measurements, approvals, and delivery. Products, shipping, and import costs are separate. Start with
+              India Sourcing From $150 — $150 Groom Outfit Sourcing, $200 Bridal Lehenga Sourcing, $799 Guided Sourcing, and $2,499 Full Bridal Concierge — helps families in the United States and Canada coordinate selections,
+              measurements, approvals, and delivery. Products, stitching, shipping, and import costs are separate. Start with
               a free consultation to discuss the written scope before any paid work begins.
             </p>
             <div className="mt-7 flex flex-col justify-center gap-4 sm:flex-row">
@@ -234,7 +234,7 @@ export default function BlogPost() {
                 Request a Free 30-Minute Consultation
               </Link>
               <Link href="/pricing/#india-sourcing" className="rounded-full border border-[#c5a059] px-7 py-3 font-semibold text-white">
-                Explore $799 Guided India Sourcing
+                Explore India Sourcing From $150
               </Link>
             </div>
           </div>
