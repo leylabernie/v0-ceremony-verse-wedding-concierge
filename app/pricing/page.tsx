@@ -45,8 +45,9 @@ const tiers = [
       "Clear next steps for stitching and delivery",
     ],
     excludes: ["Outfit cost, stitching, and shipping", "Products, carrier charges, insurance, duties, taxes, brokerage, or alterations beyond the service scope"],
-    href: "/contact/?service=groom-outfit-sourcing",
+    href: "https://buy.stripe.com/28E4gydiiaKv7s10TveUU07",
     cta: "Contact to Book — $150",
+    external: true,
   },
   {
     name: "Bridal Lehenga Sourcing",
@@ -449,7 +450,7 @@ export default function PricingPage() {
                 {(() => {
                   const href =
                     (tier as { href?: string }).href ??
-                    (tier.name === "Guided Sourcing" ? buildCheckoutHref("f799" as any, "pricing-guided-sourcing") : tier.name === "Full Bridal Concierge" ? buildCheckoutHref("f2499" as any, "pricing-full-bridal-concierge") : tier.name === "Bridal Lehenga Sourcing" ? "https://buy.stripe.com/6oUeVcguu7yj27H6dPeUU06" : "/contact/?service=groom-outfit-sourcing");
+                    (tier.name === "Guided Sourcing" ? buildCheckoutHref("f799" as any, "pricing-guided-sourcing") : tier.name === "Full Bridal Concierge" ? buildCheckoutHref("f2499" as any, "pricing-full-bridal-concierge") : tier.name === "Bridal Lehenga Sourcing" ? "https://buy.stripe.com/6oUeVcguu7yj27H6dPeUU06" : "https://buy.stripe.com/28E4gydiiaKv7s10TveUU07");
                   const label = (tier as { cta?: string }).cta ?? (tier.name === "Guided Sourcing" ? "Get Guided India Sourcing — $799" : tier.name === "Full Bridal Concierge" ? "Get Full Bridal Concierge — $2,499" : tier.name === "Bridal Lehenga Sourcing" ? "Get Bridal Lehenga Sourcing — $200" : "Contact to Book — $150");
                   const isExternal = (tier as { external?: boolean }).external || href.startsWith("https://");
                   return isExternal ? (
