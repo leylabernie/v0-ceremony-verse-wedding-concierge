@@ -255,12 +255,13 @@ export default function MinisAssistantWidget() {
   return (
     <div data-minis-widget-shell>
       <style>{`
-        :root { --minis-mobile-clearance: calc(env(safe-area-inset-bottom, 0px) + 72px); }
+        :root { --minis-mobile-clearance: calc(env(safe-area-inset-bottom, 0px) + 72px); } body { padding-bottom: 72px; }
+        
         .minis-fab {
           position: fixed;
           right: 16px;
           bottom: var(--minis-mobile-clearance);
-          z-index: 50;
+          z-index: 50; padding: 8px 14px; font-size: 0.8125rem;
         }
         .minis-panel {
           position: fixed; right: 16px; bottom: var(--minis-mobile-clearance);
