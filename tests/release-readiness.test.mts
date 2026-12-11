@@ -228,9 +228,9 @@ test("the legacy sherwani landing redirects to a canonical blog that surfaces th
   const mod = await import(path.join(process.cwd(), "app", destination, "page.tsx"))
   const Component = mod.default?.default ?? mod.default
   const html = renderToStaticMarkup(React.createElement(Component))
-  assert.match(html, /\$799 Guided India Sourcing/)
+  assert.match(html, /India Sourcing From \$150/)
   assert.match(html, /href="\/pricing\/?#india-sourcing"/)
-  assert.match(html, /products, shipping, and import costs are (?:separate|additional)/i)
+  assert.match(html, /products,.*shipping, and import costs are (?:separate|additional)/i)
 })
 
 test("each blog post renders exactly one $300 invitation after its second H2 (including loop-rendered H2 posts), excluding index and author pages", async () => {
@@ -304,7 +304,7 @@ test("each blog post renders exactly one $300 invitation after its second H2 (in
     const source = readFileSync(fullPath, "utf8")
     if (/outfit|sherwani|lehenga|saree|jewelry|tariff|sourcing/i.test(slug) || source.includes("SourcingCallout")) {
       sourcingPostsChecked++
-      assert.match(html, /\$799 Guided India Sourcing/, `${relPath} must surface the $799 sourcing service`)
+      assert.match(html, /India Sourcing From \$150/, `${relPath} must surface the India sourcing service`)
       // Next/Link's standalone server renderer omits the slash before a hash when
       // router context is absent; a Next production render retains it.
       assert.match(html, /href="\/pricing\/?#india-sourcing"/, `${relPath} must link to the actual sourcing pricing section`)

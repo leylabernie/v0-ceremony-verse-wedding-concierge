@@ -75,7 +75,7 @@ const data: EditorialGuideData = {
       id: "outfits-shipping",
       title: "India outfit shipping: why 150 guests changes the customs math",
       paragraphs: [
-        "Outfits and accessories are a separate budget from planning. Even when families source through CeremonyVerse's $799 Guided India Sourcing or $2,499 Full Bridal Concierge (up to 8 people), products, carrier charges, insurance, customs duties, taxes, brokerage, and local alterations are itemized outside the service fee. A 150-guest celebration multiplies the number of family outfits and the need for written measurements, approvals, and delivery buffers.",
+        "Outfits and accessories are a separate budget from planning. Even when families source through CeremonyVerse's $150 Groom Outfit Sourcing, $200 Bridal Lehenga Sourcing, $799 Guided Sourcing, or $2,499 Full Bridal Concierge, products, stitching, shipping, carrier charges, insurance, customs duties, taxes, brokerage, and local alterations are itemized outside the service fee. A 150-guest celebration multiplies the number of family outfits and the need for written measurements, approvals, and delivery buffers.",
         "Plan shipping item by item: fiber content, construction, declared value, country of origin, and the HTS classification in effect when the shipment enters the U.S. Keep an itemized receipt for each piece, verify the carrier's document requirements, and track delivery with available pre-shipping review against approved references. Work backward from a local fitting and alteration window, not only the flight date, and keep essential wedding pieces accessible during travel.",
       ],
       links: [
@@ -132,7 +132,7 @@ const data: EditorialGuideData = {
     {
       question: "Are outfits, shipping, or customs included in CeremonyVerse planning or sourcing fees?",
       answer:
-        "No. Products, tailoring, carrier charges, insurance, customs duties, taxes, brokerage, and alterations are separate unless the signed terms expressly include them. The $799 Guided India Sourcing and $2,499 Full Bridal Concierge are flat service fees; outside costs are itemized and require written approval.",
+        "No. Products, stitching, tailoring, carrier charges, insurance, customs duties, taxes, brokerage, and alterations are separate unless the signed terms expressly include them. The $150, $200, $799, and $2,499 tiers are flat service fees; outside costs are itemized and require written approval.",
     },
   ],
   sources: [

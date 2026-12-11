@@ -9,7 +9,7 @@ const data: EditorialGuideData = {
   published: "2026-12-11T12:00:00Z",
   modified: "2026-12-11T12:00:00Z",
   intro:
-    "Ordering a bridal lehenga and family outfits from India works when measurements, approvals, production, shipping, and U.S. customs are documented before payment — not after the shipment arrives. This guide explains the 12+ measurements to record, why a 2–3 inch seam allowance matters, how to build a 12–16 week buffer, and how to review itemized customs estimates by HTS code with live video palette checks before approving an order. CeremonyVerse supports this work through $799 Guided India Sourcing or $2,499 Full Bridal Concierge for up to 8 people, with products, shipping, and import charges itemized outside the service fee.",
+    "Ordering a bridal lehenga and family outfits from India works when measurements, approvals, production, shipping, and U.S. customs are documented before payment — not after the shipment arrives. This guide explains the 12+ measurements to record, why a 2–3 inch seam allowance matters, how to build a 12–16 week buffer, and how to review itemized customs estimates by HTS code with live video palette checks before approving an order. CeremonyVerse supports this work through India Sourcing From $150 — $150 Groom Outfit Sourcing, $200 Bridal Lehenga Sourcing, $799 Guided Sourcing, or $2,499 Full Bridal Concierge, with products, stitching, shipping, and import charges itemized outside the service fee.",
   sections: [
     {
       id: "why-remote-orders-fail",
@@ -31,7 +31,7 @@ const data: EditorialGuideData = {
         "Request 2–3 inches of in-seam allowance where the construction allows it, and confirm where that allowance is placed (side seams, center back, waistband) and how it is finished. The allowance is not a fit guarantee — it is a documented option that preserves a local tailor's ability to adjust the garment at the first fitting. Photograph the garment's interior seams where available before payment so the actual allowance is verifiable, not just promised.",
       ],
       links: [
-        { label: "See $799 Guided India Sourcing", href: "/pricing/#india-sourcing" },
+        { label: "See India Sourcing From $150", href: "/pricing/#india-sourcing" },
         { label: "Custom sherwani sizing guide", href: "/blog/custom-sherwani-sizing-guide-india-usa/" },
       ],
     },
@@ -73,13 +73,13 @@ const data: EditorialGuideData = {
     },
     {
       id: "concierge",
-      title: "When to choose $799 Guided India Sourcing vs. $2,499 Full Bridal Concierge",
+      title: "When to choose $150, $200, $799, or $2,499 — matching tier to family size",
       paragraphs: [
-        "$799 Guided India Sourcing is the starting point for families who need help with a few important outfits: a written style, ceremony, and budget brief, two to four live video shopping sessions, selection and measurement coordination, written approvals and order follow-up, available pre-shipping review against approved references, and U.S. or Canada shipping-document and tracking support. Products, carrier charges, insurance, duties, taxes, brokerage, and alterations are separately itemized.",
-        "$2,499 Full Bridal Concierge extends the same evidence checkpoints to the couple and wedding party of up to 8 people with one centralized process — bride and groom wardrobe coordination, party coordination, centralized measurements and approvals, and consolidated U.S. or Canada order and delivery support through one CeremonyVerse contact. Choose based on the number of people, ceremonies, and delivery deadlines, not on a presumed discount. Review the written scope and terms before payment and confirm whether you also want the $300 Feasibility & Action Plan to align outfit deadlines with resort decisions.",
+        "$150 Groom Outfit Sourcing covers one groom outfit and $200 Bridal Lehenga Sourcing covers one bridal lehenga with free jewelry recommendations — each with a written brief, live video shopping, measurement coordination, written approvals, and shipping-document support. $799 Guided Sourcing covers bride, groom, parents, and two siblings, and $2,499 Full Bridal Concierge covers bride, groom, bridal party, and family for three events, each with centralized measurements, approvals, and delivery support. Outfit cost, stitching, and shipping are the client's responsibility for all tiers; carrier charges, insurance, duties, taxes, brokerage, and alterations are also separately itemized.",
+        "$2,499 Full Bridal Concierge extends the same evidence checkpoints to bride, groom, bridal party, and family for three events with one centralized process — bridal, groom, and family coordination, centralized measurements and approvals, and consolidated U.S. or Canada order and delivery support through one CeremonyVerse contact. $150 and $200 are single-outfit tiers; choose based on the number of people, ceremonies, and delivery deadlines, not on a presumed discount. Review the written scope and terms before payment and confirm whether you also want the $300 Feasibility & Action Plan to align outfit deadlines with resort decisions.",
       ],
       links: [
-        { label: "Compare $799 vs $2,499 on pricing", href: "/pricing/#india-sourcing" },
+        { label: "Compare $150, $200, $799 & $2,499 tiers on pricing", href: "/pricing/#india-sourcing" },
         { label: "Explore destinations for the wedding weekend", href: "/destinations/" },
       ],
     },
@@ -118,9 +118,9 @@ const data: EditorialGuideData = {
         "Request an itemized estimate showing the expected HTS code, declared value per item, estimated duty rate, and any merchandise processing or carrier clearance charges, with responsibility if Customs assesses a different classification or value. U.S. Customs makes the final determination when the shipment arrives; the estimate is not a guarantee.",
     },
     {
-      question: "What is the difference between $799 Guided Sourcing and $2,499 Full Bridal Concierge?",
+      question: "What is the difference between the four India sourcing tiers?",
       answer:
-        "$799 Guided India Sourcing covers a few important outfits with 2–4 live video sessions, measurement coordination, written approvals, and shipping support. $2,499 Full Bridal Concierge coordinates the same checkpoints for the couple and wedding party of up to eight people through one contact, with consolidated U.S. or Canada order and delivery support. Products, shipping, insurance, duties, taxes, brokerage, and alterations are separately itemized for both tiers.",
+        "$150 Groom Outfit Sourcing is one groom outfit; $200 Bridal Lehenga Sourcing is one bridal lehenga with free jewelry recommendations; $799 Guided Sourcing is bride, groom, parents, and two siblings; and $2,499 Full Bridal Concierge is bride, groom, bridal party, and family for three events. All tiers include written brief, live video shopping, measurement coordination, written approvals, available pre-shipping review, and shipping-document support. Outfit cost, stitching, and shipping are the client's responsibility for every tier, and carrier charges, insurance, duties, taxes, brokerage, and alterations are also separately itemized.",
     },
   ],
   sources: [

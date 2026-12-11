@@ -23,7 +23,7 @@ const sourcingFaqSchema = buildFaqSchema([
   {
     question: "How much does CeremonyVerse India wedding-outfit sourcing cost?",
     answer:
-      "Published flat service fees are $799 USD for Guided Sourcing (one to several outfits) and $2,499 USD for Full Bridal Concierge (couple plus wedding party up to eight people). Outfit costs, shipping, insurance, customs duties, taxes, brokerage, and alterations are billed separately.",
+      "Published flat service fees are $150 USD for Groom Outfit Sourcing (one groom outfit), $200 USD for Bridal Lehenga Sourcing (one bridal lehenga with free jewelry recommendations), $799 USD for Guided Sourcing (bride, groom, parents, and two siblings), and $2,499 USD for Full Bridal Concierge (bride, groom, bridal party, and family for three events). Outfit costs, stitching, shipping, insurance, customs duties, taxes, brokerage, and alterations are billed separately.",
   },
   {
     question: "Does CeremonyVerse charge a percentage markup on bridal lehengas or sherwanis?",
@@ -32,7 +32,7 @@ const sourcingFaqSchema = buildFaqSchema([
   {
     question: "Do you coordinate India wedding-outfit orders for both the United States and Canada?",
     answer:
-      "Yes. Both Guided Sourcing ($799) and Full Bridal Concierge ($2,499) support families across the U.S. and Canada, including measurement coordination, live video review, written approvals, and carrier tracking.",
+      "Yes. All four sourcing tiers — $150 Groom Outfit Sourcing, $200 Bridal Lehenga Sourcing, $799 Guided Sourcing, and $2,499 Full Bridal Concierge — support families across the U.S. and Canada, including measurement coordination, live video review, written approvals, and carrier tracking.",
   },
 ]);
 
@@ -289,7 +289,7 @@ export default function BuyFromIndiaPage() {
             <ol className="mt-2 space-y-1.5 text-sm leading-6 text-[var(--cv-muted)]">
               <li>1. Instant calendar confirmation with video link</li>
               <li>2. We review your dates, outfits needed, and budget before the call</li>
-              <li>3. 30-minute call — you leave with the right sourcing tier clearly named ($799 or $2,499)</li>
+              <li>3. 30-minute call — you leave with the right sourcing tier clearly named ($150, $200, $799, or $2,499)</li>
             </ol>
             <p className="mt-3 text-xs leading-5 text-[var(--cv-muted)]">Replies within 24 hours · bhamini@ceremonyverse.com · WhatsApp +1 (215) 341-9990</p>
           </div>

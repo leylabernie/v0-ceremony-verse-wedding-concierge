@@ -6,25 +6,39 @@ import { useState } from "react"
 type PartySize = "1" | "2-4" | "5-8" | "9+"
 type OutfitCount = "1" | "2-3" | "4+"
 type SupportLevel = "guided" | "managed"
-type TierKey = "guided-sourcing" | "full-concierge" | "custom"
+type TierKey = "groom-outfit" | "bridal-lehenga" | "guided-sourcing" | "full-concierge" | "custom"
 
 const tierDetails: Record<
   TierKey,
   { name: string; price: string; explanation: string; note: string }
 > = {
+  "groom-outfit": {
+    name: "Groom Outfit Sourcing",
+    price: "$150",
+    explanation:
+      "Groom Outfit Sourcing is one groom outfit with live video shopping, measurement support, written approvals, and an available pre-shipping review.",
+    note: "One groom outfit. Outfit cost, stitching, and shipping are the client\'s responsibility; item costs, shipping, customs, insurance, and local alterations remain separate.",
+  },
+  "bridal-lehenga": {
+    name: "Bridal Lehenga Sourcing",
+    price: "$200",
+    explanation:
+      "Bridal Lehenga Sourcing is one bridal lehenga with free jewelry recommendations, live video shopping, measurement support, and written approvals.",
+    note: "One bridal lehenga with free jewelry recommendations. Lehenga cost, stitching, and shipping are the client\'s responsibility; item costs, shipping, customs, insurance, and local alterations remain separate.",
+  },
   "guided-sourcing": {
     name: "Guided Sourcing",
     price: "$799",
     explanation:
-      "Guided Sourcing fits selected outfit decisions that benefit from live shopping, measurement support, written approvals, and an available pre-shipping review.",
-    note: "Includes two to four live video shopping sessions plus selection, measurement, order, and applicable quality-review coordination.",
+      "Guided Sourcing fits bride, groom, parents, and two siblings with live shopping, measurement support, written approvals, and an available pre-shipping review.",
+    note: "Covers bride, groom, parents, and two siblings. Includes two to four live video shopping sessions plus selection, measurement, order, and applicable quality-review coordination; item costs, shipping, customs, insurance, and local alterations remain separate.",
   },
   "full-concierge": {
     name: "Full Bridal Concierge",
     price: "$2,499",
     explanation:
-      "Full Bridal Concierge is the stronger starting point when several people or multiple looks need one organized measurement, approval, and delivery process.",
-    note: "Covers the bride, groom, and wedding party of up to eight people. Item costs, shipping, customs, insurance, and local alterations remain separate.",
+      "Full Bridal Concierge is the stronger starting point when bride, groom, bridal party, and family for three events need one organized measurement, approval, and delivery process.",
+    note: "Covers bride, groom, bridal party, and family for three events. Item costs, shipping, customs, insurance, and local alterations remain separate.",
   },
   custom: {
     name: "Custom Written Scope",
@@ -41,8 +55,13 @@ function recommendTier(
   supportLevel: SupportLevel,
 ): TierKey {
   if (partySize === "9+") return "custom"
+  if (partySize === "1" && outfitCount === "1" && supportLevel === "guided") {
+    // Single outfit: suggest groom vs bridal is a user choice, default to groom tier as entry point
+    return "groom-outfit"
+  }
   if (supportLevel === "managed") return "full-concierge"
   if (partySize === "5-8" || outfitCount === "4+") return "full-concierge"
+  if (partySize === "2-4" && outfitCount === "1") return "guided-sourcing"
   return "guided-sourcing"
 }
 

@@ -253,7 +253,7 @@ export default function MexicoDestinationGuidePage() {
             </article>
             <article className="rounded-2xl border border-[#e6dfd5] bg-white p-6">
               <h3 className="font-semibold text-[#1f1f1f]">Zero hidden room-block markups</h3>
-              <p className="mt-2 text-sm leading-6 text-[#4d403a]">$300, $799, and $2,499 are flat service fees. Resort, travel, and vendor costs are itemized outside — no hidden commission.</p>
+              <p className="mt-2 text-sm leading-6 text-[#4d403a]">$150, $200, $799, and $2,499 are flat service fees. Resort, travel, and vendor costs are itemized outside — no hidden commission.</p>
             </article>
             <article className="rounded-2xl border border-[#e6dfd5] bg-white p-6">
               <h3 className="font-semibold text-[#1f1f1f]">Line-item resort audits first</h3>
@@ -320,7 +320,7 @@ export default function MexicoDestinationGuidePage() {
                   <tr className="bg-white">
                     <th className="p-4 font-semibold text-[#1f1f1f]">Custom India outfit sourcing &amp; US shipping</th>
                     <td className="p-4 text-center text-[#4d403a]">Not included</td>
-                    <td className="p-4 text-center font-medium text-[#1f1f1f] bg-[#f4eee4]">Included via $799 Guided Sourcing or $2,499 Full Bridal Concierge</td>
+                    <td className="p-4 text-center font-medium text-[#1f1f1f] bg-[#f4eee4]">Included via $150, $200, $799, or $2,499 — Groom Outfit, Bridal Lehenga, Guided, or Full Bridal Concierge</td>
                   </tr>
                   <tr className="bg-[#faf8f5]">
                     <th className="p-4 font-semibold text-[#1f1f1f]">On-site Mexico partner execution</th>

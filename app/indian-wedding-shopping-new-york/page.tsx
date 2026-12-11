@@ -91,7 +91,7 @@ export default function NewYorkPage() {
             <div className="grid md:grid-cols-2 gap-6 mb-10">
               <div className="bg-stone-50 p-6 rounded-lg border border-stone-200">
                 <h3 className="font-semibold text-stone-900 mb-2">Jackson Heights &amp; Hicksville vs. remote India sourcing</h3>
-                <p className="text-stone-700">Many New York families visit shops around Jackson Heights or drive to Hicksville to see fabrics, zari, and embroidery in person. For a multi-day wedding with custom requirements across bride, groom, parents, and siblings, one local showroom may not have the exact size, color story, or ceremony set. CeremonyVerse lets you place a written Jackson Heights or Hicksville quote next to an itemized India option (product + $799/$2,499 tier + shipping + customs estimate) without assuming either path is uniformly better. No store addresses or savings guarantees are listed because inventory shifts seasonally.</p>
+                <p className="text-stone-700">Many New York families visit shops around Jackson Heights or drive to Hicksville to see fabrics, zari, and embroidery in person. For a multi-day wedding with custom requirements across bride, groom, parents, and siblings, one local showroom may not have the exact size, color story, or ceremony set. CeremonyVerse lets you place a written Jackson Heights or Hicksville quote next to an itemized India option (product + $150/$200/$799/$2,499 tier + shipping + customs estimate) without assuming either path is uniformly better. No store addresses or savings guarantees are listed because inventory shifts seasonally.</p>
               </div>
               <div className="bg-stone-50 p-6 rounded-lg border border-stone-200">
                 <h3 className="font-semibold text-stone-900 mb-2">Split households: Queens, Long Island, Westchester</h3>
@@ -103,7 +103,7 @@ export default function NewYorkPage() {
               </div>
               <div className="bg-stone-50 p-6 rounded-lg border border-stone-200">
                 <h3 className="font-semibold text-stone-900 mb-2">How New York markups compare to a documented India estimate</h3>
-                <p className="text-stone-700">New York boutiques carry Manhattan- and Long Island-area overhead for imported inventory and in-store service. India sourcing shifts that cost structure to vendor price plus CeremonyVerse’s flat service tier, plus shipment, insurance, customs duties, taxes, brokerage, and local alterations. Both paths vary by item and season, and neither is uniformly cheaper. The comparison is organized as line items with written terms, not a guaranteed saving.</p>
+                <p className="text-stone-700">New York boutiques carry Manhattan- and Long Island-area overhead for imported inventory and in-store service. India sourcing shifts that cost structure to vendor price plus CeremonyVerse’s flat service tier ($150 Groom Outfit Sourcing, $200 Bridal Lehenga Sourcing, $799 Guided Sourcing, or $2,499 Full Bridal Concierge), plus shipment, insurance, customs duties, taxes, brokerage, and local alterations. Both paths vary by item and season, and neither is uniformly cheaper. The comparison is organized as line items with written terms, not a guaranteed saving.</p>
               </div>
             </div>
 

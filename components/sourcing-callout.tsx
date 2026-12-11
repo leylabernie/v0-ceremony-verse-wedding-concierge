@@ -24,11 +24,10 @@ export function SourcingCallout() {
       }}
     >
       <h4 style={{ marginTop: 0, color: "#1a1a1a" }}>
-        $799 Guided India Sourcing
+        India Sourcing From $150
       </h4>
       <p style={{ color: "#555" }}>
-        Source your wedding wardrobe from abroad with help coordinating measurements,
-        written approvals, vendor terms, and delivery. Products, shipping, and import costs are separate.
+        Groom Outfit $150 (one groom outfit), Bridal Lehenga $200 (one lehenga + free jewelry), Guided Sourcing $799 (bride, groom, parents + two siblings), Full Bridal Concierge $2,499 (bride, groom, bridal party + family for three events). Products, stitching, shipping, and import costs are separate.
       </p>
       <a
         href="/pricing/#india-sourcing"
@@ -42,7 +41,7 @@ export function SourcingCallout() {
           fontWeight: "bold",
         }}
       >
-        Explore $799 Guided Sourcing &rarr;
+        Explore India Sourcing Tiers &rarr;
       </a>
     </div>
   );

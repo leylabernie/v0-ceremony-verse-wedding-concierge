@@ -78,9 +78,9 @@ const servicePillars = [
   },
   {
     label: "Optional India wedding-outfit sourcing",
-    title: "$799 Guided India Sourcing",
+    title: "India Sourcing From $150",
     description:
-      "For one to several important outfits, coordinate selections and orders remotely across the United States and Canada. Full Bridal Concierge for the couple and wedding party is $2,499; products, shipping, and import charges are separate.",
+      "Groom Outfit Sourcing $150 (one groom outfit), Bridal Lehenga Sourcing $200 (one lehenga + free jewelry recommendations), Guided Sourcing $799 (bride, groom, parents + two siblings), and Full Bridal Concierge $2,499 (bride, groom, bridal party + family for three events); products, stitching, shipping, and import charges are separate.",
     features: [
       "A written style, ceremony, and budget brief",
       "Two to four live video shopping sessions",
@@ -115,7 +115,7 @@ const faqs = [
   {
     question: "Can India wedding-outfit sourcing be added?",
     answer:
-      "Yes. India sourcing is an optional separate service—$799 Guided Sourcing or $2,499 Full Bridal Concierge—for bridalwear, groomwear, wedding-party outfits, and approved accessories. Destination planning stands on its own, and any sourcing scope and outside product or shipping costs are shown separately in writing.",
+      "Yes. India sourcing is an optional separate service—$150 Groom Outfit Sourcing, $200 Bridal Lehenga Sourcing, $799 Guided Sourcing, or $2,499 Full Bridal Concierge—for bridalwear, groomwear, wedding-party outfits, and approved accessories. Destination planning stands on its own, and any sourcing scope and outside product or shipping costs are shown separately in writing.",
   },
   {
     question: "What can I expect when planning with CeremonyVerse?",
@@ -261,7 +261,7 @@ export function HomePage() {
             <Link href="/buy-indian-wedding-outfits-from-india/" className="rounded-2xl border border-[#e6dfd5] bg-[#faf8f5] p-6 transition hover:border-[#7a6841]">
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#7a6841]">Route 3</p>
               <h3 className="mt-2 font-serif text-xl font-semibold">We need India outfits</h3>
-              <p className="mt-3 text-sm leading-6 text-[#4d403a]">Documented sourcing for bridal, groom, and party outfits — $799 Guided for a few outfits, $2,499 Full Concierge for up to eight people.</p>
+              <p className="mt-3 text-sm leading-6 text-[#4d403a]">Documented sourcing for bridal, groom, and party outfits — $150 Groom Outfit, $200 Bridal Lehenga, $799 Guided (bride, groom, parents + two siblings), $2,499 Full Concierge (bride, groom, bridal party + family for three events).</p>
               <span className="mt-4 inline-block text-sm font-semibold text-[#7a6841] underline underline-offset-4">Explore India sourcing →</span>
             </Link>
           </div>

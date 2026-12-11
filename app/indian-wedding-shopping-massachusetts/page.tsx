@@ -228,8 +228,10 @@ export default function MassachusettsPage() {
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: "20px" }}>
             {[
               { tier: "Free 30-Minute Consultation", price: "Free", desc: "Tell us about your wedding, your outfit needs, and your budget. We'll share how we can help — no obligation." },
-              { tier: "Guided Sourcing", price: "$799", desc: "Live shopping and order coordination for selected wedding outfits, subject to item and vendor availability." },
-              { tier: "Full Bridal Concierge", price: "$2,499", desc: "One organized sourcing process for the bride, groom, and wedding party of up to eight people." },
+              { tier: "Groom Outfit Sourcing", price: "$150", desc: "One groom outfit — outfit cost, stitching, and shipping are client responsibility. Live video shopping, measurements, and approvals included." },
+              { tier: "Bridal Lehenga Sourcing", price: "$200", desc: "One bridal lehenga with free jewelry recommendations — lehenga cost, stitching, and shipping are client responsibility." },
+              { tier: "Guided Sourcing", price: "$799", desc: "Live shopping and order coordination for bride, groom, parents, and two siblings." },
+              { tier: "Full Bridal Concierge", price: "$2,499", desc: "One organized sourcing process for bride, groom, bridal party, and family for three events." },
             ].map((item) => (
               <div key={item.tier} style={{ background: "#fff", borderRadius: "14px", padding: "24px", border: "1px solid #e6dfd5", textAlign: "center" }}>
                 <h3 style={{ fontWeight: 600, fontSize: "17px", color: "#1f1f1f", marginBottom: "4px" }}>{item.tier}</h3>
@@ -274,7 +276,7 @@ export default function MassachusettsPage() {
               },
               {
                 q: "Do you work with Indian student couples getting married in Massachusetts?",
-                a: "Student couples can use the same service options as other families. The $799 Guided Sourcing tier includes live shopping and selected order coordination, while Full Bridal Concierge supports the couple and wedding party. Product, shipping, customs, and alteration costs remain separate.",
+                a: "Student couples can use the same service options as other families. The $150 Groom Outfit Sourcing (one groom outfit), $200 Bridal Lehenga Sourcing (one lehenga + free jewelry), $799 Guided Sourcing (bride, groom, parents, and two siblings), and $2,499 Full Bridal Concierge (bride, groom, bridal party, and family for three events) are all available. Product, stitching, shipping, customs, and alteration costs remain separate.",
               },
               {
                 q: "Can you coordinate both Indian and Western outfit needs for one Boston wedding?",

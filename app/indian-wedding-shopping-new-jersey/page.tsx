@@ -93,7 +93,7 @@ export default function NewJerseyPage() {
             <div className="grid md:grid-cols-2 gap-6 mb-10">
               <div className="bg-stone-50 p-6 rounded-lg border border-stone-200">
                 <h3 className="font-semibold text-stone-900 mb-2">Oak Tree Road &amp; India Square vs. remote India sourcing</h3>
-                <p className="text-stone-700">Many New Jersey families browse showrooms along Oak Tree Road in Edison and India Square in Iselin to see fabrics in person. For a multi-day Gujarati or Hindu wedding with custom requirements across bride, groom, parents, and siblings, one local showroom may not have the exact size, color story, or ceremony set. CeremonyVerse lets you compare a written Oak Tree Road quote next to an itemized India option (product + $799/$2,499 tier + shipping + customs estimate) without assuming either path is uniformly better. No store addresses or savings guarantees are listed because inventory and availability change frequently.</p>
+                <p className="text-stone-700">Many New Jersey families browse showrooms along Oak Tree Road in Edison and India Square in Iselin to see fabrics in person. For a multi-day Gujarati or Hindu wedding with custom requirements across bride, groom, parents, and siblings, one local showroom may not have the exact size, color story, or ceremony set. CeremonyVerse lets you compare a written Oak Tree Road quote next to an itemized India option (product + $150/$200/$799/$2,499 tier + shipping + customs estimate) without assuming either path is uniformly better. No store addresses or savings guarantees are listed because inventory and availability change frequently.</p>
               </div>
               <div className="bg-stone-50 p-6 rounded-lg border border-stone-200">
                 <h3 className="font-semibold text-stone-900 mb-2">Jersey City’s Newark Avenue and weekend crowds</h3>
@@ -105,7 +105,7 @@ export default function NewJerseyPage() {
               </div>
               <div className="bg-stone-50 p-6 rounded-lg border border-stone-200">
                 <h3 className="font-semibold text-stone-900 mb-2">How local New Jersey markups compare to a documented India estimate</h3>
-                <p className="text-stone-700">New Jersey boutiques factor in showroom rent in high-cost corridors, imported inventory, and in-store tailoring overhead. India sourcing shifts that cost structure to vendor price plus CeremonyVerse’s flat service tier, plus shipment, insurance, customs duties, taxes, brokerage, and local alterations. Both paths vary by item and season, and neither is uniformly cheaper. The comparison is presented as line items with written terms, not a guaranteed saving.</p>
+                <p className="text-stone-700">New Jersey boutiques factor in showroom rent in high-cost corridors, imported inventory, and in-store tailoring overhead. India sourcing shifts that cost structure to vendor price plus CeremonyVerse’s flat service tier ($150 Groom Outfit Sourcing, $200 Bridal Lehenga Sourcing, $799 Guided Sourcing, or $2,499 Full Bridal Concierge), plus shipment, insurance, customs duties, taxes, brokerage, and local alterations. Both paths vary by item and season, and neither is uniformly cheaper. The comparison is presented as line items with written terms, not a guaranteed saving.</p>
               </div>
             </div>
 

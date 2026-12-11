@@ -650,6 +650,36 @@ export function buildLocalBusinessSchema(): object {
         {
           "@type": "Offer",
           url: `${SITE_URL}/pricing/#india-sourcing`,
+          price: "150",
+          priceCurrency: "USD",
+          availability: "https://schema.org/InStock",
+          seller: { "@id": `${SITE_URL}#business` },
+          itemOffered: {
+            "@type": "Service",
+            name: "Groom Outfit Sourcing",
+            description:
+              "One groom outfit sourcing from India with live video review, measurements, approvals, and delivery coordination. Outfit cost, stitching, and shipping are client responsibility.",
+            url: `${SITE_URL}/buy-indian-wedding-outfits-from-india/`,
+          },
+        },
+        {
+          "@type": "Offer",
+          url: `${SITE_URL}/pricing/#india-sourcing`,
+          price: "200",
+          priceCurrency: "USD",
+          availability: "https://schema.org/InStock",
+          seller: { "@id": `${SITE_URL}#business` },
+          itemOffered: {
+            "@type": "Service",
+            name: "Bridal Lehenga Sourcing",
+            description:
+              "One bridal lehenga sourcing from India with free jewelry recommendations, live video review, measurements, approvals, and delivery coordination. Lehenga cost, stitching, and shipping are client responsibility.",
+            url: `${SITE_URL}/buy-indian-wedding-outfits-from-india/`,
+          },
+        },
+        {
+          "@type": "Offer",
+          url: `${SITE_URL}/pricing/#india-sourcing`,
           price: "799",
           priceCurrency: "USD",
           availability: "https://schema.org/InStock",
@@ -658,7 +688,7 @@ export function buildLocalBusinessSchema(): object {
             "@type": "Service",
             name: "Guided India Sourcing",
             description:
-              "Remote India wedding-outfit sourcing with eligible live review, measurements, approvals, and delivery coordination.",
+              "India wedding-outfit sourcing for bride, groom, parents, and two siblings with live video review, measurements, approvals, and delivery coordination.",
             url: `${SITE_URL}/buy-indian-wedding-outfits-from-india/`,
           },
         },
@@ -673,7 +703,7 @@ export function buildLocalBusinessSchema(): object {
             "@type": "Service",
             name: "Full Bridal Concierge",
             description:
-              "End-to-end outfit sourcing and coordination for the couple and wedding party up to eight people.",
+              "End-to-end outfit sourcing and coordination for bride, groom, bridal party, and family for three events.",
             url: `${SITE_URL}/buy-indian-wedding-outfits-from-india/`,
           },
         },
@@ -698,7 +728,7 @@ export function buildGlobalFaqSchema(): object {
     {
       question: "How much does India wedding-outfit sourcing cost?",
       answer:
-        "Published India sourcing service fees are $799 for Guided Sourcing and $2,499 for Full Bridal Concierge. Products, shipping, customs, taxes, brokerage, and alterations are separate unless expressly included in signed terms.",
+        "Published India sourcing service fees are $150 for Groom Outfit Sourcing, $200 for Bridal Lehenga Sourcing, $799 for Guided Sourcing, and $2,499 for Full Bridal Concierge. Products, shipping, customs, taxes, brokerage, and alterations are separate unless expressly included in signed terms.",
     },
     {
       question: "Who handles rooms, flights, and airport transfers?",

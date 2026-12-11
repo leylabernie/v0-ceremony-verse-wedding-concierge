@@ -64,10 +64,10 @@ export const GUIDED_ASSISTANT_TOPICS: readonly GuidedAssistantTopic[] = [
   },
   {
     id: "india-sourcing",
-    label: "$799 Guided India Sourcing",
+    label: "India Sourcing From $150",
     question: "How does $799 Guided India Sourcing work for outfits and favors?",
     answer:
-      "CeremonyVerse offers flat-fee India wardrobe and wedding-favor sourcing for US and Canadian families with zero percentage markup on garments. Guided Sourcing ($799) includes a written style and ceremony brief, 2–4 live video shopping sessions, measurement coordination, written approvals, pre-shipping review, and US/Canada shipping and customs tracking support. Full Bridal Concierge ($2,499) extends coordination to the bride, groom, and wedding party of up to eight people.",
+      "CeremonyVerse offers flat-fee India wardrobe and wedding-favor sourcing for US and Canadian families with zero percentage markup on garments. Groom Outfit Sourcing ($150) is one groom outfit and Bridal Lehenga Sourcing ($200) is one lehenga with free jewelry recommendations; Guided Sourcing ($799) is bride, groom, parents, and two siblings and Full Bridal Concierge ($2,499) is bride, groom, bridal party, and family for three events, each with written brief, live video shopping, measurement coordination, written approvals, pre-shipping review, and US/Canada shipping and customs tracking support.",
   },
   {
     id: "jain-catering",
@@ -82,7 +82,7 @@ export const GUIDED_ASSISTANT_OVERVIEW =
   "Here is how CeremonyVerse can help right away:\n\n" +
   "1. Mexico, Jamaica & Punta Cana Planning: Multi-day Gujarati and Hindu destination wedding planning starting at $4,000 (Event Coordination), $5,500 (Partial Planning), and $8,000 (Full Planning & Design).\n" +
   "2. $300 Feasibility & Action Plan: A 60-minute working session and written action brief reviewing up to two resort proposals, hidden fees, and your guest budget—pay securely after written scope approval. The full fee is credited toward an eligible planning agreement signed within 30 days after plan delivery; non-refundable once work begins.\n" +
-  "3. $799 Guided India Sourcing: Flat-fee bridal, groom, wedding-party outfit, and favor sourcing from India ($799 Guided Sourcing; $2,499 Full Bridal Concierge for up to 8 people) with no percentage commission.\n" +
+  "3. India Sourcing: Flat-fee bridal, groom, wedding-party outfit, and favor sourcing from India ($150 Groom Outfit Sourcing; $200 Bridal Lehenga Sourcing; $799 Guided Sourcing; $2,499 Full Bridal Concierge) with no percentage commission.\n" +
   "4. Jain, Satvik & Gujarati Catering: Written verification of in-house South Asian kitchens, approved outside Indian caterers, or outside-chef access, plus Jain/satvik cookware terms before you sign.\n\n" +
   `Tap any topic below, book a free 30-minute call on Google Calendar (${GOOGLE_CALENDAR_BOOKING_URL}), WhatsApp Mini at ${MINI_WHATSAPP_DISPLAY}, or view full pricing at ${PRICING_PATH}.`;
 

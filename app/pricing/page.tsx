@@ -31,11 +31,48 @@ export const metadata = buildMetadata({
 
 const tiers = [
   {
+    name: "Groom Outfit Sourcing",
+    price: "$150",
+    numericPrice: 150,
+    bestFor: "Best for: one groom outfit",
+    description: "One groom outfit. Outfit cost, stitching, and shipping are the client's responsibility.",
+    includes: [
+      "Written style brief for one groom outfit",
+      "Live video shopping session",
+      "Measurement coordination and written approval",
+      "Available pre-shipping review against approved reference",
+      "U.S. or Canada shipping-document and tracking support",
+      "Clear next steps for stitching and delivery",
+    ],
+    excludes: ["Outfit cost, stitching, and shipping", "Products, carrier charges, insurance, duties, taxes, brokerage, or alterations beyond the service scope"],
+    href: "/contact/?service=groom-outfit-sourcing",
+    cta: "Contact to Book — $150",
+  },
+  {
+    name: "Bridal Lehenga Sourcing",
+    price: "$200",
+    numericPrice: 200,
+    bestFor: "Best for: one bridal lehenga",
+    description: "One bridal lehenga shopping, with free jewelry recommendations included. Lehenga cost, stitching, and shipping are the client's responsibility.",
+    includes: [
+      "Written style, ceremony, and budget brief",
+      "Live video shopping sessions",
+      "Selection and measurement coordination",
+      "Free jewelry recommendations",
+      "Written approvals and order follow-up",
+      "U.S. or Canada shipping-document and tracking support",
+    ],
+    excludes: ["Lehenga cost, stitching, and shipping", "Products, carrier charges, insurance, duties, taxes, brokerage, or alterations beyond the service scope"],
+    href: "https://buy.stripe.com/6oUeVcguu7yj27H6dPeUU06",
+    cta: "Get Bridal Lehenga Sourcing — $200",
+    external: true,
+  },
+  {
     name: "Guided Sourcing",
     price: "$799",
     numericPrice: 799,
-    bestFor: "Best for: one to several important outfits",
-    description: "You want live help reviewing options and managing the high-risk steps of a remote order.",
+    bestFor: "Best for: bride, groom, parents, and two siblings",
+    description: "Bride, groom, parents, and two siblings.",
     includes: [
       "Written style, ceremony, and budget brief",
       "Two to four live video shopping sessions",
@@ -51,12 +88,12 @@ const tiers = [
     name: "Full Bridal Concierge",
     price: "$2,499",
     numericPrice: 2499,
-    bestFor: "Best for: couple plus wedding party",
-    description: "You want one organized shopping process for the bride, groom, and party of up to eight people.",
+    bestFor: "Best for: bride, groom, bridal party, and family for three events",
+    description: "Bride, groom, bridal party, and family for three events.",
     includes: [
       "Everything in Guided Sourcing",
       "Bride and groom wardrobe coordination",
-      "Wedding-party coordination up to eight people",
+      "Bridal party and family coordination for three events",
       "Centralized measurements and approvals",
       "Consolidated U.S. or Canada order and delivery support",
       "One primary CeremonyVerse contact",
@@ -97,7 +134,7 @@ const faqItems = [
   {
     question: "Does CeremonyVerse charge a percentage of the outfit price?",
     answer:
-      "No. The two standard sourcing tiers use the USD flat service fees shown on this page for U.S. and Canadian clients. Product costs, shipping, insurance, customs charges, taxes, brokerage, and alterations are separately itemized before approval.",
+      "No. The four standard sourcing tiers use the USD flat service fees shown on this page for U.S. and Canadian clients — $150 Groom Outfit Sourcing, $200 Bridal Lehenga Sourcing, $799 Guided Sourcing, and $2,499 Full Bridal Concierge. Product costs, shipping, insurance, customs charges, taxes, brokerage, and alterations are separately itemized before approval.",
   },
   {
     question: "Do the same sourcing plans apply in Canada?",
@@ -119,7 +156,7 @@ const faqItems = [
     answer: destinationFeasibilityCredit,
   },
   {
-    question: "What happens if my party is larger than eight people?",
+    question: "What happens if you need more than the listed tiers cover?",
     answer:
       "We prepare a custom written scope based on the number of people, ceremonies, items, and timeline. You can review it before deciding whether to proceed.",
   },
@@ -220,7 +257,7 @@ export default function PricingPage() {
             Destination Wedding Packages &amp; Pricing
           </h1>
           <p className="mx-auto max-w-3xl text-lg leading-8 text-white/80">
-            Planning starts at $4,000 USD and India sourcing starts at $799 USD. India sourcing uses flat service fees instead of a percentage of the outfit price. Destination
+            Planning starts at $4,000 USD and India sourcing starts at $150 USD. India sourcing uses flat service fees instead of a percentage of the outfit price. Destination
             planning uses published starting fees and a wedding-specific written scope. Products, resorts, venues, vendors, travel, shipping, and customs
             are itemized outside the applicable CeremonyVerse service fee unless the proposal says otherwise.
           </p>
@@ -403,15 +440,28 @@ export default function PricingPage() {
                 <div className="mb-4 rounded-xl border border-[#e6dfd5] bg-[#faf8f5] p-4">
                   <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#7a6841]">Who this is for</p>
                   <p className="mt-1 text-sm leading-6 text-[#4d403a]">
-                    {tier.name === "Guided Sourcing" ? "Choose $799 if you need help sourcing a few important outfits from India and want live video review, measurements, and written approvals." : "Choose $2,499 if you need coordinated outfit sourcing for the couple and wedding party of up to eight people with one organized process."}
+                    {tier.name === "Groom Outfit Sourcing" ? "Choose $150 for one groom outfit when outfit cost, stitching, and shipping will be handled separately."
+                      : tier.name === "Bridal Lehenga Sourcing" ? "Choose $200 for one bridal lehenga with free jewelry recommendations; lehenga cost, stitching, and shipping are separate."
+                      : tier.name === "Guided Sourcing" ? "Choose $799 for bride, groom, parents, and two siblings with live video review, measurements, and written approvals."
+                      : "Choose $2,499 for bride, groom, bridal party, and family for three events with one organized process."}
                   </p>
                 </div>
-                <Link
-                  href={tier.name === "Guided Sourcing" ? buildCheckoutHref("f799", "pricing-guided-sourcing") : buildCheckoutHref("f2499", "pricing-full-bridal-concierge")}
-                  className="inline-flex items-center justify-center rounded-full bg-[#7a6841] px-6 py-3.5 text-sm font-semibold text-white"
-                >
-                  {tier.name === "Guided Sourcing" ? "Get Guided India Sourcing — $799" : "Get Full Bridal Concierge — $2,499"}
-                </Link>
+                {(() => {
+                  const href =
+                    (tier as { href?: string }).href ??
+                    (tier.name === "Guided Sourcing" ? buildCheckoutHref("f799" as any, "pricing-guided-sourcing") : tier.name === "Full Bridal Concierge" ? buildCheckoutHref("f2499" as any, "pricing-full-bridal-concierge") : tier.name === "Bridal Lehenga Sourcing" ? "https://buy.stripe.com/6oUeVcguu7yj27H6dPeUU06" : "/contact/?service=groom-outfit-sourcing");
+                  const label = (tier as { cta?: string }).cta ?? (tier.name === "Guided Sourcing" ? "Get Guided India Sourcing — $799" : tier.name === "Full Bridal Concierge" ? "Get Full Bridal Concierge — $2,499" : tier.name === "Bridal Lehenga Sourcing" ? "Get Bridal Lehenga Sourcing — $200" : "Contact to Book — $150");
+                  const isExternal = (tier as { external?: boolean }).external || href.startsWith("https://");
+                  return isExternal ? (
+                    <a href={href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center rounded-full bg-[#7a6841] px-6 py-3.5 text-sm font-semibold text-white">
+                      {label}
+                    </a>
+                  ) : (
+                    <Link href={href} className="inline-flex items-center justify-center rounded-full bg-[#7a6841] px-6 py-3.5 text-sm font-semibold text-white">
+                      {label}
+                    </Link>
+                  );
+                })()}
                 <p className="mt-3 text-center text-xs leading-5 text-[#6a5b52]">Replies within 24 hours · Secure Stripe checkout</p>
               </article>
             ))}
@@ -438,7 +488,7 @@ export default function PricingPage() {
             </article>
             <article className="rounded-2xl border border-[#d9cfbf] bg-white p-6">
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#7a6841]">After $799 Guided</p>
-              <h3 className="mt-2 font-semibold">Documented sourcing for a few outfits</h3>
+              <h3 className="mt-2 font-semibold">Bride, groom, parents, and two siblings</h3>
               <ul className="mt-3 space-y-2 text-sm leading-6 text-[#4d403a]">
                 <li>• Written brief + 2–4 live video sessions</li>
                 <li>• Measurements and written approvals on file</li>
@@ -448,7 +498,7 @@ export default function PricingPage() {
             </article>
             <article className="rounded-2xl border border-[#d9cfbf] bg-white p-6">
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#7a6841]">After $2,499 Concierge</p>
-              <h3 className="mt-2 font-semibold">Coordinated party of up to eight</h3>
+              <h3 className="mt-2 font-semibold">Bride, groom, bridal party, and family for three events</h3>
               <ul className="mt-3 space-y-2 text-sm leading-6 text-[#4d403a]">
                 <li>• Same evidence checkpoints, centralized for bride, groom &amp; party</li>
                 <li>• One CeremonyVerse contact for all measurements/approvals</li>
@@ -475,7 +525,7 @@ export default function PricingPage() {
             </article>
             <article className="rounded-2xl border border-[#e6dfd5] bg-[#faf8f5] p-6">
               <h3 className="font-semibold text-[#1f1f1f]">Zero hidden room-block markups</h3>
-              <p className="mt-2 text-sm leading-6 text-[#4d403a]">$300, $799, and $2,499 are flat service fees. Resort, travel, production, and vendor costs are itemized outside — no percentage commission or hidden room-block markup.</p>
+              <p className="mt-2 text-sm leading-6 text-[#4d403a]">$150, $200, $799, and $2,499 are flat service fees. Resort, travel, production, and vendor costs are itemized outside — no percentage commission or hidden room-block markup.</p>
             </article>
             <article className="rounded-2xl border border-[#e6dfd5] bg-[#faf8f5] p-6">
               <h3 className="font-semibold text-[#1f1f1f]">Line-item resort audits first</h3>
@@ -545,7 +595,7 @@ export default function PricingPage() {
                   <tr className="bg-white">
                     <th className="p-4 font-semibold text-[#1f1f1f]">Custom India outfit sourcing &amp; US shipping</th>
                     <td className="p-4 text-center text-[#4d403a]">Not included</td>
-                    <td className="p-4 text-center font-medium text-[#1f1f1f] bg-[#f4eee4]">Included via $799 Guided Sourcing or $2,499 Full Bridal Concierge</td>
+                    <td className="p-4 text-center font-medium text-[#1f1f1f] bg-[#f4eee4]">Included via $150 Groom Outfit Sourcing, $200 Bridal Lehenga Sourcing, $799 Guided Sourcing, or $2,499 Full Bridal Concierge</td>
                   </tr>
                   <tr className="bg-[#faf8f5]">
                     <th className="p-4 font-semibold text-[#1f1f1f]">On-site Mexico partner execution</th>

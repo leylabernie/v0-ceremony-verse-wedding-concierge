@@ -33,7 +33,7 @@ function siteOrigin(request: NextRequest) {
   return trustedHost ? requestUrl.origin : "https://www.ceremonyverse.com"
 }
 
-function checkoutFields(offerId: "f300" | "f799" | "f2499"): Stripe.Checkout.SessionCreateParams.CustomField[] {
+function checkoutFields(offerId: "f300" | "f150" | "f200" | "f799" | "f2499"): Stripe.Checkout.SessionCreateParams.CustomField[] {
   if (offerId === "f300") {
     return [
       { key: "wedding_date", label: { type: "custom", custom: "Wedding date or timeframe" }, type: "text", optional: false },
@@ -110,9 +110,13 @@ export async function GET(request: NextRequest) {
         message:
           offerId === "f300"
             ? "By paying, you accept the written Feasibility & Action Plan scope. The $300 fee is credited toward an eligible CeremonyVerse planning fee if you sign within 30 days after delivery; it is non-refundable once work begins."
-            : offerId === "f2499"
-              ? "By paying, you accept the Full Bridal Concierge scope. Garments, shipping, customs, taxes, brokerage, and alterations are separate unless agreed in writing."
-              : "By paying, you accept the Guided India Sourcing scope. Garments, shipping, customs, taxes, brokerage, and alterations are separate unless agreed in writing.",
+            : offerId === "f150"
+              ? "By paying, you accept the Groom Outfit Sourcing scope. Outfit cost, stitching, and shipping are the client's responsibility. Garments, shipping, customs, taxes, brokerage, and alterations are separate unless agreed in writing."
+              : offerId === "f200"
+                ? "By paying, you accept the Bridal Lehenga Sourcing scope. One bridal lehenga shopping, with free jewelry recommendations included. Lehenga cost, stitching, and shipping are the client's responsibility. Garments, shipping, customs, taxes, brokerage, and alterations are separate unless agreed in writing."
+                : offerId === "f2499"
+                  ? "By paying, you accept the Full Bridal Concierge scope. Bride, groom, bridal party, and family for three events. Garments, shipping, customs, taxes, brokerage, and alterations are separate unless agreed in writing."
+                  : "By paying, you accept the Guided India Sourcing scope. Bride, groom, parents, and two siblings. Garments, shipping, customs, taxes, brokerage, and alterations are separate unless agreed in writing.",
       },
       after_submit: {
         message: "Payment received. This confirms your checkout. Mini will follow up about the details submitted."
