@@ -58,7 +58,7 @@ export function Navigation() {
   return (
     <header className="cv-site-header fixed left-0 right-0 z-50 bg-muted-rose/95 backdrop-blur-md border-b-2 border-brushed-gold">
       <nav className="mx-auto w-full max-w-[1600px] px-4 lg:px-6" aria-label="Main navigation">
-        <div className="cv-navigation-row flex items-center justify-between gap-3">
+        <div className="cv-navigation-row flex items-center justify-between gap-4">
           {/* Logo - Far Left with Two-Tone Styling */}
           <div className="flex-shrink-0">
             <Link
@@ -66,18 +66,18 @@ export function Navigation() {
               className="flex flex-col items-start group"
               onClick={handleLinkClick}
             >
-              <span className="text-lg lg:text-xl xl:text-2xl uppercase tracking-[0.14em] xl:tracking-[0.18em] font-semibold text-[#1f1f1f] shrink-0">
+              <span className="text-lg lg:text-xl min-[1440px]:text-2xl uppercase tracking-[0.14em] min-[1440px]:tracking-[0.18em] font-semibold text-[#1f1f1f] shrink-0">
                 CEREMONY<span className="font-light text-[#7a6841]">VERSE</span>
               </span>
-              <span className="hidden xl:block text-[9px] uppercase tracking-[0.14em] text-[#5e4a40] mt-0.5">
+              <span className="hidden min-[1440px]:block text-[9px] uppercase tracking-[0.14em] text-[#5e4a40] mt-0.5">
                 Destination Planning · India Shopping
               </span>
             </Link>
           </div>
 
           {/* Desktop Navigation - Center, vertically aligned */}
-          <div className="hidden lg:flex min-w-0 flex-1 items-center justify-center px-1 xl:px-3">
-            <div className="flex items-center gap-1 xl:gap-2">
+          <div className="hidden lg:flex min-w-0 flex-1 items-center justify-center px-1 min-[1440px]:px-3">
+            <div className="flex items-center gap-0.5 min-[1440px]:gap-2">
               {navItems.map((item) =>
                 item.hasDestinationsMenu ? (
                   <div
@@ -89,7 +89,7 @@ export function Navigation() {
                     <Link
                       href={item.href}
                       className={cn(
-                        "inline-flex items-center gap-1 whitespace-nowrap px-1.5 xl:px-2.5 py-2 text-xs xl:text-sm font-medium transition-all duration-200",
+                        "inline-flex items-center gap-1 whitespace-nowrap px-1.5 min-[1440px]:px-2.5 py-2 text-xs min-[1440px]:text-sm font-medium transition-all duration-200",
                         isActive(item.href)
                           ? "text-brushed-gold"
                           : "text-midnight-navy hover:text-brushed-gold"
@@ -120,7 +120,7 @@ export function Navigation() {
                     key={item.label}
                     href={item.href}
                     className={cn(
-                      "whitespace-nowrap px-1.5 xl:px-2.5 py-2 text-xs xl:text-sm font-medium transition-all duration-200",
+                      "whitespace-nowrap px-1.5 min-[1440px]:px-2.5 py-2 text-xs min-[1440px]:text-sm font-medium transition-all duration-200",
                       isActive(item.href)
                         ? "text-brushed-gold"
                         : "text-midnight-navy hover:text-brushed-gold"
@@ -135,7 +135,7 @@ export function Navigation() {
           </div>
 
           {/* CTA Buttons - Far Right */}
-          <div className="hidden lg:inline-flex shrink-0 items-center gap-2 xl:gap-3">
+          <div className="hidden lg:inline-flex shrink-0 items-center gap-2 min-[1440px]:gap-3">
             <a
               href="https://wa.me/12153419990?text=Hello%20CeremonyVerse!%20I%20found%20your%20website%20and%20want%20to%20learn%20more."
               target="_blank"
@@ -152,11 +152,11 @@ export function Navigation() {
             </a>
             <Link
               href="/schedule/?from=site-navigation"
-              className="hidden lg:inline-flex shrink-0 whitespace-nowrap px-3 xl:px-5 py-2 xl:py-2.5 bg-transparent text-midnight-navy border border-midnight-navy font-bold text-xs xl:text-sm rounded-full
+              className="hidden lg:inline-flex shrink-0 whitespace-nowrap px-3 min-[1440px]:px-5 py-2 min-[1440px]:py-2.5 bg-transparent text-midnight-navy border border-midnight-navy font-bold text-xs min-[1440px]:text-sm rounded-full
                 transition-all duration-300
                 hover:bg-brushed-gold hover:border-brushed-gold hover:text-white hover:shadow-[0_4px_20px_rgba(197,160,89,0.3)]"
             >
-              <span className="hidden xl:inline">Book a Free Consultation</span><span className="xl:hidden">Book Consultation</span>
+              <span className="hidden min-[1440px]:inline">Book a Free Consultation</span><span className="min-[1440px]:hidden">Book Consultation</span>
             </Link>
           </div>
 
