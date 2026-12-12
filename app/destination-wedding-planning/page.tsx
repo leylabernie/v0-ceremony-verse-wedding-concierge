@@ -4,7 +4,7 @@ import { PlanningPackageSummary } from "@/components/planning-package-summary"
 
 export const metadata = buildMetadata({
   path: "/destination-wedding-planning/",
-  title: "Gujarati & Hindu Destination Wedding Planning",
+  title: "Indian Destination Wedding Planner | Mexico & Caribbean",
   description: "Plan a multi-day Indian wedding in Mexico, Jamaica, or Punta Cana with Mini Patel: cultural requirements, event flow, room-block review, and optional India outfit sourcing.",
 })
 
@@ -27,7 +27,7 @@ export default function DestinationWeddingPlanningPage() {
       })} />
       <section className="mx-auto max-w-6xl px-6 py-16 sm:py-24">
         <p className="text-sm uppercase tracking-widest text-[#7a6841]">For NRI families across the USA &amp; Canada</p>
-        <h1 className="mt-5 max-w-4xl font-serif text-4xl sm:text-6xl">Your traditions. One coordinated destination wedding.</h1>
+        <h1 className="mt-5 max-w-4xl font-serif text-4xl sm:text-6xl">Indian Destination Wedding Planner for Mexico & the Caribbean</h1>
         <p className="mt-6 max-w-3xl text-lg leading-8">Work directly with Mini on a Gujarati or Hindu celebration in Mexico, Jamaica, or Punta Cana. Begin with the guest experience, cultural requirements, and complete budget—not just a resort photograph.</p>
         <Link href="/schedule/?from=planning-hub" className="mt-8 inline-flex rounded-full bg-[#7a6841] px-7 py-4 font-semibold text-white">Book a free 30-minute consultation</Link>
       </section>
