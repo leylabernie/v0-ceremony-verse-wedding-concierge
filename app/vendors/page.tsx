@@ -126,6 +126,24 @@ export default function VendorsPage() {
         </div>
       </section>
 
+      <section className="px-6 py-16 sm:py-20">
+        <div className="mx-auto max-w-7xl">
+          <h2 className="mb-12 text-center font-serif text-3xl font-semibold sm:text-4xl">Preferred vendors</h2>
+          <div className="grid gap-6 md:grid-cols-2">
+            <article className="flex flex-col rounded-2xl border border-[#e6dfd5] bg-white p-8 transition-shadow hover:shadow-lg sm:p-10">
+              <h3 className="mb-3 font-serif text-2xl font-semibold leading-snug">XHD International DJs</h3>
+              <p className="mb-6 flex-1 leading-7 text-[#4d403a]">South Asian &amp; International Destination Wedding DJ/MC Services</p>
+              <a href="https://www.xtrahotdjs.com" target="_blank" rel="noopener noreferrer" className="font-semibold text-[#7a6841] underline underline-offset-4">https://www.xtrahotdjs.com</a>
+            </article>
+            <article className="flex flex-col rounded-2xl border border-[#e6dfd5] bg-white p-8 transition-shadow hover:shadow-lg sm:p-10">
+              <h3 className="mb-3 font-serif text-2xl font-semibold leading-snug">DJ Ameet</h3>
+              <p className="mb-6 flex-1 leading-7 text-[#4d403a]">Indian &amp; South Asian Destination Wedding DJ/MC, Atlanta, travels for Mexico &amp; Caribbean weddings</p>
+              <a href="https://www.djameet.com/destination-weddings" target="_blank" rel="noopener noreferrer" className="font-semibold text-[#7a6841] underline underline-offset-4">https://www.djameet.com/destination-weddings</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
       <section className="bg-white px-6 py-16 sm:py-20">
         <div className="mx-auto max-w-3xl">
           <h2 className="mb-8 text-center font-serif text-3xl font-semibold sm:text-4xl">Cross-promotion and referrals</h2>
