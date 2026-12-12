@@ -237,7 +237,7 @@ export default function BlogPost() {
             </ol>
           </div>
 
-          <div className="mt-12 rounded-2xl bg-[#1f1f1f] p-8 text-center text-white">
+          <p>For end-to-end support across resort selection, catering contracts, and multi-event logistics, work with an <Link href="/indian-destination-wedding-planner-mexico/" className="font-semibold text-[#7a6841] underline">Indian destination wedding planner in Mexico</Link>, review our <Link href="/indian-destination-wedding-cost/" className="font-semibold text-[#7a6841] underline">Indian destination wedding cost breakdown</Link>, and model your catering and event numbers in our <Link href="/planning-tools/budget-tracker/" className="font-semibold text-[#7a6841] underline">Indian wedding budget calculator</Link>.</p> <div className="mt-12 rounded-2xl bg-[#1f1f1f] p-8 text-center text-white">
             <h2 className="font-serif text-3xl font-semibold">Wondering which resort can genuinely execute your menu?</h2>
             <p className="mt-4 leading-7 text-[#e8dfd2]">
               Start with a free 30-minute consultation. If you want a written feasibility decision before full
