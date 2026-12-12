@@ -1,3 +1,5 @@
+export const revalidate = 0;
+
 import Link from "next/link";
 import { buildBreadcrumb, buildFaqSchema, buildMetadata, JsonLd } from "@/lib/seo";
 
