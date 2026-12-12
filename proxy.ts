@@ -36,6 +36,7 @@ export const LEGACY_MAP: Record<string, string> = {
   "/ceremonyverse-intake-questionnaire.pdf": "/consultation-questionnaire/",
   "/ceremonyverse-service-agreement.pdf": "/terms/",
   "/consultation": "/schedule/",
+  "/costs": "/indian-destination-wedding-cost/",
   "/downloads/ceremonyverse-family-coordination-tracker.csv": "/planning-tools/family-responsibility-map/",
   "/downloads/ceremonyverse-family-responsibility-map.csv": "/planning-tools/family-responsibility-map/",
   "/family": "/bridesmaid-and-family-outfits-from-india/",
