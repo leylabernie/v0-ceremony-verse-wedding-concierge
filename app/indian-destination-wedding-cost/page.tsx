@@ -39,7 +39,7 @@ const faqItems = [
   {
     question: "What is the average cost of an Indian destination wedding in Mexico?",
     answer:
-      "An average is rarely decision-safe because guest count, rooms, events, hours, resort tier, food, production, décor, vendors, travel, planning, taxes, and family-paid expenses vary sharply. Build a complete wedding-specific total from current written quotes instead of treating a headline package as the budget.",
+      "A typical 3-day celebration for 150–200 guests ranges from $50,000 – $85,000 USD (excluding individual guest rooms and flights). However, an average is rarely decision-safe because resort tier, event hours, décor, and outside vendor fees vary sharply—and you must also account for typical 75%–80% room-block attrition clauses and outfit shipping rules (such as the US $800 threshold and 6%–18% tariffs, or Canada GST/HST plus up to 18% tariffs). Build a complete wedding-specific total from current written quotes instead of treating a headline package as the budget.",
   },
   {
     question: "Is the resort's South Asian wedding package the total cost?",
@@ -86,6 +86,36 @@ export default function IndianDestinationWeddingCostPage() {
         ["Guest cost", "What guests pay for rooms, travel, documents, and personal expenses."],
         ["Contract exposure", "Deposits, attrition, cancellation, releases, change orders, and currency risk."],
       ].map(([title, text]) => <article key={title} className="rounded-xl border border-[#e6dfd5] bg-[#faf8f5] p-6"><h2 className="font-serif text-3xl font-semibold">{title}</h2><p className="mt-3 text-sm leading-6 text-[#4d403a]">{text}</p></article>)}</div></section>
+
+      <section className="border-b border-[#e6dfd5] bg-[#faf8f5] px-6 py-20 sm:py-24">
+        <div className="mx-auto max-w-6xl">
+          <div className="mx-auto max-w-3xl text-center">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#7a6841]">2026 planning benchmark</p>
+            <h2 className="mt-3 font-serif text-4xl font-semibold sm:text-5xl">Typical 3-Day Wedding Budget (150–200 Guests)</h2>
+            <p className="mt-5 text-lg leading-8 text-[#4d403a]">Most 3-day Indian destination weddings for 150–200 guests fall between <strong className="font-semibold text-[#1f1f1f]">$50,000 – $85,000 USD</strong> for core event production, catering, and planning (excluding individual guest accommodations and flights).</p>
+          </div>
+          <div className="mt-12 overflow-hidden rounded-2xl border border-[#e6dfd5] bg-white">
+            <table className="w-full border-collapse text-left text-sm leading-6">
+              <thead className="bg-[#1f1f1f] text-white">
+                <tr>
+                  <th className="p-5">Category</th>
+                  <th className="p-5">Typical Range (USD)</th>
+                  <th className="p-5">What It Covers</th>
+                </tr>
+              </thead>
+              <tbody>
+                {[
+                  ["Resort Event Fees & Venues", "$12,000 – $22,000", "Multi-day venue rentals, basic setup, lighting, sound permits, and beach/ballroom fees"],
+                  ["South Asian Food & Catering", "$15,000 – $28,000", "Halal/Vegetarian/Jain buffet menus across 3 to 4 events"],
+                  ["Decor, Mandap & Production", "$14,000 – $25,000", "Mandap structure, floral arrangements, stage lighting, DJ/Dhol equipment, and guest seating"],
+                  ["Outside Vendor Passes", "$2,000 – $6,000", "Daily resort fees of $150–$1,000/vendor/day for non-resort photographers, hair/makeup, or priests"],
+                  ["CeremonyVerse Planning", "$4,000 – $8,000", "Fixed-fee family coordination, timeline management, and local operational handoffs"],
+                ].map(([category, range, details], index) => <tr key={category} className={`border-t border-[#e6dfd5] ${index % 2 === 0 ? "bg-[#faf8f5]" : "bg-white"}`}><th className="p-5 font-semibold">{category}</th><td className="p-5 font-semibold whitespace-nowrap text-[#7a6841]">{range}</td><td className="p-5 text-[#4d403a]">{details}</td></tr>)}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
 
       <section className="px-6 py-20 sm:py-24"><div className="mx-auto max-w-6xl"><div className="mx-auto max-w-3xl text-center"><p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#7a6841]">One budget, six groups</p><h2 className="mt-3 font-serif text-4xl font-semibold sm:text-5xl">Which cost categories belong in the total?</h2><p className="mt-5 text-lg leading-8 text-[#4d403a]">Enter current written numbers where you have them. Mark everything else estimated, excluded, or unanswered so it cannot quietly disappear from the decision.</p></div><div className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-3">{costGroups.map((group) => <article key={group.name} className="rounded-2xl border border-[#e6dfd5] bg-white p-8"><h3 className="font-serif text-3xl font-semibold">{group.name}</h3><ul className="mt-6 space-y-3 text-sm leading-6 text-[#4d403a]">{group.items.map((item) => <li key={item} className="flex gap-3"><span aria-hidden="true" className="text-[#7a6841]">✓</span><span>{item}</span></li>)}</ul></article>)}</div></div></section>
 
