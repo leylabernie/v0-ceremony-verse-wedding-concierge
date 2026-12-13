@@ -46,7 +46,7 @@ const tiers = [
     ],
     excludes: ["Outfit cost, stitching, and shipping", "Products, carrier charges, insurance, duties, taxes, brokerage, or alterations beyond the service scope"],
     href: "https://buy.stripe.com/28E4gydiiaKv7s10TveUU07",
-    cta: "Contact to Book — $150",
+    cta: "Order Groom Sourcing — $150",
     external: true,
   },
   {
@@ -341,7 +341,7 @@ export default function PricingPage() {
                   className="mt-6 inline-flex rounded-full bg-[#c5a059] px-6 py-3 text-sm font-semibold !text-[#1f1f1f]"
                 >
                   See the $300 Plan
-                </Link>
+                </Link> <span className="ml-4 inline-block text-xs font-medium !text-[#e8cf9d]">100% 30-day credit guarantee</span>
                 <p className="mt-3 text-xs leading-5 !text-white/60">Replies within 24 hours · What happens after you pay is listed on the $300 page</p>
               </div>
             </div>
@@ -451,7 +451,7 @@ export default function PricingPage() {
                   const href =
                     (tier as { href?: string }).href ??
                     (tier.name === "Guided Sourcing" ? buildCheckoutHref("f799" as any, "pricing-guided-sourcing") : tier.name === "Full Bridal Concierge" ? buildCheckoutHref("f2499" as any, "pricing-full-bridal-concierge") : tier.name === "Bridal Lehenga Sourcing" ? "https://buy.stripe.com/6oUeVcguu7yj27H6dPeUU06" : "https://buy.stripe.com/28E4gydiiaKv7s10TveUU07");
-                  const label = (tier as { cta?: string }).cta ?? (tier.name === "Guided Sourcing" ? "Get Guided India Sourcing — $799" : tier.name === "Full Bridal Concierge" ? "Get Full Bridal Concierge — $2,499" : tier.name === "Bridal Lehenga Sourcing" ? "Get Bridal Lehenga Sourcing — $200" : "Contact to Book — $150");
+                  const label = (tier as { cta?: string }).cta ?? (tier.name === "Guided Sourcing" ? "Get Guided India Sourcing — $799" : tier.name === "Full Bridal Concierge" ? "Get Full Bridal Concierge — $2,499" : tier.name === "Bridal Lehenga Sourcing" ? "Get Bridal Lehenga Sourcing — $200" : "Order Groom Sourcing — $150");
                   const isExternal = (tier as { external?: boolean }).external || href.startsWith("https://");
                   return isExternal ? (
                     <a href={href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center rounded-full bg-[#7a6841] px-6 py-3.5 text-sm font-semibold text-white">
