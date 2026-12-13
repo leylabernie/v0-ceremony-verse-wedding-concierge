@@ -43,7 +43,7 @@ export const widgetConfig: WidgetConfig = {
     budgetMin: 60000,
     monthsToWeddingMax: 8,
   },
-  excludedPaths: ["/privacy-policy", "/terms-of-service", "/terms"],
+  excludedPaths: ["/privacy-policy", "/terms-of-service", "/terms", "/schedule"],
 };
 
 /**
