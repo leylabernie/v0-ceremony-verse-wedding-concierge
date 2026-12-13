@@ -55,7 +55,7 @@ export function SchedulePage({ calendarEmbedUrl }: { calendarEmbedUrl?: string }
 
       {booking.mode === "embed" && booking.embedUrl ? (
         <section className="space-y-3">
-          <div className="rounded-2xl border border-[#e6dfd5] bg-white p-3">
+          <div className="mx-auto w-full max-w-[950px] overflow-hidden rounded-2xl border border-[#e6dfd5] bg-white p-3">
             <p className="px-2 py-2 text-xs leading-5 text-[#6a5b52]">
               Loading calendar… If it stays blank for more than a few seconds,{" "}
               <a href={booking.directUrl || booking.embedUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#7a6841] underline">open the full booking page</a>{" "}

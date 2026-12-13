@@ -179,6 +179,10 @@ export default function OutfitChecklistPage() {
             <Link href="/free-guides/" style={{ display: "inline-block", background: "#2f2f2f", color: "#7a6841", padding: "12px 28px", borderRadius: "999px", fontSize: "0.9rem", fontWeight: 600, textDecoration: "none", marginBottom: "1.2rem" }}>
               Open Free Planning Resources →
             </Link>
+<div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem", marginBottom: "1.2rem" }}>
+<Link href="/buy-indian-wedding-outfits-from-india/" style={{ display: "inline-block", background: "#7a6841", color: "#ffffff", padding: "12px 24px", borderRadius: "999px", fontSize: "0.9rem", fontWeight: 600, textDecoration: "none" }}>Explore India Outfit Sourcing →</Link>
+<Link href="/pricing/" style={{ display: "inline-block", border: "1px solid #7a6841", color: "#7a6841", padding: "12px 24px", borderRadius: "999px", fontSize: "0.9rem", fontWeight: 600, textDecoration: "none" }}>View Outfit Sourcing Pricing →</Link>
+</div>
             <p style={{ fontSize: "0.9rem", color: "#4d403a", marginTop: "0.8rem" }}>
               Overwhelmed by the outfit count? <Link href="/contact/" style={{ color: "#7a6841", fontWeight: 600 }}>Book a free 30-minute introductory consultation</Link> to discuss the wardrobe scope, timing, and which service tier may fit. A detailed private plan begins only under the applicable written scope.
             </p>

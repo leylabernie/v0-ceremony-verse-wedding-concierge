@@ -6,7 +6,8 @@ import Link from "next/link";
  * repeating the full location-page inventory or a hidden keyword block.
  */
 const serviceLinks = [
-  { label: "Destination Wedding Planning", href: "/indian-destination-wedding-planner-mexico/" },
+  { label: "Destination Wedding Planning", href: "/destination-wedding-planning/" },
+  { label: "Mexico Wedding Planner", href: "/indian-destination-wedding-planner-mexico/" },
   { label: "India Wedding Shopping", href: "/buy-indian-wedding-outfits-from-india/" },
   { label: "Bridal Lehenga Guide", href: "/blog/how-to-buy-bridal-lehenga-from-india-usa/" },
   { label: "Groom Sherwani Guide", href: "/blog/how-to-buy-sherwani-from-india-usa/" },

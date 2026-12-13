@@ -294,8 +294,8 @@ export default function BuyFromIndiaPage() {
             <p className="mt-3 text-xs leading-5 text-[var(--cv-muted)]">Replies within 24 hours · bhamini@ceremonyverse.com · WhatsApp +1 (215) 341-9990</p>
           </div>
 
-          <div className="flex flex-col items-center gap-3.5">
-            <Link href="/contact/?service=india&from=sourcing-page" className="inline-flex items-center bg-[var(--cv-accent)] text-white px-8 py-3.5 rounded-full text-[17px] font-semibold no-underline">
+          <div className="flex flex-col items-center gap-3.5"><div className="flex flex-wrap items-center justify-center gap-3"><a href="https://buy.stripe.com/28E4gydiiaKv7s10TveUU07" target="_blank" rel="noopener noreferrer" className="inline-flex items-center bg-[var(--cv-accent)] text-white px-7 py-3.5 rounded-full font-semibold hover:opacity-90 transition">Order Groom Sourcing — $150</a><a href="https://buy.stripe.com/6oUeVcguu7yj27H6dPeUU06" target="_blank" rel="noopener noreferrer" className="inline-flex items-center bg-[var(--cv-accent)] text-white px-7 py-3.5 rounded-full font-semibold hover:opacity-90 transition">Get Bridal Lehenga Sourcing — $200</a></div>
+            <Link href="/schedule/?from=sourcing-page" className="inline-flex items-center border border-[var(--cv-border)] bg-white text-[var(--cv-ink)] px-8 py-3.5 rounded-full text-[17px] font-semibold no-underline">
               Request a Free 30-Minute Consultation
             </Link>
             <a href="https://wa.me/12153419990" className="text-[17px] text-[var(--cv-body)] no-underline">
