@@ -383,7 +383,9 @@ export default function PricingPage() {
         </div>
       </section>
 
-      <section id="india-sourcing" className="px-6 py-20 sm:py-28">
+      <section id="sourcing" className="scroll-mt-40 px-6 py-20 sm:py-28">
+        {/* Legacy anchor: keeps /pricing/#india-sourcing links (internal + external) working. */}
+        <span id="india-sourcing" aria-hidden="true" />
         <div className="mx-auto max-w-7xl">
           <div className="mx-auto mb-14 max-w-3xl text-center">
             <p className="mb-3 text-xs font-semibold uppercase tracking-[0.22em] text-[#7a6841]">
