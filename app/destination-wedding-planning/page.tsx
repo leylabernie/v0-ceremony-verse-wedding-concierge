@@ -28,6 +28,9 @@ export default function DestinationWeddingPlanningPage() {
       <section className="mx-auto max-w-6xl px-6 py-16 sm:py-24">
         <p className="text-sm uppercase tracking-widest text-[#7a6841]">For NRI families across the USA &amp; Canada</p>
         <h1 className="mt-5 max-w-4xl font-serif text-4xl sm:text-6xl">Indian Destination Wedding Planner for Mexico & the Caribbean</h1>
+<p className="mt-4 text-sm font-medium text-[#7a6841]">Updated December 2026</p>
+        <p className="mt-4 max-w-3xl text-base leading-7 text-[#1f1f1f]/90">CeremonyVerse provides transparent flat-fee planning for multi-day Indian and South Asian destination weddings across Mexico and the Caribbean. Start with a $300 Feasibility Plan—credited in full toward your planning fee within 30 days—to get a resort contract and attrition audit before you sign. We also protect vegetarian, Jain, and satvik catering requirements in writing with your resort or approved outside caterer.</p>
+        <p className="mt-3 max-w-3xl text-sm font-medium text-[#1f1f1f]/80"><strong>Who this is for:</strong> US and Canadian couples and parents planning Indian or South Asian destination weddings in Mexico and the Caribbean.</p>
         <p className="mt-6 max-w-3xl text-lg leading-8">Work directly with Mini on a Gujarati or Hindu celebration in Mexico, Jamaica, or Punta Cana. Begin with the guest experience, cultural requirements, and complete budget—not just a resort photograph.</p>
         <Link href="/schedule/?from=planning-hub" className="mt-8 inline-flex rounded-full bg-[#7a6841] px-7 py-4 font-semibold text-white">Book a free 30-minute consultation</Link>
       </section>
