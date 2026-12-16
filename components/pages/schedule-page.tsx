@@ -1,3 +1,4 @@
+import { ScheduleCalendarEmbed } from "@/components/schedule-calendar-embed";
 import { consultationBookingUrl, GOOGLE_CALENDAR_EMBED_URL, resolveConsultationBooking } from "@/lib/consultation-booking";
 
 export function SchedulePage({ calendarEmbedUrl }: { calendarEmbedUrl?: string } = {}) {
@@ -19,7 +20,7 @@ export function SchedulePage({ calendarEmbedUrl }: { calendarEmbedUrl?: string }
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#7a6841]">Consultation hours & timezone</p>
             <p className="mt-2 text-sm font-semibold text-[#1f1f1f]">Mon–Fri after 5:00 PM ET · Sat–Sun after 12:00 PM ET</p>
-            <p className="mt-1 text-sm leading-6 text-[#4d403a]">All times shown in Eastern Time. If you need a different time, email or WhatsApp — we’ll open a time that works for your family.</p>
+            <p className="mt-1 text-sm leading-6 text-[#4d403a]">Consultation hours are listed in Eastern Time; available times in the calendar display in your local timezone. If you need a different time, email or WhatsApp — we’ll open a time that works for your family.</p>
             <p className="mt-3 text-sm leading-6 text-[#4d403a]">
               <span className="font-semibold">Expected response:</span> within 24 hours at{" "}
               <a href="mailto:bhamini@ceremonyverse.com" className="font-semibold text-[#7a6841] underline">bhamini@ceremonyverse.com</a> and{" "}
@@ -55,25 +56,11 @@ export function SchedulePage({ calendarEmbedUrl }: { calendarEmbedUrl?: string }
 
       {booking.mode === "embed" && booking.embedUrl ? (
         <section className="space-y-3">
-          <div className="mx-auto w-full max-w-[950px] overflow-hidden rounded-2xl border border-[#e6dfd5] bg-white p-3">
-            <p className="px-2 py-2 text-xs leading-5 text-[#6a5b52]">
-              Loading calendar… If it stays blank for more than a few seconds,{" "}
-              <a href={booking.directUrl || booking.embedUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#7a6841] underline">open the full booking page</a>{" "}
-              instead — you’ll see the same times, faster.
-            </p>
-            <iframe
-              src={booking.embedUrl}
-              title="Schedule a free 30-minute consultation with Mini"
-              className="min-h-[760px] h-[720px] w-full rounded-xl border border-[#e6dfd5] bg-white md:min-h-[680px] sm:h-[800px]"
-              loading="eager"
-            />
-            <noscript>
-              <p className="p-4 text-sm leading-6 text-[#4d403a]">
-                JavaScript is disabled —{" "}
-                <a href={booking.directUrl || consultationBookingUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#7a6841] underline">open the booking calendar directly</a>.
-              </p>
-            </noscript>
-          </div>
+          <ScheduleCalendarEmbed
+            embedUrl={booking.embedUrl}
+            directUrl={booking.directUrl || booking.embedUrl}
+            fallbackUrl={consultationBookingUrl}
+          />
           <p className="text-sm leading-6 text-[#4d403a]">
             Still not seeing times?{" "}
             <a href={booking.directUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#7a6841] underline">
