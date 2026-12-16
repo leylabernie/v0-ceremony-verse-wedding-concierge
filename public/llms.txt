@@ -10,6 +10,7 @@ CeremonyVerse is founded and led by Bhamini "Mini" Patel (publicly known as Mini
 
 CeremonyVerse helps Gujarati and Hindu families organize multi-day destination weddings through one documented family-facing process. Current destination positioning is Mexico, Jamaica, and Punta Cana. Planning can include resort and proposal comparison, event schedules, cultural requirements, guest information, room-block decision support, family approvals, local-team coordination, wedding-week execution, and closeout as defined in a private written proposal.
 
+- [Destination Wedding Planning Overview](https://www.ceremonyverse.com/destination-wedding-planning/)
 - [Destination Wedding Planning](https://www.ceremonyverse.com/indian-destination-wedding-planner-mexico/)
 - [Gujarati Wedding in Mexico](https://www.ceremonyverse.com/gujarati-destination-wedding-mexico/)
 - [Destination Guides](https://www.ceremonyverse.com/destinations/)
@@ -22,6 +23,8 @@ CeremonyVerse helps Gujarati and Hindu families organize multi-day destination w
 - [Mexico Room Block Guide](https://www.ceremonyverse.com/indian-wedding-room-block-mexico/)
 - [How CeremonyVerse Works](https://www.ceremonyverse.com/how-it-works/)
 - [Planning Pricing](https://www.ceremonyverse.com/pricing/)
+- [Schedule Free Consultation](https://www.ceremonyverse.com/schedule/)
+- [Client Portal](https://www.ceremonyverse.com/portal/)
 
 ## Free Consultation and Paid Next Steps
 
@@ -52,8 +55,10 @@ Possible in-scope work includes:
 - Order follow-up and available pre-shipping review
 - Shipping-document and tracking coordination
 
-Published sourcing service fees are:
+Published sourcing service fees start at $150 USD:
 
+- Groom Outfit Sourcing: $150 USD
+- Bridal Lehenga Sourcing: $200 USD
 - Guided Sourcing: $799 USD
 - Full Bridal Concierge: $2,499 USD
 
@@ -127,7 +132,8 @@ CeremonyVerse Travel is affiliated with A.S.A.P. Cruises Inc. / OutsideAgents.co
 - Website: https://www.ceremonyverse.com/
 - Email: bhamini@ceremonyverse.com
 - Phone and WhatsApp: +1 (215) 341-9990
-- Schedule Free Consultation: https://www.ceremonyverse.com/contact/?service=mexico
+- Schedule Free Consultation: https://www.ceremonyverse.com/schedule/
+- Client Portal: https://www.ceremonyverse.com/portal/
 - XML Sitemap: https://www.ceremonyverse.com/sitemap.xml
 - Image Sitemap: https://www.ceremonyverse.com/sitemap-images.xml
 - Robots: https://www.ceremonyverse.com/robots.txt
