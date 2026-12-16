@@ -210,6 +210,9 @@ export default function MexicoDestinationGuidePage() {
           >
             Your Indian destination wedding planner in Mexico
           </h1>
+          <p className="mt-4 text-sm font-medium text-[#c5a059]">Updated December 2026</p>
+          <p className="mx-auto mt-4 max-w-3xl text-base leading-relaxed text-[#e8dfd2]">CeremonyVerse provides transparent flat-fee planning for multi-day Indian and South Asian destination weddings across Mexico and the Caribbean. Start with a $300 Feasibility Plan—credited in full toward your planning fee within 30 days—to get a resort contract and attrition audit before you sign. We also protect vegetarian, Jain, and satvik catering requirements in writing with your resort or approved outside caterer.</p>
+          <p className="mx-auto mt-3 max-w-3xl text-sm font-medium text-[#e8dfd2]/90"><strong>Who this is for:</strong> US and Canadian couples and parents planning Indian or South Asian destination weddings in Mexico and the Caribbean.</p>
           <p className="mx-auto mt-6 max-w-3xl text-lg leading-relaxed text-[#e8dfd2] md:text-xl">
             Plan your Cancun or Riviera Maya wedding with one central contact for your family. CeremonyVerse helps U.S. and Canadian Gujarati and Hindu families coordinate resort comparisons, guest information and celebrations—from Mehndi and Haldi to Sangeet, Baraat, Pheras and reception. Planning services start at $4,000.
           </p>
