@@ -314,6 +314,10 @@ export const FOUNDER_ENTITY: Record<string, unknown> = AUTHOR_PERSON
 // property so answer engines can map entity expertise to page clusters.
 export const ORGANIZATION_KNOWS_ABOUT: string[] = [
   "Gujarati destination weddings",
+  "Hindu destination weddings in Mexico",
+  "Jain and satvik resort catering confirmations",
+  "open-flame Havan permits at all-inclusive resorts",
+  "remote India wedding outfit sourcing and US customs",
   "Hindu destination weddings",
   "Indian destination weddings in Mexico",
   "Indian destination weddings in Jamaica",
@@ -605,7 +609,7 @@ export function buildLocalBusinessSchema(): object {
       "Punta Cana, Dominican Republic",
     ]),
     knowsAbout: ORGANIZATION_KNOWS_ABOUT,
-    priceRange: "$300 - $8,000+ USD",
+    priceRange: "$150 - $8,000+ USD",
     sameAs: [
       "https://wa.me/12153419990",
       "https://www.instagram.com/ceremonyverseweddings/",
@@ -617,6 +621,16 @@ export function buildLocalBusinessSchema(): object {
       "@type": "OfferCatalog",
       name: "Destination Planning and India Outfit Sourcing Services",
       itemListElement: [
+        {
+          "@type": "Offer",
+          priceCurrency: "USD",
+          price: "0.00",
+          itemOffered: {
+            "@type": "Service",
+            name: "Free 30-Minute Consultation",
+            url: `${SITE_URL}/schedule/`,
+          },
+        },
         {
           "@type": "Offer",
           url: `${SITE_URL}${destinationFeasibilityPlan.href}`,
