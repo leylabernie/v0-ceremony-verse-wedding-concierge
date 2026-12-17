@@ -242,7 +242,7 @@ export default function BuyFromIndiaPage() {
         <div className="max-w-6xl mx-auto">
           <h2 className="text-3xl font-semibold text-center mb-4">Five guides families review before ordering from India</h2>
           <p className="text-[var(--cv-muted)] text-center max-w-3xl mx-auto mb-10">
-            These answer the specific cost, customs, and style questions U.S. and Canadian NRI families ask before paying a vendor. before paying a vendor. Reading them first shortens the consultation and keeps your comparison anchored in written scope and documented approvals — the same evidence checkpoints described above.
+            These answer the specific cost, customs, and style questions U.S. and Canadian NRI families ask before paying a vendor. Reading them first shortens the consultation and keeps your comparison anchored in written scope and documented approvals — the same evidence checkpoints described above.
           </p>
           <div className="grid md:grid-cols-2 gap-6">
             <article className="bg-white border border-[var(--cv-border)] rounded-2xl p-6">
