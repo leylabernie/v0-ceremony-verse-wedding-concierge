@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { buildMetadata, buildServiceSchema, JsonLd } from "@/lib/seo"
+import { buildBreadcrumb, buildFaqSchema, buildMetadata, buildServiceSchema, JsonLd } from "@/lib/seo"
 import { PlanningPackageSummary } from "@/components/planning-package-summary"
 
 export const metadata = buildMetadata({
@@ -16,10 +16,10 @@ const destinations = [
   ["Punta Cana", "punta-cana"],
 ]
 
-export default function DestinationWeddingPlanningPage() {
+const faqItems = [{ question: "How much does CeremonyVerse charge for Indian destination wedding planning?", answer: "CeremonyVerse offers transparent flat-fee planning packages: Event Coordination & Management starts at $4,000+, Partial Planning & Coordination starts at $5,500+, and Full Planning & Design starts at $8,000+. You can also start with the optional $300 Destination Wedding Feasibility & Action Plan (credited in full toward your planning fee within 30 days) for a written resort contract and attrition review before signing." }, { question: "How does CeremonyVerse confirm Jain, satvik, and vegetarian catering at resorts?", answer: "We document vegetarian, satvik, and Jain dietary requirements separately and seek written confirmation from the resort or an approved outside caterer covering menus, dedicated preparation protocols, and outside-catering permissions before you commit to a venue." }, { question: "Are open-flame Havan ceremonies permitted at Mexico and Caribbean resorts?", answer: "Open-flame Havan permits vary by resort, venue location, and local fire regulations. CeremonyVerse verifies open-flame ceremony rules, outdoor or ventilated venue requirements, and any permit fees in writing with the resort before you sign." }, { question: "How is CeremonyVerse different from a free travel-only wedding agency?", answer: "Free travel-only agencies focus on room-block bookings compensated by resort commissions rather than multi-day Indian wedding operations. CeremonyVerse is a dedicated flat-fee planner representing your family's interests—coordinating cultural rituals, Mehndi, Haldi, Sangeet, Baraat, Vidhi, vendor timelines, and contract risk—while keeping guest travel separate through CeremonyVerse Travel." }]; const breadcrumbSchema = buildBreadcrumb([{ name: "Destination Wedding Planning", url: "/destination-wedding-planning/" }]); const faqSchema = buildFaqSchema(faqItems); export default function DestinationWeddingPlanningPage() {
   return (
     <main className="bg-[#faf8f5] text-[#1f1f1f]">
-      <JsonLd id="planning-service" data={buildServiceSchema({
+      <JsonLd id="schema-breadcrumb" data={breadcrumbSchema} /> <JsonLd id="schema-faq" data={faqSchema} /> <JsonLd id="planning-service" data={buildServiceSchema({
         name: "Gujarati & Hindu Destination Wedding Planning",
         description: "Family-facing planning for multi-day celebrations in Mexico, Jamaica, and Punta Cana. All services are subject to a private written scope.",
         url: "/destination-wedding-planning/",
