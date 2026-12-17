@@ -38,12 +38,27 @@ const sourcingFaqSchema = buildFaqSchema([
 ]);
 
 
+const sourcingHowToSchema = {
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  name: "How to Source Bridal Lehengas & Family Outfits From India Without Sizing or Customs Surprises",
+  totalTime: "P12W",
+  step: [
+    { "@type": "HowToStep", name: "Build the written garment brief", text: "Record each person, ceremony date, budget range, preferred colors, delivery country (USA or Canada), and responsibility for alterations, shipping, and duties." },
+    { "@type": "HowToStep", name: "Capture 12+ measurements with seam allowance", text: "Record bust, under-bust, waist, hips, shoulder, blouse length, neck depths, armhole, sleeve, height, and skirt/dupatta dimensions. Request 2–3 inches of in-seam allowance in writing." },
+    { "@type": "HowToStep", name: "Verify color and handwork on live video", text: "Review the actual garment or production-stage piece in natural light on live video before payment, documenting written remedy terms." },
+    { "@type": "HowToStep", name: "Itemize shipping and HTS customs estimates", text: "Separate garment price, tailoring, express courier, insurance, and expected HTS code duties (or Canadian GST/HST) before approving dispatch." },
+    { "@type": "HowToStep", name: "Plan a 12–16 week backward buffer", text: "Schedule backward from your first local fitting with 2–3 weeks for alterations and 1–2 weeks for customs variability." },
+  ],
+};
+
 export default function BuyFromIndiaPage() {
   return (
     <main className="bg-[var(--cv-bg)]">
       <JsonLd id="schema-service" data={serviceSchema} />
       <JsonLd id="schema-breadcrumb" data={breadcrumbSchema} />
       <JsonLd id="schema-faq" data={sourcingFaqSchema} />
+      <JsonLd id="schema-howto" data={sourcingHowToSchema} />
     
       <SeoNav />
 
@@ -57,6 +72,32 @@ export default function BuyFromIndiaPage() {
           <p className="text-[var(--cv-muted)] text-lg">
             For couples and families who want access to India-based options without managing every vendor, measurement, approval, shipment, and deadline alone.
           </p>
+        </div>
+      </section>
+
+      <section className="px-6 pb-10" aria-label="India sourcing packages">
+        <div className="mx-auto max-w-6xl">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              ["$150", "Groom Outfit Sourcing"],
+              ["$200", "Bridal Lehenga Sourcing", "+ Free Jewelry Recs"],
+              ["$799", "Guided Family Sourcing"],
+              ["$2,499", "Full Bridal Concierge"],
+            ].map(([price, title, detail]) => (
+              <Link key={price} href="/pricing/#sourcing" className="rounded-2xl border border-[var(--cv-border)] bg-white p-5 text-center shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+                <span className="block text-2xl font-semibold text-[var(--cv-accent)]">{price}</span>
+                <span className="mt-2 block text-sm font-semibold text-[var(--cv-ink)]">{title}</span>
+                {detail && <span className="mt-1 block text-xs text-[var(--cv-muted)]">{detail}</span>}
+              </Link>
+            ))}
+          </div>
+          <aside className="mt-5 flex flex-col gap-4 rounded-2xl border border-[var(--cv-border)] bg-white p-5 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h2 className="font-semibold text-[var(--cv-ink)]">Want to browse curated styles right now?</h2>
+              <p className="mt-1 text-sm leading-6 text-[var(--cv-muted)]">Not ready for custom India production? Browse ready-to-ship South Asian wedding looks and accessories at LuxeMia — our sister curated storefront.</p>
+            </div>
+            <a href="https://www.luxemia.shop?utm_source=ceremonyverse&utm_medium=sourcing_page&utm_campaign=outfit_bridge" target="_blank" rel="noopener noreferrer" className="inline-flex shrink-0 items-center justify-center rounded-full bg-[var(--cv-accent)] px-5 py-3 text-sm font-semibold text-white no-underline hover:opacity-90">Explore LuxeMia →</a>
+          </aside>
         </div>
       </section>
 
@@ -201,7 +242,7 @@ export default function BuyFromIndiaPage() {
         <div className="max-w-6xl mx-auto">
           <h2 className="text-3xl font-semibold text-center mb-4">Five guides families review before ordering from India</h2>
           <p className="text-[var(--cv-muted)] text-center max-w-3xl mx-auto mb-10">
-            These answer the specific cost, customs, and style questions California and other U.S. families ask before paying a vendor. Reading them first shortens the consultation and keeps your comparison anchored in written scope and documented approvals — the same evidence checkpoints described above.
+            These answer the specific cost, customs, and style questions U.S. and Canadian NRI families ask before paying a vendor. before paying a vendor. Reading them first shortens the consultation and keeps your comparison anchored in written scope and documented approvals — the same evidence checkpoints described above.
           </p>
           <div className="grid md:grid-cols-2 gap-6">
             <article className="bg-white border border-[var(--cv-border)] rounded-2xl p-6">
