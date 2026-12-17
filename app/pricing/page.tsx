@@ -129,6 +129,24 @@ const serviceSchema = buildServiceSchema({
   ],
 })
 
+const feasibilityServiceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: destinationFeasibilityPlan.name,
+  description: destinationFeasibilityPlan.description,
+  provider: {
+    "@type": "Organization",
+    name: "CeremonyVerse",
+  },
+  areaServed: ["US", "CA"],
+  offers: {
+    "@type": "Offer",
+    price: "300.00",
+    priceCurrency: "USD",
+    url: "/pricing/",
+  },
+}
+
 const breadcrumbSchema = buildBreadcrumb([{ name: "Pricing", url: "/pricing/" }])
 
 const faqItems = [
@@ -177,12 +195,12 @@ const protectsFaqItems = [
   {
     question: "Why do you charge a flat planning fee instead of being \"free\"?",
     answer:
-      "\"Free\" destination-wedding travel agencies aren&apos;t actually free—they&apos;re compensated solely through resort room-block commissions and preferred-vendor incentives, and most stop at hotel rooms and airport transfers. Charging a transparent flat fee (starting with our $300 Feasibility & Action Plan, 100% credited within 30 days) ensures we work for you, not the resort&apos;s highest commission tier, and covers the real cultural and ceremony planning big travel agencies don&apos;t handle.",
+      "\"Free\" destination-wedding travel agencies aren't actually free—they're compensated solely through resort room-block commissions and preferred-vendor incentives, and most stop at hotel rooms and airport transfers. Charging a transparent flat fee (starting with our $300 Feasibility & Action Plan, 100% credited within 30 days) ensures we work for you, not the resort's highest commission tier, and covers the real cultural and ceremony planning big travel agencies don't handle.",
   },
   {
     question: "Will my guests pay more for rooms in our block than if they booked online?",
     answer:
-      "No. We review group-block rates against public resort pricing and negotiate price-matching and attrition protections into your resort contract before you sign, so your guests aren&apos;t penalized or overcharged to subsidize your wedding.",
+      "No. We review group-block rates against public resort pricing and negotiate price-matching and attrition protections into your resort contract before you sign, so your guests aren't penalized or overcharged to subsidize your wedding.",
   },
   {
     question: "What happens if a guest books outside the room block?",
@@ -202,12 +220,12 @@ const protectsFaqItems = [
   {
     question: "How fast do you reply, and who manages guest airport transfers?",
     answer:
-      "We maintain a 24-hour reply guarantee—you communicate directly with Mini and our dedicated planning team, never a multi-day corporate ticket queue. For guest travel, we track flight manifests and arrival windows directly so guests aren&apos;t left stranded at the airport.",
+      "We maintain a 24-hour reply guarantee—you communicate directly with Mini and our dedicated planning team, never a multi-day corporate ticket queue. For guest travel, we track flight manifests and arrival windows directly so guests aren't left stranded at the airport.",
   },
   {
-    question: "What if we&apos;re just starting out and aren&apos;t ready for full planning?",
+    question: "What if we're just starting out and aren't ready for full planning?",
     answer:
-      "Start with our $300 Feasibility & Action Plan (100% credited toward full planning within 30 days) or schedule a free intro call. You&apos;ll get an honest, zero-pressure breakdown of whether Cancún/Riviera Maya fits your guest count and budget—with zero budget-shaming and zero obligation to book more.",
+      "Start with our $300 Feasibility & Action Plan (100% credited toward full planning within 30 days) or schedule a free intro call. You'll get an honest, zero-pressure breakdown of whether Cancún/Riviera Maya fits your guest count and budget—with zero budget-shaming and zero obligation to book more.",
   },
 ]
 
@@ -245,6 +263,7 @@ export default function PricingPage() {
   return (
     <main className="min-h-screen bg-[#faf8f5] text-[#1f1f1f]">
       <JsonLd id="schema-service" data={serviceSchema} />
+      <JsonLd id="schema-feasibility-service" data={feasibilityServiceSchema} />
       <JsonLd id="schema-breadcrumb" data={breadcrumbSchema} />
       <JsonLd id="schema-faq" data={faqSchema} />
       <SeoNav />

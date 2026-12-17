@@ -115,7 +115,7 @@ const faqs = [
   {
     question: "Can India wedding-outfit sourcing be added?",
     answer:
-      "Yes. India sourcing is an optional separate service—$150 Groom Outfit Sourcing, $200 Bridal Lehenga Sourcing, $799 Guided Sourcing, or $2,499 Full Bridal Concierge—for bridalwear, groomwear, wedding-party outfits, and approved accessories. Destination planning stands on its own, and any sourcing scope and outside product or shipping costs are shown separately in writing.",
+      "Yes. India sourcing is an optional separate service—$150 Groom Outfit Sourcing, $200 Bridal Lehenga Sourcing (+ free jewelry recommendations), $799 Guided Family Sourcing, or $2,499 Full Bridal Concierge (details at /pricing/#sourcing)—for bridalwear, groomwear, wedding-party outfits, and approved accessories. Destination planning stands on its own, and any sourcing scope and outside product or shipping costs are shown separately in writing.",
   },
   {
     question: "What can I expect when planning with CeremonyVerse?",
@@ -226,6 +226,11 @@ export function HomePage() {
                 See Pricing
               </Link>
             </div>
+            <div className="mt-4 grid gap-2 rounded-2xl border border-white/15 bg-black/35 p-3.5 text-xs leading-5 text-white/85 backdrop-blur-sm sm:grid-cols-3 sm:gap-4">
+              <p><span className="font-semibold text-[#e8cf9d]">3 Documented Mexico Family Weddings:</span> Hard Rock Cancún 2019 · Generations Riviera Maya 2023 · Royalton 2024</p>
+              <p><span className="font-semibold text-[#e8cf9d]">Registered Seller of Travel:</span> FL FST ST15578 · CA 2090937-50 · WA 603189022</p>
+              <p><span className="font-semibold text-[#e8cf9d]">Zero-Risk $300 Entry:</span> 100% credited toward planning within 30 days</p>
+            </div>
             <p className="mt-4 max-w-2xl text-sm leading-6 text-white/85 sm:text-base sm:leading-7">
               Mini planned three multi-day family destination weddings in Mexico — at Hard Rock Hotel Cancún, Generations Riviera Maya, and Royalton — with written satvik &amp; Jain catering confirmations. That founder experience informs every written question we ask your resort.
             </p>
@@ -258,10 +263,10 @@ export function HomePage() {
               <p className="mt-3 text-sm leading-6 text-[#4d403a]">Turn your guest count, budget, and up to two current proposals into a written $300 Feasibility &amp; Action Plan — credited to planning if you sign within 30 days.</p>
               <span className="mt-4 inline-block text-sm font-semibold text-[#7a6841] underline underline-offset-4">See the $300 plan →</span>
             </Link>
-            <Link href="/buy-indian-wedding-outfits-from-india/" className="rounded-2xl border border-[#e6dfd5] bg-[#faf8f5] p-6 transition hover:border-[#7a6841]">
+            <Link href="/pricing/#sourcing" className="rounded-2xl border border-[#e6dfd5] bg-[#faf8f5] p-6 transition hover:border-[#7a6841]">
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#7a6841]">Route 3</p>
               <h3 className="mt-2 font-serif text-xl font-semibold">We need India outfits</h3>
-              <p className="mt-3 text-sm leading-6 text-[#4d403a]">Documented sourcing for bridal, groom, and party outfits — $150 Groom Outfit, $200 Bridal Lehenga, $799 Guided (bride, groom, parents + two siblings), $2,499 Full Concierge (bride, groom, bridal party + family for three events).</p>
+              <p className="mt-3 text-sm leading-6 text-[#4d403a]">4-tier India sourcing starting at $150 — $150 Groom Outfit, $200 Bridal Lehenga + free jewelry recommendations, $799 Guided Family (bride, groom, parents + two siblings), and $2,499 Full Bridal Concierge (bride, groom, bridal party + family for three events).</p>
               <span className="mt-4 inline-block text-sm font-semibold text-[#7a6841] underline underline-offset-4">Explore India sourcing →</span>
             </Link>
           </div>
@@ -309,8 +314,8 @@ export function HomePage() {
       <section id="founding-families" className="bg-[#f4eee4] px-6 py-12"><div className="mx-auto max-w-6xl">
         <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#7a6841]">Plan directly with Mini</p>
         <h2 className="mt-3 font-serif text-3xl">Founding Families Program (5 Couples Only)</h2>
-        <p className="my-4">Your written agreement names who runs each event. Mini either leads on site or coordinates your family while the contracted local team runs the events.</p>
-        <Link href="/schedule/?from=founding-families" className="underline">Ask about availability and written planning fees</Link>
+        <p className="my-4">Founding Families get direct access to Mini, a written line-item resort audit, and locked founding-tier terms confirmed in a private written proposal—naming who runs each event on site and locally.</p>
+        <Link href="/schedule/" className="underline">Ask about availability and written planning fees</Link>
       </div></section>
       <section className="border-b border-[#e6dfd5] bg-[#f4eee4] px-6 py-16 sm:py-20">
         <div className="mx-auto max-w-6xl">
