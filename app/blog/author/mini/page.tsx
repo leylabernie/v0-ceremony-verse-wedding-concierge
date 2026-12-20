@@ -28,6 +28,13 @@ const breadcrumbSchema = buildBreadcrumb([
 // so the archive reads chronologically.
 const articles: { slug: string; path: string; title: string; description: string; date: string }[] = [
   {
+    slug: "cancun-indian-wedding-hidden-fees-av-decor-vendor-passes",
+    path: "/blog/cancun-indian-wedding-hidden-fees-av-decor-vendor-passes/",
+    title: "Cancún Indian Wedding Hidden Fees: AV, Decor, Vendor Passes & Curfews (2026) | CeremonyVerse",
+    description: "A practical Cancún Indian wedding cost checklist for AV and décor, outside-vendor passes, Jain/satvik catering, curfews, Haldi cleanup, room-block credits, and planning roles.",
+    date: "2026-12-19",
+  },
+  {
     slug: "honeymoon-after-destination-wedding-stay-or-switch-resorts",
     path: "/blog/honeymoon-after-destination-wedding-stay-or-switch-resorts/",
     title: "After the wedding, should you stay at the same resort for your honeymoon?",

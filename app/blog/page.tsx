@@ -217,6 +217,7 @@ const destinationPostSlugs = new Set([
   "indian-destination-wedding-puerto-vallarta",
   "indian-destination-wedding-mexico-complete-guide",
   "hidden-resort-fees-4-day-indian-wedding-cancun",
+  "cancun-indian-wedding-hidden-fees-av-decor-vendor-passes",
   "indian-wedding-catering-mexico-all-inclusive-resorts",
   "how-to-plan-gujarati-hindu-destination-wedding-mexico",
   "mexico-or-punta-cana-indian-destination-wedding",
