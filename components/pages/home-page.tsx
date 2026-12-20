@@ -232,7 +232,7 @@ export function HomePage() {
               <p><span className="font-semibold text-[#e8cf9d]">Zero-Risk $300 Entry:</span> 100% credited toward planning within 30 days</p>
             </div>
             <p className="mt-4 max-w-2xl text-sm leading-6 text-white/85 sm:text-base sm:leading-7">
-              Mini planned three multi-day family destination weddings in Mexico — at Hard Rock Hotel Cancún, Generations Riviera Maya, and Royalton — with written satvik &amp; Jain catering confirmations. That founder experience informs every written question we ask your resort.
+              Mini planned three multi-day family destination weddings in Mexico — at Hard Rock Hotel Cancún, Generations Riviera Maya, and Royalton — with written satvik &amp; Jain catering confirmations. That founder experience informs every written question we ask your resort, while a contracted local team runs the events on site under your written scope.
             </p>
             <p className="mt-3 text-xs leading-5 text-white/70">Replies within 24 hours · Consultation hours: Mon–Fri after 5pm ET, Sat–Sun after 12pm ET</p>
             <div className="mt-5 rounded-2xl border border-white/15 bg-black/30 p-4 backdrop-blur-sm sm:p-5">

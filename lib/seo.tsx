@@ -51,13 +51,13 @@ const SERP_TITLE_OVERRIDES: Record<string, string | { absolute: string }> = {
   "/destinations/los-cabos-indian-wedding/": "Indian Destination Weddings in Los Cabos",
   "/indian-destination-wedding-cost/": "Indian Destination Wedding Cost Breakdown",
   "/indian-destination-wedding-planner-mexico/": {
-    absolute: "Indian Destination Wedding Planner in Mexico | Gujarati & Hindu Weddings (2026)",
+    absolute: "Indian Destination Wedding Planner Mexico (2026)",
   },
   "/blog/indian-wedding-catering-mexico-all-inclusive-resorts/": {
-    absolute: "Indian Wedding Catering at Mexico All-Inclusive Resorts: Satvik, Jain & Outside Chef Fees",
+    absolute: "Mexico Indian Wedding Catering: Jain, Satvik & Fees",
   },
   "/resorts/hyatt-inclusive-collection-indian-wedding/": {
-    absolute: "Indian Weddings at Hyatt All-Inclusive Resorts (Dreams, Secrets, Ziva) | Costs & Rules",
+    absolute: "Hyatt All-Inclusive Indian Weddings: Costs & Rules",
   },
   "/resorts/moon-palace-cancun-indian-wedding/": "Moon Palace Cancún Indian Wedding Guide",
   "/blog/south-asian-destination-wedding-guide/": "South Asian Destination Wedding Room Blocks Guide",
