@@ -38,6 +38,12 @@ const posts = [
     date: "December 2026",
   },
   {
+    slug: "cancun-indian-wedding-hidden-fees-av-decor-vendor-passes",
+    title: "Cancún Indian Wedding Hidden Fees: AV, Decor, Vendor Passes & Curfews (2026)",
+    description: "Seven hidden-cost scenarios to check in a Cancún Indian wedding proposal: AV and décor, outside-vendor passes, Jain/satvik catering, curfews, Haldi cleanup, room-block credits, and planning scope.",
+    date: "December 2026",
+  },
+  {
     slug: "honeymoon-after-destination-wedding-stay-or-switch-resorts",
     title: "After the wedding, should you stay at the same resort for your honeymoon?",
     description: "Compare two written quotes for the nights after your destination wedding, including the room move, transfer and time you get together before your flight.",
