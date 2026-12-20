@@ -1,5 +1,5 @@
 import { ScheduleCalendarEmbed } from "@/components/schedule-calendar-embed";
-import { consultationBookingUrl, GOOGLE_CALENDAR_EMBED_URL, resolveConsultationBooking } from "@/lib/consultation-booking";
+import { GOOGLE_CALENDAR_BOOKING_URL, GOOGLE_CALENDAR_EMBED_URL, resolveConsultationBooking } from "@/lib/consultation-booking";
 
 export function SchedulePage({ calendarEmbedUrl }: { calendarEmbedUrl?: string } = {}) {
   const resolved = resolveConsultationBooking(calendarEmbedUrl ?? process.env);
@@ -61,12 +61,12 @@ export function SchedulePage({ calendarEmbedUrl }: { calendarEmbedUrl?: string }
           <ScheduleCalendarEmbed
             embedUrl={booking.embedUrl}
             directUrl={booking.directUrl || booking.embedUrl}
-            fallbackUrl={consultationBookingUrl}
+            fallbackUrl={GOOGLE_CALENDAR_BOOKING_URL}
           />
           <p className="text-xs leading-5 text-[#6a5b52]">
             Prefer a direct link?{" "}
             <a
-              href={booking.directUrl || booking.embedUrl || consultationBookingUrl}
+              href={GOOGLE_CALENDAR_BOOKING_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="font-semibold text-[#7a6841] underline"
@@ -78,7 +78,7 @@ export function SchedulePage({ calendarEmbedUrl }: { calendarEmbedUrl?: string }
       ) : (
         <section className="space-y-4 rounded-2xl border border-[#e6dfd5] bg-white p-6">
           <p className="leading-7 text-[#4d403a]">Choose your time and confirm your appointment on Google Calendar — instant confirmation, video link included.</p>
-          <a href={consultationBookingUrl} className="inline-flex items-center justify-center rounded-full bg-[#7a6841] px-7 py-3.5 font-semibold text-white hover:bg-[#6b5a36]">Choose a time on Google Calendar</a>
+          <a href={GOOGLE_CALENDAR_BOOKING_URL} className="inline-flex items-center justify-center rounded-full bg-[#7a6841] px-7 py-3.5 font-semibold text-white hover:bg-[#6b5a36]">Choose a time on Google Calendar</a>
           <p className="text-xs leading-5 text-[#6a5b52]">Replies within 24 hours if you prefer to email first.</p>
         </section>
       )}

@@ -97,8 +97,9 @@ test("the requested Mexico planner, catering, and Hyatt metadata match their app
     description: "Fallback description",
   })
   assert.deepEqual(planner.title, {
-    absolute: "Indian Destination Wedding Planner in Mexico | Gujarati & Hindu Weddings (2026)",
+    absolute: "Indian Destination Wedding Planner Mexico (2026)",
   })
+  assert.ok((planner.title as { absolute: string }).absolute.length <= 60)
   assert.equal(
     planner.description,
     "Flat-fee Gujarati & Hindu wedding planning in Cancún & Riviera Maya from $4,000. Resort audits, Jain catering & outfit sourcing. Free 30-min call.",
@@ -111,8 +112,9 @@ test("the requested Mexico planner, catering, and Hyatt metadata match their app
     description: "Fallback description",
   })
   assert.deepEqual(catering.title, {
-    absolute: "Indian Wedding Catering at Mexico All-Inclusive Resorts: Satvik, Jain & Outside Chef Fees",
+    absolute: "Mexico Indian Wedding Catering: Jain, Satvik & Fees",
   })
+  assert.ok((catering.title as { absolute: string }).absolute.length <= 60)
   assert.equal(
     catering.description,
     "Learn how Mexico all-inclusive resorts handle Indian, satvik & Jain wedding menus, outside-chef rules, fees, and what to confirm in writing first.",
@@ -125,8 +127,9 @@ test("the requested Mexico planner, catering, and Hyatt metadata match their app
     description: "Fallback description",
   })
   assert.deepEqual(hyatt.title, {
-    absolute: "Indian Weddings at Hyatt All-Inclusive Resorts (Dreams, Secrets, Ziva) | Costs & Rules",
+    absolute: "Hyatt All-Inclusive Indian Weddings: Costs & Rules",
   })
+  assert.ok((hyatt.title as { absolute: string }).absolute.length <= 60)
   assert.equal(
     hyatt.description,
     "Dreams, Secrets & Hyatt South Asian weddings: $12,295 Dulha & Dulhan package (79 guests), 75 room-night minimum, mandap, baraat & catering rules.",

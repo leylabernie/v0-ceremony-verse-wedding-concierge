@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BlogFeasibilityInvitation } from "@/components/blog-feasibility-invitation";
 import { SeoNav } from "@/components/seo-nav";
 import { buildBreadcrumb, buildMetadata, JsonLd } from "@/lib/seo";
 
@@ -209,6 +210,7 @@ export default function BlogPost() {
           <h2 className="pt-4 font-serif text-3xl font-semibold text-[#1f1f1f]">
             How to Choose Between Them for Your Family
           </h2>
+          <BlogFeasibilityInvitation />
           <p>
             If your priority is a lively, high-energy weekend where guests bounce easily between pool, nightlife, and
             packed Garba and Baraat programming with minimal airport transit, <strong>Hard Rock Hotel Cancún</strong>{" "}
@@ -230,25 +232,31 @@ export default function BlogPost() {
             to pressure-test your shortlist before signing a hotel contract.
           </p>
 
-          {/* Closing $300 Feasibility & Action Plan CTA */}
+          {/* Closing consultation CTA */}
           <div className="mt-12 rounded-2xl bg-[#1f1f1f] p-8 text-center text-white">
             <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-[#c5a059]">
               Next Step Before You Sign
             </p>
             <h2 className="font-serif text-3xl font-semibold">
-              Start with a $300 Feasibility &amp; Action Plan
+              Compare Your Cancún &amp; Riviera Maya Shortlist Before Signing
             </h2>
             <p className="mx-auto mt-4 max-w-2xl leading-7 text-[#e8dfd2]">
-              Get a line-by-line review of your resort proposals, Jain/satvik kitchen addendums, Havan &amp; Haldi rules,
-              and true 4-day Gujarati wedding budget—and your $300 fee is{" "}
-              <strong>100% credited toward planning within 30 days</strong>.
+              Start with a free 30-minute consultation to walk through your guest count, Jain/satvik kitchen questions,
+              Havan &amp; Haldi rules, and resort proposals—or review our flat-fee planning packages and optional written
+              $300 Feasibility &amp; Action Plan (100% credited toward planning within 30 days).
             </p>
             <div className="mt-7 flex flex-col justify-center gap-4 sm:flex-row">
               <Link
-                href="/pricing/"
+                href="/schedule/?from=hard-rock-vs-generations"
                 className="rounded-full bg-[#c5a059] px-7 py-3 font-semibold text-[#1f1f1f] transition hover:bg-[#d6b36d]"
               >
-                Explore the $300 Feasibility &amp; Action Plan
+                Request a Free 30-Minute Consultation
+              </Link>
+              <Link
+                href="/pricing/"
+                className="rounded-full border border-[#c5a059] px-7 py-3 font-semibold text-white transition hover:bg-white/10"
+              >
+                Compare Planning Packages
               </Link>
             </div>
           </div>
