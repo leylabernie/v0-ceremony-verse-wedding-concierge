@@ -2,7 +2,7 @@ import Link from "next/link";
 import { BlogFeasibilityInvitation } from "@/components/blog-feasibility-invitation";
 import { VisibleFaqs } from "@/components/visible-faqs";
 import { SeoNav } from "@/components/seo-nav";
-import { buildBreadcrumb, buildFaqSchema, buildMetadata, JsonLd } from "@/lib/seo";
+import { AUTHOR_PERSON, buildBreadcrumb, buildFaqSchema, buildMetadata, JsonLd } from "@/lib/seo";
 
 const title =
   "Cancún Indian Wedding Hidden Fees: AV, Decor, Vendor Passes & Curfews (2026) | CeremonyVerse";
@@ -11,6 +11,8 @@ const description =
 const path = "/blog/cancun-indian-wedding-hidden-fees-av-decor-vendor-passes/";
 const publishedDate = "2026-12-19";
 const publishedTime = "2026-12-19T12:00:00-05:00";
+const modifiedDate = "2026-12-20";
+const modifiedTime = "2026-12-20T00:00:00Z";
 
 export const metadata = {
   ...buildMetadata({
@@ -25,8 +27,8 @@ export const metadata = {
       "Cancún Indian wedding room-block concessions",
     ],
     publishedTime,
-    modifiedTime: publishedTime,
-    authorName: "Bhamini (Mini) Patel",
+    modifiedTime,
+    authorName: "Mini",
     ogType: "article",
   }),
   title: { absolute: title },
@@ -39,12 +41,8 @@ const articleSchema = {
   description,
   url: `https://www.ceremonyverse.com${path}`,
   datePublished: publishedDate,
-  dateModified: publishedDate,
-  author: {
-    "@type": "Person",
-    name: "Bhamini (Mini) Patel",
-    url: "https://www.ceremonyverse.com/about/mini/",
-  },
+  dateModified: modifiedDate,
+  author: AUTHOR_PERSON,
   publisher: {
     "@type": "Organization",
     name: "CeremonyVerse",
@@ -171,14 +169,16 @@ export default function BlogPost() {
               <thead>
                 <tr className="border-b border-[#e6dfd5] bg-[#f4efe8] text-[#1f1f1f]">
                   <th className="p-4 font-serif text-base font-semibold">Hidden cost</th>
-                  <th className="p-4 font-serif text-base font-semibold">Planning exposure</th>
+                  <th className="p-4 font-serif text-base font-semibold">
+                    Illustrative planning exposure (not published resort fees)
+                  </th>
                   <th className="p-4 font-serif text-base font-semibold">What to verify in writing</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#e6dfd5]">
                 <tr>
                   <td className="p-4 font-semibold text-[#1f1f1f]">In-house AV &amp; décor monopoly</td>
-                  <td className="p-4"><strong>Potential exposure: +$18k-$55k+.</strong></td>
+                  <td className="p-4"><strong>Illustrative planning band: +$18k-$55k+.</strong></td>
                   <td className="p-4">
                     A resort may require or strongly prefer its own production or décor providers; equipment, power,
                     rigging, labor, setup, and teardown can be separate lines. Ask whether AV and décor are controlled
@@ -189,7 +189,9 @@ export default function BlogPost() {
                   <td className="p-4 font-semibold text-[#1f1f1f]">
                     Outside-vendor passes + 3-night minimums
                   </td>
-                  <td className="p-4"><strong>$800-$1,500/vendor/day + rooms.</strong></td>
+                  <td className="p-4">
+                    <strong>Illustrative range: $800-$1,500/vendor/day + rooms; a 3-night minimum may apply.</strong>
+                  </td>
                   <td className="p-4">
                     Confirm whether each vendor pays a pass, must stay a minimum of three nights, or both; ask how many
                     days and people are billed, what the pass permits, whether lodging is mandatory, and what access,
@@ -200,7 +202,7 @@ export default function BlogPost() {
                   <td className="p-4 font-semibold text-[#1f1f1f]">
                     &ldquo;Indian-inspired&rdquo; vs. true Jain/satvik catering
                   </td>
-                  <td className="p-4"><strong>Potential exposure: +$4k-$18k+.</strong></td>
+                  <td className="p-4"><strong>Illustrative planning band: +$4k-$18k+.</strong></td>
                   <td className="p-4">
                     A cuisine label does not establish a household&apos;s ingredient or kitchen-handling requirements. Share
                     the family&apos;s exact exclusions and cross-contact expectations; request written chef confirmation,
@@ -209,7 +211,7 @@ export default function BlogPost() {
                 </tr>
                 <tr>
                   <td className="p-4 font-semibold text-[#1f1f1f]">Late-night curfews &amp; overtime</td>
-                  <td className="p-4"><strong>Potential exposure: +$1,500-$5,000/hr.</strong></td>
+                  <td className="p-4"><strong>Illustrative planning band: +$1,500-$5,000/hr.</strong></td>
                   <td className="p-4">
                     Get the exact end time for the venue, music, and event; the hourly rate and staffing increment; and
                     whether an extension is permitted at all. A paid overtime option may not override a property or
@@ -218,7 +220,7 @@ export default function BlogPost() {
                 </tr>
                 <tr>
                   <td className="p-4 font-semibold text-[#1f1f1f]">Haldi turmeric cleanup</td>
-                  <td className="p-4"><strong>Potential exposure: +$500-$2,500+.</strong></td>
+                  <td className="p-4"><strong>Illustrative planning band: +$500-$2,500+.</strong></td>
                   <td className="p-4">
                     Ask which spaces permit turmeric and other materials, what ground or surface protection is required,
                     who supplies cleanup, and whether a refundable deposit or damage charge applies. Record the approved
@@ -229,7 +231,7 @@ export default function BlogPost() {
                   <td className="p-4 font-semibold text-[#1f1f1f]">
                     Unclaimed room-block concessions
                   </td>
-                  <td className="p-4"><strong>$5k-$20k+ in missed credits.</strong></td>
+                  <td className="p-4"><strong>Illustrative missed-credit range: $5k-$20k+.</strong></td>
                   <td className="p-4">
                     This is potential value missed, not a standard resort fee. Ask what room nights count, which booking
                     channels and dates qualify, when the threshold is measured, what charges a credit can offset, and
@@ -323,6 +325,73 @@ export default function BlogPost() {
         </div>
 
         <VisibleFaqs schema={faqSchema} />
+
+        <section
+          aria-labelledby="article-sources"
+          className="mx-auto mt-12 max-w-4xl rounded-2xl border border-[#e6dfd5] bg-white p-6"
+        >
+          <h2 id="article-sources" className="font-serif text-3xl font-semibold text-[#1f1f1f]">
+            Sources
+          </h2>
+          <p className="mt-4 leading-7 text-[#4d403a]">
+            CeremonyVerse planning references:
+          </p>
+          <ul className="mt-2 list-disc space-y-2 pl-6 leading-7 text-[#4d403a]">
+            <li>
+              <Link href="/blog/indian-destination-wedding-resort-proposal-traps/" className="underline">
+                Hidden traps in Indian destination-wedding resort proposals
+              </Link>{" "}
+              — written questions for AV, vendor access, catering, and room-block terms.
+            </li>
+            <li>
+              <Link href="/blog/hidden-resort-fees-4-day-indian-wedding-cancun/" className="underline">
+                Hidden resort fees for a four-day Indian wedding in Cancún
+              </Link>{" "}
+              — cost categories to verify event by event.
+            </li>
+            <li>
+              <Link href="/blog/indian-destination-wedding-mexico-cost-breakdown/" className="underline">
+                Indian destination-wedding cost breakdown for Mexico
+              </Link>{" "}
+              — a budget framework to replace with current written estimates.
+            </li>
+            <li>
+              <Link href="/resorts/" className="underline">
+                CeremonyVerse resort profiles
+              </Link>{" "}
+              — property-specific planning questions and source notes.
+            </li>
+          </ul>
+          <p className="mt-5 leading-7 text-[#4d403a]">
+            Official resort references: the{" "}
+            <a
+              href="https://hotel.hardrock.com/cancun/weddings-faqs.aspx"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline"
+            >
+              Hard Rock Hotel Cancún wedding FAQs
+            </a>{" "}
+            and{" "}
+            <a
+              href="https://www.royaltonresorts.com/special-occasions/weddings"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline"
+            >
+              Royalton&apos;s official wedding information
+            </a>
+            . Each source is property-specific and may change; neither is a general fee schedule or a substitute for the
+            current event proposal and signed contract for a family&apos;s selected resort, venue, and dates.
+          </p>
+          <p className="mt-4 leading-7 text-[#4d403a]">
+            <strong>Illustrative-range disclosure:</strong> All dollar amounts in the table—including the
+            $800-$1,500/vendor/day + 3-night minimum scenario, the AV/decor bands, catering, overtime, Haldi cleanup,
+            and room-block credit values—are illustrative planning ranges, not published resort fees, verified current
+            quotes, market averages, or guaranteed charges. Replace each assumption with current written estimates for
+            the specific property, events, and dates.
+          </p>
+        </section>
       </article>
     </main>
   );
