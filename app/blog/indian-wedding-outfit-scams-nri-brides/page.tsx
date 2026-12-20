@@ -3,6 +3,7 @@ import { ArticlePlanningUpdate } from "@/components/article-planning-update";
 import { buildMetadata, buildBlogPosting, buildBreadcrumb, JsonLd } from "@/lib/seo";
 import Link from "next/link";
 import { SourcingCallout } from "@/components/sourcing-callout";
+import { IndiaSourcingOfferBox } from "@/components/india-sourcing-offer-box";
 
 export const metadata = buildMetadata({
   path: "/blog/indian-wedding-outfit-scams-nri-brides/",
@@ -55,6 +56,7 @@ export default function ScamsGuidePage() {
           <h2 style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: "1.7rem", fontWeight: 600, color: "#2f2f2f", marginTop: "2.5rem", marginBottom: "1rem" }}>Why NRI Brides Are Especially Vulnerable to Indian Wedding Vendor Scams</h2>
 
           <p>Cross-border buyers may be reviewing products through Instagram, WhatsApp, websites, or video while under event deadlines and without seeing the seller or item in person. If a dispute occurs, payment remedies, returns, and cross-border enforcement can be difficult or costly. That makes item-specific evidence and written terms important before paying.</p>
+          <IndiaSourcingOfferBox />
 
           <p style={{ marginTop: "1.2rem" }}>
             Understanding what <Link href="/blog/how-much-does-bridal-lehenga-cost-india-2026/" style={{ color: "#7a6841" }}>a bridal lehenga should actually cost from India</Link> is your first line of defense — if a price seems too good to be true, the outfit probably is too.

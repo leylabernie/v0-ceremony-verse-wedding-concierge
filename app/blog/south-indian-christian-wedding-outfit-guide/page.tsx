@@ -95,6 +95,16 @@ export default function SouthIndianChristianWeddingOutfitGuide() {
           turn their own approved requirements into a clear outfit and sourcing plan; it does not declare one dress
           code or set religious customs.
         </p>
+        <p className="mb-8 text-lg leading-8 text-[#4d403a]">
+          Planning your celebration abroad as well? Working with an{" "}
+          <Link
+            href="/indian-destination-wedding-planner-mexico/"
+            className="font-semibold text-[#7a6841] underline underline-offset-4"
+          >
+            Indian destination wedding planner in Mexico
+          </Link>{" "}
+          helps families align church- and ceremony-approved attire with multi-day resort event schedules, travel dates, and guest logistics.
+        </p>
 
         <div className="my-8 rounded-2xl bg-[#1f1f1f] p-6 text-white border border-[#c5a059]/40">
             <p className="text-base leading-7 text-white">

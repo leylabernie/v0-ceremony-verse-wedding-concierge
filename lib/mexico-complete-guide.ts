@@ -7,6 +7,12 @@ export const mexicoCompleteGuide: EditorialGuideData = {
   published: "2026-09-13T12:00:00Z",
   modified: "2026-09-13T12:00:00Z",
   intro: "An Indian destination wedding in Mexico works when the resort, event schedule, Hindu ceremony requirements, food plan, guest rooms, and complete budget fit together. Start with the people and celebrations you want to include, then compare written resort proposals. CeremonyVerse offers a free first consultation, an optional $300 Feasibility Plan, and planning packages starting at $4,000, $5,500, and $8,000.",
+  introLink: {
+    before: "Looking for hands-on planning help across Cancún, Riviera Maya, and beyond? Work with an ",
+    label: "Indian destination wedding planner in Mexico",
+    href: "/indian-destination-wedding-planner-mexico/",
+    after: " to compare written resort proposals, verify catering and mandap rules, and coordinate every multi-day event.",
+  },
   sections: [
     {id:"first-decisions",title:"Start with five decisions before choosing a resort",paragraphs:[
       "Write down your likely guest range, preferred month, must-have celebrations, host spending limit, and who is paying for guest travel. Those five decisions are more useful than a list of attractive resorts. A 100-person wedding with four private events creates a different brief from a 200-person wedding with two events, even if both families choose the same hotel. Use a low and high attendance estimate until invited households have discussed the trip. Interest in attending is not the same as a booked room.",

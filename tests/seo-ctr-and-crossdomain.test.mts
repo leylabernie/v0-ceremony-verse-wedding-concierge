@@ -69,10 +69,8 @@ test("GSC priority CTR overrides fit the branded title and description limits", 
     "/blog/nri-wedding-planning-timeline/",
     "/blog/gujarati-wedding-outfit-guide/",
     "/guest-logistics-gift-checklist/",
-    "/resorts/hyatt-inclusive-collection-indian-wedding/",
     "/blog/shipping-indian-wedding-outfits-usa-customs-duties/",
     "/blog/us-tariffs-indian-wedding-outfits-2026/",
-    "/indian-destination-wedding-planner-mexico/",
     "/blog/indian-destination-wedding-mexico-complete-guide/",
     "/destinations/jamaica-indian-wedding/",
     "/destinations/los-cabos-indian-wedding/",
@@ -92,18 +90,20 @@ test("GSC priority CTR overrides fit the branded title and description limits", 
   }
 })
 
-test("the requested Mexico planner and Cancún catering metadata match their approved copy", () => {
+test("the requested Mexico planner, catering, and Hyatt metadata match their approved copy", () => {
   const planner = buildMetadata({
     path: "/indian-destination-wedding-planner-mexico/",
     title: "Fallback title",
     description: "Fallback description",
   })
-  assert.equal(planner.title, "Destination Indian Wedding Planner in Mexico")
-  assert.equal(`${planner.title} | CeremonyVerse`, "Destination Indian Wedding Planner in Mexico | CeremonyVerse")
+  assert.deepEqual(planner.title, {
+    absolute: "Indian Destination Wedding Planner in Mexico | Gujarati & Hindu Weddings (2026)",
+  })
   assert.equal(
     planner.description,
-    "Plan your Indian destination wedding in Mexico with transparent pricing, vetted South Asian vendors, and direct-from-India wedding outfit sourcing.",
+    "Flat-fee Gujarati & Hindu wedding planning in Cancún & Riviera Maya from $4,000. Resort audits, Jain catering & outfit sourcing. Free 30-min call.",
   )
+  assert.ok(planner.description.length < 155)
 
   const catering = buildMetadata({
     path: "/blog/indian-wedding-catering-mexico-all-inclusive-resorts/",
@@ -111,13 +111,27 @@ test("the requested Mexico planner and Cancún catering metadata match their app
     description: "Fallback description",
   })
   assert.deepEqual(catering.title, {
-    absolute: "Indian Destination Wedding in Cancún: Resorts, Costs & Jain Catering",
+    absolute: "Indian Wedding Catering at Mexico All-Inclusive Resorts: Satvik, Jain & Outside Chef Fees",
   })
   assert.equal(
     catering.description,
-    "Compare top Cancún all-inclusive resorts for Indian weddings, real multi-day event budgets, and verified Jain and vegetarian catering checklists.",
+    "Learn how Mexico all-inclusive resorts handle Indian, satvik & Jain wedding menus, outside-chef rules, fees, and what to confirm in writing first.",
   )
   assert.ok(catering.description.length < 155)
+
+  const hyatt = buildMetadata({
+    path: "/resorts/hyatt-inclusive-collection-indian-wedding/",
+    title: "Fallback title",
+    description: "Fallback description",
+  })
+  assert.deepEqual(hyatt.title, {
+    absolute: "Indian Weddings at Hyatt All-Inclusive Resorts (Dreams, Secrets, Ziva) | Costs & Rules",
+  })
+  assert.equal(
+    hyatt.description,
+    "Dreams, Secrets & Hyatt South Asian weddings: $12,295 Dulha & Dulhan package (79 guests), 75 room-night minimum, mandap, baraat & catering rules.",
+  )
+  assert.ok(hyatt.description.length < 155)
 })
 
 test("attire guides link contextually to the canonical Mexico destination planner", () => {
@@ -134,6 +148,14 @@ test("attire guides link contextually to the canonical Mexico destination planne
   }
   assert.match(southIndianGuide, /outfit changes, pressing, luggage, and the first fitting/)
   assert.match(orderTimeline, /flight departure and resort event schedule/)
+
+  const mexicoCompleteGuide = readFileSync(
+    join(rootDir, "lib/mexico-complete-guide.ts"),
+    "utf8",
+  )
+  assert.match(southIndianGuide, />\s*Indian destination wedding planner in Mexico\s*<\/Link>/)
+  assert.match(mexicoCompleteGuide, /label:\s*"Indian destination wedding planner in Mexico"/)
+  assert.match(mexicoCompleteGuide, /href:\s*"\/indian-destination-wedding-planner-mexico\/"/)
 })
 
 test("the sourcing page gallery uses a real portfolio photo instead of AI-labeled imagery", () => {

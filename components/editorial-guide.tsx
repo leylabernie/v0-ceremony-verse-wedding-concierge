@@ -16,6 +16,7 @@ export type EditorialGuideData = {
   published: string
   modified?: string
   intro?: string
+  introLink?: { before: string; label: string; href: string; after: string }
   sections?: EditorialGuideSection[]
   faqs?: { question: string; answer: string }[]
   sources?: { label: string; href: string }[]
@@ -54,6 +55,15 @@ export function EditorialGuide({ data }: { data: EditorialGuideData }) {
       <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#7a6841]">CeremonyVerse wedding planning guide</p>
       <h1 className="mt-4 font-serif text-4xl font-semibold leading-tight sm:text-6xl">{data.title}</h1>
       {data.intro ? <p className="mt-6 text-xl font-medium leading-8 text-[#4d403a]">{data.intro}</p> : null}
+      {data.introLink ? (
+        <p className="mt-4 text-lg leading-8 text-[#4d403a]">
+          {data.introLink.before}
+          <Link href={data.introLink.href} className="font-semibold text-[#7a6841] underline underline-offset-4">
+            {data.introLink.label}
+          </Link>
+          {data.introLink.after}
+        </p>
+      ) : null}
       <p className="mt-5 text-sm text-[#5e4a40]">By <Link href="/about/mini/" className="text-[#7a6841] underline underline-offset-4">Mini</Link>{hasValidModified ? <> · Updated <time dateTime={modified}>{parsedModified.toLocaleDateString("en-US", {month:"long",day:"numeric",year:"numeric",timeZone:"UTC"})}</time></> : null}</p>
       <div className="mt-7 flex flex-wrap gap-3"><Link href="/schedule/?from=wedding-guide" className="rounded-full bg-[#7a6841] px-6 py-3 font-semibold text-white">Book a Free Consultation</Link></div>
       {showGuideNav ? <nav aria-label="In this guide" className="my-10 rounded-2xl border border-[#d9cfbf] bg-white p-7"><h2 className="font-serif text-2xl font-semibold">In this guide</h2>{inviteAfterNav ? <BlogFeasibilityInvitation /> : null}<ul className="mt-4 grid gap-3 sm:grid-cols-2">{sections.map(s=><li key={s.id}><a href={`#${s.id}`} className="text-[#7a6841] underline">{s.title}</a></li>)}</ul></nav> : null}
