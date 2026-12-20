@@ -452,7 +452,7 @@ export default function BridalLehengaPage() {
             requirements, measurements, approvals, complete costs, and shipment responsibilities together.
           </p>
           <div className="flex flex-wrap justify-center gap-3">
-            <Link href="/buy-sherwani-from-india-usa/" className="inline-flex items-center px-5 py-2 rounded-full text-sm font-medium" style={{ background: "#fff", border: "1px solid #e6dfd5", color: "#4d403a", textDecoration: "none" }}>Groom Sherwanis</Link>
+            <Link href="/blog/how-to-buy-sherwani-from-india-usa/" className="inline-flex items-center px-5 py-2 rounded-full text-sm font-medium" style={{ background: "#fff", border: "1px solid #e6dfd5", color: "#4d403a", textDecoration: "none" }}>Groom Sherwanis</Link>
             <Link href="/bridesmaid-and-family-outfits-from-india/" className="inline-flex items-center px-5 py-2 rounded-full text-sm font-medium" style={{ background: "#fff", border: "1px solid #e6dfd5", color: "#4d403a", textDecoration: "none" }}>Bridesmaid &amp; Family Outfits</Link>
             <Link href="/banarasi-silk-sarees-usa/" className="inline-flex items-center px-5 py-2 rounded-full text-sm font-medium" style={{ background: "#fff", border: "1px solid #e6dfd5", color: "#4d403a", textDecoration: "none" }}>Banarasi Silk Sarees</Link>
             <Link href="/kanchipuram-silk-sarees-usa/" className="inline-flex items-center px-5 py-2 rounded-full text-sm font-medium" style={{ background: "#fff", border: "1px solid #e6dfd5", color: "#4d403a", textDecoration: "none" }}>Kanchipuram Silk Sarees</Link>

@@ -3,6 +3,7 @@ import { SeoNav } from "@/components/seo-nav";
 import { buildMetadata, buildBlogPosting, buildBreadcrumb, JsonLd } from "@/lib/seo";
 import Link from "next/link";
 import { SourcingCallout } from "@/components/sourcing-callout";
+import { IndiaSourcingOfferBox } from "@/components/india-sourcing-offer-box";
 
 export const metadata = buildMetadata({
   path: "/blog/how-to-buy-bridal-lehenga-from-india-usa/",
@@ -57,18 +58,10 @@ export default function LehengaBuyingGuideBlogPost() {
           <p style={{ marginTop: "1.2rem" }}>
             I know that feeling. I coordinated the custom outfits for my own son&rsquo;s wedding — his sherwani, the groomsmen&rsquo;s kurtas, a few pieces for immediate family — and even having shopped in India my whole life, coordinating made-to-measure outfits remotely across time zones was a different kind of project. Some moments went smoothly. Some did not. The finished looks were beautiful, and the process taught me exactly where the avoidable risks live. That experience is what eventually grew into <Link href="/buy-indian-wedding-outfits-from-india/" style={{ color: "#7a6841" }}>CeremonyVerse&rsquo;s sourcing service</Link>.
           </p>
+          <IndiaSourcingOfferBox />
           <p style={{ marginTop: "1.2rem" }}>
             The most important thing I learned is this: catalog and social-media images may not document the exact available piece, fabric, handwork, color, or production quality. If the item and remedy terms were not recorded before payment, a buyer may have limited recourse after an international shipment arrives. The steps below are general planning guidance based on what I do for every CeremonyVerse family — not a delivery, fit, savings, or product guarantee.
           </p>
-          <div style={{ background: "#1f1f1f", borderRadius: "12px", padding: "1.5rem", marginTop: "1.5rem", marginBottom: "1.5rem", border: "1px solid #c5a059" }}>
-            <p style={{ color: "#f8f6f2", fontSize: "1rem", lineHeight: 1.7, margin: 0 }}>
-              Planning outfits and a destination wedding? <strong style={{ color: "#c5a059" }}>India Sourcing From $150</strong> — $150 Groom Outfit Sourcing, $200 Bridal Lehenga Sourcing, $799 Guided Sourcing, and $2,499 Full Bridal Concierge (or $300 Feasibility &amp; Action Plan, 100% credited within 30 days) keeps both decisions documented — measurements, approvals, and resort logistics in one written plan.
-            </p>
-            <div style={{ marginTop: "1rem", display: "flex", gap: "0.75rem", flexWrap: "wrap" }}>
-              <Link href="/pricing/" style={{ display: "inline-block", background: "#c5a059", color: "#1f1f1f", padding: "10px 20px", borderRadius: "999px", fontSize: "0.9rem", fontWeight: 600, textDecoration: "none" }}>See Pricing</Link>
-              <Link href="/schedule/" style={{ display: "inline-block", border: "1px solid #c5a059", color: "#c5a059", padding: "10px 20px", borderRadius: "999px", fontSize: "0.9rem", fontWeight: 600, textDecoration: "none" }}>Schedule a Call</Link>
-            </div>
-          </div>
 
           <h2 style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: "1.7rem", fontWeight: 600, color: "#2f2f2f", marginTop: "2.5rem", marginBottom: "1rem" }}>
             Step 1: Build a Timeline from Current Written Estimates

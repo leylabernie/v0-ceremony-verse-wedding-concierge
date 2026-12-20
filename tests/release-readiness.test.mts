@@ -203,22 +203,29 @@ test("the shared next-step section retains its paid action outside the blog layo
   assert.match(html, /Book a Free Consultation/)
 })
 
-test("legacy bridal-sourcing aliases redirect directly to the canonical service page", async () => {
+test("legacy bridal-sourcing aliases redirect to their canonical destinations", async () => {
   const { LEGACY_MAP } = await import("../proxy")
-  const destination = "/buy-indian-wedding-outfits-from-india/"
+  const blogDestination = "/blog/how-to-buy-bridal-lehenga-from-india-usa/"
+  const serviceDestination = "/buy-indian-wedding-outfits-from-india/"
   for (const source of [
     "/how-to-buy-bridal-lehenga-from-india-to-usa",
     "/buy-bridal-lehenga-from-india-usa",
-    "/services/bridal-lehengas",
   ]) {
-    assert.equal(LEGACY_MAP[source], destination, `Missing proxy mapping for ${source}`)
+    assert.equal(LEGACY_MAP[source], blogDestination, `Missing proxy mapping for ${source}`)
   }
+  assert.equal(LEGACY_MAP["/services/bridal-lehengas"], serviceDestination)
 
-  const mod = await import(path.join(process.cwd(), "app", destination, "page.tsx"))
+  const blogMod = await import(path.join(process.cwd(), "app", blogDestination, "page.tsx"))
+  const BlogComponent = blogMod.default?.default ?? blogMod.default
+  const blogHtml = renderToStaticMarkup(React.createElement(BlogComponent))
+  assert.match(blogHtml, /How to Buy a Bridal Lehenga from India/)
+  assert.match(blogHtml, /data-india-sourcing-offer="true"/)
+
+  const mod = await import(path.join(process.cwd(), "app", serviceDestination, "page.tsx"))
   const Component = mod.default?.default ?? mod.default
   const html = renderToStaticMarkup(React.createElement(Component))
   assert.match(html, /Indian Wedding Shopping from India/)
-  assert.ok(html.includes(`${SITE_URL}${destination}`))
+  assert.ok(html.includes(`${SITE_URL}${serviceDestination}`))
 })
 
 test("the legacy sherwani landing redirects to a canonical blog that surfaces the $799 sourcing service", async () => {

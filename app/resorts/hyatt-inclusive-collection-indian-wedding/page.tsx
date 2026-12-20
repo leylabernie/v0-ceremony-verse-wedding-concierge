@@ -6,8 +6,9 @@ const data = hyattInclusiveCollection
 
 export const metadata = buildMetadata({
   path: data.slug,
-  title: "Indian Weddings at Hyatt Inclusive Collection Resorts",
-  description: data.description,
+  title: "Indian Weddings at Hyatt All-Inclusive Resorts (Dreams, Secrets, Ziva) | Costs & Rules",
+  description:
+    "Dreams, Secrets & Hyatt South Asian weddings: $12,295 Dulha & Dulhan package (79 guests), 75 room-night minimum, mandap, baraat & catering rules.",
   image: "/images/sourcing/couple-mandap.webp",
 })
 

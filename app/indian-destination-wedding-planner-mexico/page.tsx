@@ -14,9 +14,9 @@ import {
 
 export const metadata = buildMetadata({
   path: "/indian-destination-wedding-planner-mexico/",
-  title: "Indian Wedding Planner Mexico | Cancun & Riviera Maya",
+  title: "Indian Destination Wedding Planner in Mexico | Gujarati & Hindu Weddings (2026)",
   description:
-    "Plan your Gujarati or Hindu wedding in Cancun or Riviera Maya. Compare resorts, ceremonies and guest logistics. Planning from $4,000. Free 30-minute call.",
+    "Flat-fee Gujarati & Hindu wedding planning in Cancún & Riviera Maya from $4,000. Resort audits, Jain catering & outfit sourcing. Free 30-min call.",
   keywords:
     "Indian destination wedding Mexico, Indian wedding Cancun, Indian wedding Riviera Maya, South Asian wedding resort Mexico, Indian wedding Mexico cost, Cancun wedding planning guide",
 });

@@ -4,6 +4,7 @@ import { SeoNav } from "@/components/seo-nav";
 import { buildMetadata, buildBlogPosting, buildBreadcrumb, JsonLd } from "@/lib/seo";
 import Link from "next/link";
 import { SourcingCallout } from "@/components/sourcing-callout";
+import { IndiaSourcingOfferBox } from "@/components/india-sourcing-offer-box";
 
 export const metadata = buildMetadata({
   path: "/blog/us-tariffs-indian-wedding-outfits-2026/",
@@ -60,6 +61,7 @@ export default function TariffsBlogPost() {
           <p style={{ marginTop: "1.2rem" }}>
             Here is the useful truth: how your outfit is constructed, what fibers it contains, its declared value, where it was made, and how it reaches you can all affect the assessment. Let us break down the planning framework clearly.
           </p>
+          <IndiaSourcingOfferBox />
 
           <h2 style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: "1.7rem", fontWeight: 600, color: "#2f2f2f", marginTop: "2.5rem", marginBottom: "1rem" }}>
             What Determines the Duty on an Indian Wedding Outfit

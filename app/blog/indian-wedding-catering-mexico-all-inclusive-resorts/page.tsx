@@ -12,8 +12,9 @@ const lastModified = "2026-12-07T12:00:00-05:00";
 
 export const metadata = buildMetadata({
   path,
-  title,
-  description,
+  title: "Indian Wedding Catering at Mexico All-Inclusive Resorts: Satvik, Jain & Outside Chef Fees",
+  description:
+    "Learn how Mexico all-inclusive resorts handle Indian, satvik & Jain wedding menus, outside-chef rules, fees, and what to confirm in writing first.",
   keywords: [
     "Indian wedding catering Mexico all inclusive resorts",
     "Jain catering Cancun wedding",
