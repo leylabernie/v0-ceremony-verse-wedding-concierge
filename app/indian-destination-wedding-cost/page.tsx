@@ -35,6 +35,15 @@ const costGroups = [
   },
 ]
 
+const resortPackageRows = [
+  ["Palace Resorts Mahal Ruby", "up to 100 guests", "from $40,960"],
+  ["Palace Resorts Mahal Sapphire", "up to 200 guests", "from $60,550"],
+  ["Palace Resorts Mahal Diamond", "up to 300 guests", "from $90,190"],
+  ["Hyatt Ziva & Zilara", "~100 guests", "$26,305 – $35,279"],
+  ["El Dorado Royale & Generations Riviera Maya", "50 guests", "$19,999 (+$199 per extra adult)"],
+  ["Hard Rock Hotel Cancún / Riviera Maya", "Ishq program", "Custom quote event by event"],
+]
+
 const faqItems = [
   {
     question: "What is the average cost of an Indian destination wedding in Mexico?",
@@ -65,12 +74,20 @@ const faqItems = [
 
 const breadcrumbSchema = buildBreadcrumb([{ name: "Indian Destination Wedding Cost", url: "/indian-destination-wedding-cost/" }])
 const faqSchema = buildFaqSchema(faqItems)
+const webPageSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: "Indian Destination Wedding Cost: Complete Budget Guide",
+  url: "https://www.ceremonyverse.com/indian-destination-wedding-cost/",
+  dateModified: "2026-12-21",
+}
 
 export default function IndianDestinationWeddingCostPage() {
   return (
     <main className="min-h-screen bg-[#faf8f5] text-[#1f1f1f]">
       <JsonLd id="schema-breadcrumb" data={breadcrumbSchema} />
       <JsonLd id="schema-faq" data={faqSchema} />
+      <JsonLd id="schema-webpage" data={webPageSchema} />
 
       <section className="bg-[#1f1f1f] px-6 py-24 text-center text-white sm:py-28">
         <div className="mx-auto max-w-5xl">
@@ -117,6 +134,45 @@ export default function IndianDestinationWeddingCostPage() {
         </div>
       </section>
 
+      <section className="border-b border-[#e6dfd5] bg-white px-6 py-20 sm:py-24">
+        <div className="mx-auto max-w-6xl">
+          <div className="mx-auto max-w-3xl text-center">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#7a6841]">Published starting ranges — December 2026</p>
+            <h2 className="mt-3 font-serif text-4xl font-semibold sm:text-5xl">2026 Published Resort Package Comparison Table</h2>
+            <p className="mt-5 text-lg leading-8 text-[#4d403a]">These are publicly published starting ranges and illustrative estimates as of December 2026 — <strong className="font-semibold text-[#1f1f1f]">NOT guaranteed custom quotes</strong>. Actual pricing varies by wedding dates, guest count, room block, event hours, and resort contract terms.</p>
+          </div>
+          <div className="mt-12 overflow-hidden rounded-2xl border border-[#e6dfd5] bg-white">
+            <table className="w-full border-collapse text-left text-sm leading-6">
+              <thead className="bg-[#1f1f1f] text-white">
+                <tr>
+                  <th className="p-5">Resort / Package</th>
+                  <th className="p-5">Guest Count / Program</th>
+                  <th className="p-5">Published Starting Price (USD)</th>
+                </tr>
+              </thead>
+              <tbody>
+                {resortPackageRows.map(([resort, guests, price], index) => (
+                  <tr key={resort} className={`border-t border-[#e6dfd5] ${index % 2 === 0 ? "bg-[#faf8f5]" : "bg-white"}`}>
+                    <th className="p-5 font-semibold">{resort}</th>
+                    <td className="p-5 text-[#4d403a]">{guests}</td>
+                    <td className="p-5 font-semibold whitespace-nowrap text-[#7a6841]">{price}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <div className="mt-6 rounded-2xl border border-[#e6dfd5] bg-[#faf8f5] p-6 text-sm leading-6 text-[#4d403a]">
+            <p><strong className="font-semibold text-[#1f1f1f]">Sources &amp; Methodology:</strong> These figures reflect publicly published 2026 resort package starting rates / third-party industry reporting (e.g., Vacationeeze Dec 2026 published package roundup) and exclude custom AV/decor monopolies, outside-vendor passes, taxes/service charges where applicable, and guest flights. Firsthand CeremonyVerse family experience comes solely from Mini&apos;s three real Mexico family weddings (Hard Rock Cancún 2019, Generations Riviera Maya 2023, and Royalton 2024).</p>
+            <p className="mt-3">Use these starting points inside our free{" "}
+              <Link href="/planning-tools/budget-tracker/" className="font-semibold text-[#7a6841] underline underline-offset-4">Budget Calculator</Link>, compare property fit with the{" "}
+              <Link href="/nri-gujarati-wedding-planning-guide/" className="font-semibold text-[#7a6841] underline underline-offset-4">Resort Strategy Matcher</Link>, or book the{" "}
+              <Link href="/pricing/" className="font-semibold text-[#7a6841] underline underline-offset-4">$300 Feasibility &amp; Action Plan</Link>{" "}
+              for a written review of up to two live resort proposals.
+            </p>
+          </div>
+        </div>
+      </section>
+
       <section className="px-6 py-20 sm:py-24"><div className="mx-auto max-w-6xl"><div className="mx-auto max-w-3xl text-center"><p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#7a6841]">One budget, six groups</p><h2 className="mt-3 font-serif text-4xl font-semibold sm:text-5xl">Which cost categories belong in the total?</h2><p className="mt-5 text-lg leading-8 text-[#4d403a]">Enter current written numbers where you have them. Mark everything else estimated, excluded, or unanswered so it cannot quietly disappear from the decision.</p></div><div className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-3">{costGroups.map((group) => <article key={group.name} className="rounded-2xl border border-[#e6dfd5] bg-white p-8"><h3 className="font-serif text-3xl font-semibold">{group.name}</h3><ul className="mt-6 space-y-3 text-sm leading-6 text-[#4d403a]">{group.items.map((item) => <li key={item} className="flex gap-3"><span aria-hidden="true" className="text-[#7a6841]">✓</span><span>{item}</span></li>)}</ul></article>)}</div></div></section>
 
       <section className="bg-white px-6 py-20 sm:py-24"><div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[0.85fr_1.15fr]"><div><p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#7a6841]">Normalize before comparing</p><h2 className="mt-3 font-serif text-4xl font-semibold sm:text-5xl">Why do two resort totals mislead families?</h2><p className="mt-5 leading-7 text-[#4d403a]">One proposal may include tax while another does not. One may include a basic event for 50 guests while another prices 150. One may show a ballroom but omit production. Build both versions with the same assumptions before calling either one less expensive.</p><Link href="/planning-tools/" className="mt-7 inline-flex rounded-full bg-[#7a6841] px-6 py-3 text-sm font-semibold text-white">Compare Two Resort Proposals</Link></div><div className="overflow-hidden rounded-2xl border border-[#e6dfd5]"><table className="w-full border-collapse text-left text-sm leading-6"><thead className="bg-[#1f1f1f] text-white"><tr><th className="p-5">Normalize</th><th className="p-5">Use the same assumption</th></tr></thead><tbody>{[
@@ -133,7 +189,7 @@ export default function IndianDestinationWeddingCostPage() {
         ["Room-block guide", "/indian-wedding-room-block-mexico/", "Understand deposits, attrition, concessions, cut-off dates, and provider responsibilities."],
       ].map(([title, href, text]) => <article key={href} className="flex flex-col rounded-2xl border border-[#d9cfbf] bg-white p-8"><h2 className="font-serif text-3xl font-semibold">{title}</h2><p className="mt-4 flex-1 leading-7 text-[#4d403a]">{text}</p><Link href={href} className="mt-6 font-semibold text-[#7a6841] underline underline-offset-4">Open this resource</Link></article>)}</div></div></section>
 
-      <section className="px-6 py-20 sm:py-24"><div className="mx-auto max-w-5xl"><div className="text-center"><p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#7a6841]">Cost FAQ</p><h2 className="mt-3 font-serif text-4xl font-semibold sm:text-5xl">Answers before you set the target</h2></div><div className="mt-10 grid gap-5 md:grid-cols-2">{faqItems.map((faq) => <article key={faq.question} className="rounded-2xl border border-[#e6dfd5] bg-white p-8"><h3 className="font-serif text-2xl font-semibold">{faq.question}</h3><p className="mt-4 leading-7 text-[#4d403a]">{faq.answer}</p></article>)}</div><p className="mt-8 text-sm leading-6 text-[#5e4a40]">Reviewed August 11, 2026. Prices, availability, taxes, service charges, exchange rates, vendor rules, and resort terms can change. Use current written proposals and qualified legal, tax, insurance, immigration, or travel professionals where appropriate.</p></div></section>
+      <section className="px-6 py-20 sm:py-24"><div className="mx-auto max-w-5xl"><div className="text-center"><p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#7a6841]">Cost FAQ</p><h2 className="mt-3 font-serif text-4xl font-semibold sm:text-5xl">Answers before you set the target</h2></div><div className="mt-10 grid gap-5 md:grid-cols-2">{faqItems.map((faq) => <article key={faq.question} className="rounded-2xl border border-[#e6dfd5] bg-white p-8"><h3 className="font-serif text-2xl font-semibold">{faq.question}</h3><p className="mt-4 leading-7 text-[#4d403a]">{faq.answer}</p></article>)}</div><p className="mt-8 text-sm leading-6 text-[#5e4a40]">Reviewed December 21, 2026. Prices, availability, taxes, service charges, exchange rates, vendor rules, and resort terms can change. Use current written proposals and qualified legal, tax, insurance, immigration, or travel professionals where appropriate.</p></div></section>
 
       <section className="bg-[#7a6841] px-6 py-20 text-center text-white"><div className="mx-auto max-w-3xl"><h2 className="font-serif text-4xl font-semibold !text-white sm:text-5xl">Turn the budget into a decision</h2><p className="mt-5 text-lg leading-8 !text-white/85">Start with the free planning tools. If you need a written review of your guest count, events, travel obligations, and up to two current proposals, begin with the free consultation and optional $300 feasibility plan.</p><Link href="/schedule/?service=feasibility" className="mt-8 inline-flex rounded-full bg-white px-8 py-4 text-sm font-semibold !text-[#1f1f1f]">Request a Free 30-Minute Consultation</Link></div></section>
     </main>
