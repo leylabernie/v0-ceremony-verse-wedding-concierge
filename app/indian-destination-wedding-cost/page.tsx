@@ -36,12 +36,12 @@ const costGroups = [
 ]
 
 const resortPackageRows = [
-  ["Palace Resorts Mahal Ruby", "up to 100 guests", "from $40,960"],
-  ["Palace Resorts Mahal Sapphire", "up to 200 guests", "from $60,550"],
-  ["Palace Resorts Mahal Diamond", "up to 300 guests", "from $90,190"],
-  ["Hyatt Ziva & Zilara", "~100 guests", "$26,305 – $35,279"],
-  ["El Dorado Royale & Generations Riviera Maya", "50 guests", "$19,999 (+$199 per extra adult)"],
-  ["Hard Rock Hotel Cancún / Riviera Maya", "Ishq program", "Custom quote event by event"],
+  ["Palace Resorts Mahal Ruby", "up to 100 guests", "from $40,960", "Vacationeeze Dec 2026 roundup", "https://vacationeeze.com/indian-south-asian-destination-weddings"],
+  ["Palace Resorts Mahal Sapphire", "up to 200 guests", "from $60,550", "Vacationeeze Dec 2026 roundup", "https://vacationeeze.com/indian-south-asian-destination-weddings"],
+  ["Palace Resorts Mahal Diamond", "up to 300 guests", "from $90,190", "Vacationeeze Dec 2026 roundup", "https://vacationeeze.com/indian-south-asian-destination-weddings"],
+  ["Hyatt Inclusive Collection — Dulha & Dulhan (Official Offer)", "up to 79 guests (25 rooms / 3 nights min.)", "from $12,295", "Hyatt Official Offer", "https://www.hyattinclusivecollection.com/en/special-offers/south-asian-weddings/"], ["Hyatt Ziva & Zilara (Third-Party 4-Event Estimate)", "~100 guests (4 events)", "$26,305 – $35,279", "Vacationeeze Dec 2026 roundup", "https://vacationeeze.com/indian-south-asian-destination-weddings"],
+  ["El Dorado Royale & Generations Riviera Maya", "50 guests", "$19,999 (+$199 per extra adult)", "Vacationeeze Dec 2026 roundup", "https://vacationeeze.com/indian-south-asian-destination-weddings"],
+  ["Hard Rock Hotel Cancún / Riviera Maya", "Ishq program", "Custom quote event by event", "Hard Rock Weddings", "https://www.hardrockhotels.com/riviera-maya/weddings.aspx"],
 ]
 
 const faqItems = [
@@ -141,21 +141,21 @@ export default function IndianDestinationWeddingCostPage() {
             <h2 className="mt-3 font-serif text-4xl font-semibold sm:text-5xl">2026 Published Resort Package Comparison Table</h2>
             <p className="mt-5 text-lg leading-8 text-[#4d403a]">These are publicly published starting ranges and illustrative estimates as of December 2026 — <strong className="font-semibold text-[#1f1f1f]">NOT guaranteed custom quotes</strong>. Actual pricing varies by wedding dates, guest count, room block, event hours, and resort contract terms.</p>
           </div>
-          <div className="mt-12 overflow-hidden rounded-2xl border border-[#e6dfd5] bg-white">
-            <table className="w-full border-collapse text-left text-sm leading-6">
+          <div className="mt-12 overflow-x-auto rounded-2xl border border-[#e6dfd5] bg-white">
+            <table className="w-full min-w-[720px] border-collapse text-left text-sm leading-6">
               <thead className="bg-[#1f1f1f] text-white">
                 <tr>
                   <th className="p-5">Resort / Package</th>
                   <th className="p-5">Guest Count / Program</th>
-                  <th className="p-5">Published Starting Price (USD)</th>
+                  <th className="p-5">Published Starting Price (USD)</th> <th className="p-5">Source</th>
                 </tr>
               </thead>
               <tbody>
-                {resortPackageRows.map(([resort, guests, price], index) => (
+                {resortPackageRows.map(([resort, guests, price, sourceLabel, sourceUrl], index) => (
                   <tr key={resort} className={`border-t border-[#e6dfd5] ${index % 2 === 0 ? "bg-[#faf8f5]" : "bg-white"}`}>
                     <th className="p-5 font-semibold">{resort}</th>
                     <td className="p-5 text-[#4d403a]">{guests}</td>
-                    <td className="p-5 font-semibold whitespace-nowrap text-[#7a6841]">{price}</td>
+                    <td className="p-5 font-semibold whitespace-nowrap text-[#7a6841]">{price}</td> <td className="p-5"><a href={sourceUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#7a6841] underline underline-offset-4">{sourceLabel}</a></td>
                   </tr>
                 ))}
               </tbody>
