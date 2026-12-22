@@ -6,6 +6,7 @@ const read = (path) => readFileSync(new URL(path, import.meta.url), "utf8")
 
 const hiddenFeesArticle = read("../app/blog/hidden-resort-fees-4-day-indian-wedding-cancun/page.tsx")
 const cateringArticle = read("../app/blog/indian-wedding-catering-mexico-all-inclusive-resorts/page.tsx")
+const destinationCostPage = read("../app/indian-destination-wedding-cost/page.tsx")
 const vendorsPage = read("../app/vendors/page.tsx")
 const blogIndex = read("../app/blog/page.tsx")
 const faqPage = read("../app/faq/page.tsx")
@@ -64,6 +65,25 @@ test("the catering article cross-links the hidden-fees article and the Mexico pl
   assert.match(cateringArticle, /href="\/blog\/hidden-resort-fees-4-day-indian-wedding-cancun\/"/)
   assert.match(cateringArticle, /href="\/gujarati-destination-wedding-mexico\/#gujarati-planning-guide"/)
   assert.match(cateringArticle, /href="\/how-it-works\/"/)
+})
+
+test("the resort cost comparison distinguishes official offers from property-specific estimates and remains scrollable", () => {
+  assert.match(destinationCostPage, /overflow-x-auto[^"]*rounded-2xl/)
+  assert.match(destinationCostPage, /min-w-\[900px\]/)
+  assert.match(destinationCostPage, /Direct Source/)
+  assert.match(destinationCostPage, /Hyatt Ziva Puerto Vallarta/)
+  assert.match(destinationCostPage, /Hyatt Zilara Cancún/)
+  assert.match(destinationCostPage, /Hyatt Ziva Los Cabos/)
+  assert.match(destinationCostPage, /Hyatt Ziva Cap Cana/)
+  assert.match(destinationCostPage, /Hyatt Ziva Rose Hall/)
+  assert.match(destinationCostPage, /Hyatt Ziva Cancún/)
+  assert.match(destinationCostPage, /four-event program—it is not Hyatt&apos;s universal published starting price/)
+  assert.match(destinationCostPage, /vacationeeze\.com\/indian-south-asian-destination-weddings#resorts/)
+  assert.match(destinationCostPage, /hyattinclusivecollection\.com\/en\/special-offers\/south-asian-weddings/)
+  assert.match(destinationCostPage, /dateModified: "2026-12-22"/)
+  assert.match(destinationCostPage, /Reviewed December 22, 2026/)
+  assert.match(sitemap, /path: "\/indian-destination-wedding-cost\/".*lastModified: new Date\("2026-12-22T00:00:00Z"\)/)
+  assert.doesNotMatch(destinationCostPage, /Hyatt Ziva & Zilara \(Third-Party 4-Event Estimate\)/)
 })
 
 test("the vendor roster page states the 2026/2027 expansion, requests portfolio and destination pricing, and keeps the no-fee promise", () => {
