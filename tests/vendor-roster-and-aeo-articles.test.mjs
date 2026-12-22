@@ -7,6 +7,8 @@ const read = (path) => readFileSync(new URL(path, import.meta.url), "utf8")
 const hiddenFeesArticle = read("../app/blog/hidden-resort-fees-4-day-indian-wedding-cancun/page.tsx")
 const cateringArticle = read("../app/blog/indian-wedding-catering-mexico-all-inclusive-resorts/page.tsx")
 const destinationCostPage = read("../app/indian-destination-wedding-cost/page.tsx")
+const satvikFoodGuide = read("../app/blog/jain-satvik-indian-wedding-food-mexico-resorts-checklist/page.tsx")
+const miniAuthorArchive = read("../app/blog/author/mini/page.tsx")
 const vendorsPage = read("../app/vendors/page.tsx")
 const blogIndex = read("../app/blog/page.tsx")
 const faqPage = read("../app/faq/page.tsx")
@@ -84,6 +86,46 @@ test("the resort cost comparison distinguishes official offers from property-spe
   assert.match(destinationCostPage, /Reviewed December 22, 2026/)
   assert.match(sitemap, /path: "\/indian-destination-wedding-cost\/".*lastModified: new Date\("2026-12-22T00:00:00Z"\)/)
   assert.doesNotMatch(destinationCostPage, /Hyatt Ziva & Zilara \(Third-Party 4-Event Estimate\)/)
+})
+
+test("the Jain and satvik Mexico food guide retains its FAQs, contract clauses, honesty disclosure, and registrations", () => {
+  const faqQuestions = [
+    "Does an Indian or vegetarian resort menu automatically meet Jain or satvik requirements?",
+    "What should a Jain wedding-food addendum say about onion, garlic, and root vegetables?",
+    "How can we ask a resort to prevent cross-contact during meal preparation?",
+    "Can we bring an Indian chef or Maharaj to prepare wedding meals at a Mexico resort?",
+    "What is the best way to make Jain and satvik food clear to older guests?",
+  ]
+  for (const question of faqQuestions) assert.ok(satvikFoodGuide.includes(question), `Missing FAQ: ${question}`)
+
+  const contractClauses = [
+    "1. No onion, garlic, or root vegetables",
+    "2. Separate cookware, utensils &amp; prep area",
+    "3. 100% eggless wedding cake &amp; desserts",
+    "4. Live Indian chef vs. &ldquo;Indian-inspired&rdquo; buffet",
+    "5. Maharaj/outside chef rules &amp; vendor passes",
+    "6. Separate Jain/satvik corner with large-print labeling for elders",
+  ]
+  for (const clause of contractClauses) assert.ok(satvikFoodGuide.includes(clause), `Missing contract clause: ${clause}`)
+
+  assert.match(satvikFoodGuide, /<strong>Honesty note:<\/strong>/)
+  assert.match(satvikFoodGuide, /zero client weddings and has no client reviews/)
+  assert.match(satvikFoodGuide, /Hard Rock Hotel Cancún \(2019\)/)
+  assert.match(satvikFoodGuide, /Generations Riviera Maya \(2023\)/)
+  assert.match(satvikFoodGuide, /Royalton \(2024\)/)
+  assert.match(satvikFoodGuide, /Florida Seller of Travel No\. FST ST15578/)
+  assert.match(satvikFoodGuide, /California Seller of Travel No\. 2090937-50/)
+  assert.match(satvikFoodGuide, /Washington UBID No\.\s*603189022/)
+
+  const slug = "jain-satvik-indian-wedding-food-mexico-resorts-checklist"
+  assert.match(blogIndex, new RegExp(`slug: "${slug}"`))
+  const destinationSlugs = blogIndex.match(/const destinationPostSlugs = new Set\(\[([\s\S]*?)\]\)/)
+  assert.ok(destinationSlugs, "Missing destination post group")
+  assert.match(destinationSlugs[1], new RegExp(`"${slug}"`))
+  assert.match(miniAuthorArchive, new RegExp(`slug: "${slug}"`))
+  assert.match(miniAuthorArchive, new RegExp(`path: "/blog/${slug}/"`))
+  assert.match(miniAuthorArchive, /date: "2026-12-22"/)
+  assert.match(sitemap, new RegExp(`path: "/blog/${slug}/".*lastModified: new Date\\("2026-12-22T00:00:00Z"\\)`))
 })
 
 test("the vendor roster page states the 2026/2027 expansion, requests portfolio and destination pricing, and keeps the no-fee promise", () => {
