@@ -47,7 +47,7 @@ const pages: Entry[] = [
   { path: "/resorts/lopesan-costa-bavaro-indian-wedding/", changeFrequency: "monthly", priority: 0.85 },
   { path: "/resorts/hard-rock-riviera-maya-indian-wedding/", changeFrequency: "monthly", priority: 0.85 },
   { path: "/resorts/hyatt-inclusive-collection-indian-wedding/", changeFrequency: "monthly", priority: 0.85 },
-  { path: "/indian-destination-wedding-cost/", changeFrequency: "monthly", priority: 0.9 },
+  { path: "/indian-destination-wedding-cost/", changeFrequency: "monthly", priority: 0.9, lastModified: new Date("2026-12-22T00:00:00Z") },
   { path: "/indian-wedding-room-block-mexico/", changeFrequency: "monthly", priority: 0.85 },
   { path: "/lehenga-for-destination-wedding-mexico/", changeFrequency: "monthly", priority: 0.85 },
   { path: "/about/", changeFrequency: "monthly", priority: 0.8 },

@@ -36,12 +36,18 @@ const costGroups = [
 ]
 
 const resortPackageRows = [
-  ["Palace Resorts Mahal Ruby", "up to 100 guests", "from $40,960", "Vacationeeze Dec 2026 roundup", "https://vacationeeze.com/indian-south-asian-destination-weddings"],
-  ["Palace Resorts Mahal Sapphire", "up to 200 guests", "from $60,550", "Vacationeeze Dec 2026 roundup", "https://vacationeeze.com/indian-south-asian-destination-weddings"],
-  ["Palace Resorts Mahal Diamond", "up to 300 guests", "from $90,190", "Vacationeeze Dec 2026 roundup", "https://vacationeeze.com/indian-south-asian-destination-weddings"],
-  ["Hyatt Inclusive Collection — Dulha & Dulhan (Official Offer)", "up to 79 guests (25 rooms / 3 nights min.)", "from $12,295", "Hyatt Official Offer", "https://www.hyattinclusivecollection.com/en/special-offers/south-asian-weddings/"], ["Hyatt Ziva & Zilara (Third-Party 4-Event Estimate)", "~100 guests (4 events)", "$26,305 – $35,279", "Vacationeeze Dec 2026 roundup", "https://vacationeeze.com/indian-south-asian-destination-weddings"],
-  ["El Dorado Royale & Generations Riviera Maya", "50 guests", "$19,999 (+$199 per extra adult)", "Vacationeeze Dec 2026 roundup", "https://vacationeeze.com/indian-south-asian-destination-weddings"],
-  ["Hard Rock Hotel Cancún / Riviera Maya", "Ishq program", "Custom quote event by event", "Hard Rock Weddings", "https://www.hardrockhotels.com/riviera-maya/weddings.aspx"],
+  ["Palace Resorts Mahal Ruby", "Up to 100 guests", "Reported from $40,960", "Vacationeeze · 2026 Palace pricing", "https://vacationeeze.com/indian-south-asian-destination-weddings#resorts"],
+  ["Palace Resorts Mahal Sapphire", "Up to 200 guests", "Reported from $60,550", "Vacationeeze · 2026 Palace pricing", "https://vacationeeze.com/indian-south-asian-destination-weddings#resorts"],
+  ["Palace Resorts Mahal Diamond", "Up to 300 guests", "Reported from $90,190", "Vacationeeze · 2026 Palace pricing", "https://vacationeeze.com/indian-south-asian-destination-weddings#resorts"],
+  ["Hyatt Inclusive Collection — Dulha & Dulhan", "Up to 79 guests; minimum 25 rooms for 3 nights / 75 room nights", "Check current official offer", "Hyatt · official offer page", "https://www.hyattinclusivecollection.com/en/special-offers/south-asian-weddings/"],
+  ["Hyatt Ziva Puerto Vallarta", "About 100 guests · 4-event estimate", "Third-party estimate: $26,305", "Vacationeeze · Puerto Vallarta estimate", "https://vacationeeze.com/indian-south-asian-destination-weddings#resorts"],
+  ["Hyatt Zilara Cancún", "About 100 guests · 4-event estimate", "Third-party estimate: $29,209", "Vacationeeze · Cancún estimate", "https://vacationeeze.com/indian-south-asian-destination-weddings#resorts"],
+  ["Hyatt Ziva Los Cabos", "About 100 guests · 4-event estimate", "Third-party estimate: $29,229", "Vacationeeze · Los Cabos estimate", "https://vacationeeze.com/indian-south-asian-destination-weddings#resorts"],
+  ["Hyatt Ziva Cap Cana", "About 100 guests · 4-event estimate", "Third-party estimate: $32,499", "Vacationeeze · Cap Cana estimate", "https://vacationeeze.com/indian-south-asian-destination-weddings#resorts"],
+  ["Hyatt Ziva Rose Hall", "About 100 guests · 4-event estimate", "Third-party estimate: $33,539", "Vacationeeze · Rose Hall estimate", "https://vacationeeze.com/indian-south-asian-destination-weddings#resorts"],
+  ["Hyatt Ziva Cancún", "About 100 guests · 4-event estimate", "Third-party estimate: $35,279", "Vacationeeze · Cancún estimate", "https://vacationeeze.com/indian-south-asian-destination-weddings#resorts"],
+  ["El Dorado Royale & Generations Riviera Maya", "50 guests", "Reported from $19,999 (+$199 per extra adult)", "Vacationeeze · 2026 package details", "https://vacationeeze.com/indian-south-asian-destination-weddings#resorts"],
+  ["Hard Rock Hotel Cancún / Riviera Maya", "Ishq program", "Custom quote event by event", "Hard Rock Weddings · official", "https://www.hardrockhotels.com/riviera-maya/weddings.aspx"],
 ]
 
 const faqItems = [
@@ -79,7 +85,7 @@ const webPageSchema = {
   "@type": "WebPage",
   name: "Indian Destination Wedding Cost: Complete Budget Guide",
   url: "https://www.ceremonyverse.com/indian-destination-wedding-cost/",
-  dateModified: "2026-12-21",
+  dateModified: "2026-12-22",
 }
 
 export default function IndianDestinationWeddingCostPage() {
@@ -137,32 +143,35 @@ export default function IndianDestinationWeddingCostPage() {
       <section className="border-b border-[#e6dfd5] bg-white px-6 py-20 sm:py-24">
         <div className="mx-auto max-w-6xl">
           <div className="mx-auto max-w-3xl text-center">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#7a6841]">Published starting ranges — December 2026</p>
-            <h2 className="mt-3 font-serif text-4xl font-semibold sm:text-5xl">2026 Published Resort Package Comparison Table</h2>
-            <p className="mt-5 text-lg leading-8 text-[#4d403a]">These are publicly published starting ranges and illustrative estimates as of December 2026 — <strong className="font-semibold text-[#1f1f1f]">NOT guaranteed custom quotes</strong>. Actual pricing varies by wedding dates, guest count, room block, event hours, and resort contract terms.</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#7a6841]">Resort figures and estimates · December 2026</p>
+            <h2 className="mt-3 font-serif text-4xl font-semibold sm:text-5xl">2026 Resort Package Comparison</h2>
+            <p className="mt-5 text-lg leading-8 text-[#4d403a]">This comparison distinguishes third-party reported figures, property-specific estimates, and an official package page. A third-party estimate is <strong className="font-semibold text-[#1f1f1f]">not an official resort starting price or a custom quote</strong>. Terms, dates, guest counts, room blocks, taxes, and availability can change; confirm the complete scope directly with the property.</p>
           </div>
-          <div className="mt-12 overflow-x-auto rounded-2xl border border-[#e6dfd5] bg-white">
-            <table className="w-full min-w-[720px] border-collapse text-left text-sm leading-6">
+          <div className="mt-12 overflow-x-auto rounded-2xl border border-[#e6dfd5] bg-white" role="region" aria-label="Scrollable resort package comparison" tabIndex={0}>
+            <table className="w-full min-w-[900px] border-collapse text-left text-sm leading-6">
               <thead className="bg-[#1f1f1f] text-white">
                 <tr>
-                  <th className="p-5">Resort / Package</th>
-                  <th className="p-5">Guest Count / Program</th>
-                  <th className="p-5">Published Starting Price (USD)</th> <th className="p-5">Source</th>
+                  <th scope="col" className="p-5">Resort / Package</th>
+                  <th scope="col" className="p-5">Guest Count / Program</th>
+                  <th scope="col" className="p-5">Reported Figure / Estimate (USD)</th>
+                  <th scope="col" className="p-5">Direct Source</th>
                 </tr>
               </thead>
               <tbody>
                 {resortPackageRows.map(([resort, guests, price, sourceLabel, sourceUrl], index) => (
                   <tr key={resort} className={`border-t border-[#e6dfd5] ${index % 2 === 0 ? "bg-[#faf8f5]" : "bg-white"}`}>
-                    <th className="p-5 font-semibold">{resort}</th>
+                    <th scope="row" className="p-5 font-semibold">{resort}</th>
                     <td className="p-5 text-[#4d403a]">{guests}</td>
-                    <td className="p-5 font-semibold whitespace-nowrap text-[#7a6841]">{price}</td> <td className="p-5"><a href={sourceUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#7a6841] underline underline-offset-4">{sourceLabel}</a></td>
+                    <td className="p-5 font-semibold text-[#7a6841]">{price}</td>
+                    <td className="p-5"><a href={sourceUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#7a6841] underline underline-offset-4">{sourceLabel}</a></td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
+          <p className="mt-4 text-sm leading-6 text-[#5e4a40]">On mobile, scroll the comparison horizontally to reach every property and source link.</p>
           <div className="mt-6 rounded-2xl border border-[#e6dfd5] bg-[#faf8f5] p-6 text-sm leading-6 text-[#4d403a]">
-            <p><strong className="font-semibold text-[#1f1f1f]">Sources &amp; Methodology:</strong> These figures reflect publicly published 2026 resort package starting rates / third-party industry reporting (e.g., Vacationeeze Dec 2026 published package roundup) and exclude custom AV/decor monopolies, outside-vendor passes, taxes/service charges where applicable, and guest flights. Firsthand CeremonyVerse family experience comes solely from Mini&apos;s three real Mexico family weddings (Hard Rock Cancún 2019, Generations Riviera Maya 2023, and Royalton 2024).</p>
+            <p><strong className="font-semibold text-[#1f1f1f]">Sources &amp; Methodology:</strong> Each row links to the cited source. The Palace and El Dorado / Generations figures are reported in Vacationeeze&apos;s <a href="https://vacationeeze.com/indian-south-asian-destination-weddings#resorts" target="_blank" rel="noopener noreferrer" className="font-semibold text-[#7a6841] underline underline-offset-4">2026 resort comparison</a>, updated December 11, 2026; they are third-party reported package figures, not resort quotes verified by CeremonyVerse. Each Hyatt Ziva or Zilara row is a separate third-party estimate for that named property, approximately 100 guests, and a four-event program—it is not Hyatt&apos;s universal published starting price. The official Hyatt Dulha &amp; Dulhan offer has a separate link in its row; consult that page for the current promotional price and participating-property terms rather than treating third-party estimates as the Hyatt offer. Hard Rock&apos;s row links to its wedding page, which does not publish a set South Asian package price. Amounts may exclude production, outside-vendor costs, taxes, service charges, and rooms as described by the source; request current itemized proposals. Firsthand CeremonyVerse family experience comes solely from Mini&apos;s three real Mexico family weddings (Hard Rock Cancún 2019, Generations Riviera Maya 2023, and Royalton 2024).</p>
             <p className="mt-3">Use these starting points inside our free{" "}
               <Link href="/planning-tools/budget-tracker/" className="font-semibold text-[#7a6841] underline underline-offset-4">Budget Calculator</Link>, compare property fit with the{" "}
               <Link href="/nri-gujarati-wedding-planning-guide/" className="font-semibold text-[#7a6841] underline underline-offset-4">Resort Strategy Matcher</Link>, or book the{" "}
@@ -189,7 +198,7 @@ export default function IndianDestinationWeddingCostPage() {
         ["Room-block guide", "/indian-wedding-room-block-mexico/", "Understand deposits, attrition, concessions, cut-off dates, and provider responsibilities."],
       ].map(([title, href, text]) => <article key={href} className="flex flex-col rounded-2xl border border-[#d9cfbf] bg-white p-8"><h2 className="font-serif text-3xl font-semibold">{title}</h2><p className="mt-4 flex-1 leading-7 text-[#4d403a]">{text}</p><Link href={href} className="mt-6 font-semibold text-[#7a6841] underline underline-offset-4">Open this resource</Link></article>)}</div></div></section>
 
-      <section className="px-6 py-20 sm:py-24"><div className="mx-auto max-w-5xl"><div className="text-center"><p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#7a6841]">Cost FAQ</p><h2 className="mt-3 font-serif text-4xl font-semibold sm:text-5xl">Answers before you set the target</h2></div><div className="mt-10 grid gap-5 md:grid-cols-2">{faqItems.map((faq) => <article key={faq.question} className="rounded-2xl border border-[#e6dfd5] bg-white p-8"><h3 className="font-serif text-2xl font-semibold">{faq.question}</h3><p className="mt-4 leading-7 text-[#4d403a]">{faq.answer}</p></article>)}</div><p className="mt-8 text-sm leading-6 text-[#5e4a40]">Reviewed December 21, 2026. Prices, availability, taxes, service charges, exchange rates, vendor rules, and resort terms can change. Use current written proposals and qualified legal, tax, insurance, immigration, or travel professionals where appropriate.</p></div></section>
+      <section className="px-6 py-20 sm:py-24"><div className="mx-auto max-w-5xl"><div className="text-center"><p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#7a6841]">Cost FAQ</p><h2 className="mt-3 font-serif text-4xl font-semibold sm:text-5xl">Answers before you set the target</h2></div><div className="mt-10 grid gap-5 md:grid-cols-2">{faqItems.map((faq) => <article key={faq.question} className="rounded-2xl border border-[#e6dfd5] bg-white p-8"><h3 className="font-serif text-2xl font-semibold">{faq.question}</h3><p className="mt-4 leading-7 text-[#4d403a]">{faq.answer}</p></article>)}</div><p className="mt-8 text-sm leading-6 text-[#5e4a40]">Reviewed December 22, 2026. Prices, availability, taxes, service charges, exchange rates, vendor rules, and resort terms can change. Use current written proposals and qualified legal, tax, insurance, immigration, or travel professionals where appropriate.</p></div></section>
 
       <section className="bg-[#7a6841] px-6 py-20 text-center text-white"><div className="mx-auto max-w-3xl"><h2 className="font-serif text-4xl font-semibold !text-white sm:text-5xl">Turn the budget into a decision</h2><p className="mt-5 text-lg leading-8 !text-white/85">Start with the free planning tools. If you need a written review of your guest count, events, travel obligations, and up to two current proposals, begin with the free consultation and optional $300 feasibility plan.</p><Link href="/schedule/?service=feasibility" className="mt-8 inline-flex rounded-full bg-white px-8 py-4 text-sm font-semibold !text-[#1f1f1f]">Request a Free 30-Minute Consultation</Link></div></section>
     </main>
