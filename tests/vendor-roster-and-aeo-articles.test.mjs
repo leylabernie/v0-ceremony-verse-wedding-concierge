@@ -118,7 +118,12 @@ test("the Jain and satvik Mexico food guide retains its FAQs, contract clauses, 
   assert.match(satvikFoodGuide, /Washington UBID No\.\s*603189022/)
 
   const slug = "jain-satvik-indian-wedding-food-mexico-resorts-checklist"
-  assert.match(blogIndex, new RegExp(`slug: "${slug}"`))
+  const visiblePosts = blogIndex.match(/const posts = \[([\s\S]*?)\n\];/)
+  assert.ok(visiblePosts, "Missing visible blog posts array")
+  const visibleGuidePost = visiblePosts[1].match(new RegExp(`\\{\\s*slug: "${slug}",([\\s\\S]*?)\\n  \\},`))
+  assert.ok(visibleGuidePost, "Guide is not registered in the visible blog posts array")
+  assert.match(visibleGuidePost[1], /title: "Jain & Satvik Indian Wedding Food at Mexico Resorts \(2026\)"/)
+  assert.match(visibleGuidePost[1], /date: "December 2026"/)
   const destinationSlugs = blogIndex.match(/const destinationPostSlugs = new Set\(\[([\s\S]*?)\]\)/)
   assert.ok(destinationSlugs, "Missing destination post group")
   assert.match(destinationSlugs[1], new RegExp(`"${slug}"`))
