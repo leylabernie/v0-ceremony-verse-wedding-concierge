@@ -38,6 +38,12 @@ const posts = [
     date: "December 2026",
   },
   {
+    slug: "jain-satvik-indian-wedding-food-mexico-resorts-checklist",
+    title: "Jain & Satvik Indian Wedding Food at Mexico Resorts (2026)",
+    description: "A written-contract checklist for Jain and satvik wedding meals at Mexico resorts: ingredient exclusions, separate preparation, eggless desserts, chef access, vendor rules, and clear labels for elders.",
+    date: "December 2026",
+  },
+  {
     slug: "cancun-indian-wedding-hidden-fees-av-decor-vendor-passes",
     title: "Cancún Indian Wedding Hidden Fees: AV, Decor, Vendor Passes & Curfews (2026)",
     description: "Seven hidden-cost scenarios to check in a Cancún Indian wedding proposal: AV and décor, outside-vendor passes, Jain/satvik catering, curfews, Haldi cleanup, room-block credits, and planning scope.",
@@ -218,6 +224,7 @@ const destinationPostSlugs = new Set([
   "indian-destination-wedding-mexico-complete-guide",
   "hidden-resort-fees-4-day-indian-wedding-cancun",
   "cancun-indian-wedding-hidden-fees-av-decor-vendor-passes",
+  "jain-satvik-indian-wedding-food-mexico-resorts-checklist",
   "indian-wedding-catering-mexico-all-inclusive-resorts",
   "how-to-plan-gujarati-hindu-destination-wedding-mexico",
   "mexico-or-punta-cana-indian-destination-wedding",

@@ -95,6 +95,7 @@ const pages: Entry[] = [
   { path: "/vendors/", changeFrequency: "monthly", priority: 0.6, lastModified: new Date("2026-09-08T12:00:00-04:00") },
   { path: "/blog/hidden-resort-fees-4-day-indian-wedding-cancun/", changeFrequency: "monthly", priority: 0.8, lastModified: new Date("2026-09-13T12:00:00Z") },
   { path: "/blog/cancun-indian-wedding-hidden-fees-av-decor-vendor-passes/", changeFrequency: "monthly", priority: 0.8, lastModified: new Date("2026-12-20T00:00:00Z") },
+  { path: "/blog/jain-satvik-indian-wedding-food-mexico-resorts-checklist/", changeFrequency: "monthly", priority: 0.8, lastModified: new Date("2026-12-22T00:00:00Z") },
   { path: "/blog/indian-wedding-catering-mexico-all-inclusive-resorts/", changeFrequency: "monthly", priority: 0.8, lastModified: new Date("2026-12-07T12:00:00-05:00") },
   { path: "/blog/indian-destination-wedding-resort-proposal-traps/", changeFrequency: "monthly", priority: 0.8, lastModified: new Date("2026-12-09T12:00:00-05:00") },
   { path: "/blog/indian-destination-wedding-mexico-cost-breakdown/", changeFrequency: "monthly", priority: 0.85, lastModified: new Date("2026-12-11T12:00:00Z") },
