@@ -28,6 +28,13 @@ const breadcrumbSchema = buildBreadcrumb([
 // so the archive reads chronologically.
 const articles: { slug: string; path: string; title: string; description: string; date: string }[] = [
   {
+    slug: "jain-satvik-indian-wedding-food-mexico-resorts-checklist",
+    path: "/blog/jain-satvik-indian-wedding-food-mexico-resorts-checklist/",
+    title: "Jain & Satvik Indian Wedding Food at Mexico Resorts (2026)",
+    description: "A written-contract checklist for Jain and satvik wedding meals at Mexico resorts: ingredient exclusions, separate preparation, eggless desserts, chef access, vendor rules, and clear labels for elders.",
+    date: "2026-12-22",
+  },
+  {
     slug: "cancun-indian-wedding-hidden-fees-av-decor-vendor-passes",
     path: "/blog/cancun-indian-wedding-hidden-fees-av-decor-vendor-passes/",
     title: "Cancún Indian Wedding Hidden Fees: AV, Decor, Vendor Passes & Curfews (2026) | CeremonyVerse",
