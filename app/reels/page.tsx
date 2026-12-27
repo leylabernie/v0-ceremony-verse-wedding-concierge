@@ -26,6 +26,7 @@ import {
   buildVideoSchema,
 } from "@/lib/seo"
 import { REELS, REEL_LAUNCH_ORDER, reelCoverUrl } from "@/lib/reels"
+import { ReelCtaLink } from "@/components/reels/reel-cta-link"
 
 // The reels were produced in this run; keep the upload date stable so the
 // VideoObject uploadDate does not drift on every deploy.
@@ -93,6 +94,16 @@ export default function ReelsPage() {
             platform. Each one ends with the exact question to ask, and each
             one links to the free tool or guide that answers it.
           </p>
+          <p className="mb-10 max-w-2xl text-base leading-relaxed text-charcoal/75">
+            For the full written version of all of this, start with the{" "}
+            <Link
+              href="/nri-gujarati-wedding-planning-guide/"
+              className="font-semibold text-brushed-gold underline underline-offset-4"
+            >
+              NRI Gujarati destination wedding planning guide
+            </Link>
+            .
+          </p>
 
           <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {orderedReels.map((reel) => (
@@ -129,13 +140,15 @@ export default function ReelsPage() {
                     <p className="mb-4 flex-1 text-sm leading-relaxed text-charcoal/75">
                       {reel.hook}
                     </p>
-                    <Link
+                    <ReelCtaLink
+                      reelId={reel.id}
+                      reelTopic={reel.topic}
                       href={reel.link.path}
                       className="inline-flex items-center gap-1.5 text-sm font-semibold text-brushed-gold underline-offset-4 hover:underline"
                     >
                       {reel.link.label}
                       <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                    </Link>
+                    </ReelCtaLink>
                   </div>
                 </article>
               </li>

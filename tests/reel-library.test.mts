@@ -256,3 +256,41 @@ test('the image sitemap includes a poster frame for every reel', () => {
   assert.ok(route.includes('reelCoverUrl'), 'image sitemap does not pull the reel poster frames')
   assert.ok(route.includes('REELS'), 'image sitemap does not iterate the reel catalogue')
 })
+
+// --- internal linking -----------------------------------------------------
+
+test('the pillar page links to the reels and the reels link back to it', () => {
+  // The topical authority map requires bidirectional linking between the
+  // pillar page and every page in its cluster. The reels are now part of
+  // that cluster, so the link has to exist in both directions.
+  const pillar = readFileSync(
+    join(process.cwd(), 'app', 'nri-gujarati-wedding-planning-guide', 'page.tsx'),
+    'utf-8',
+  )
+  assert.ok(pillar.includes('id="reels"'), 'pillar page has no reels section')
+  assert.ok(
+    pillar.includes('/nri-gujarati-wedding-planning-guide/'),
+    'pillar page does not reference itself from the reels section',
+  )
+
+  const reelPage = readFileSync(join(process.cwd(), 'app', 'reels', '[slug]', 'page.tsx'), 'utf-8')
+  assert.ok(
+    reelPage.includes('/nri-gujarati-wedding-planning-guide/'),
+    'reel pages do not link back to the pillar page',
+  )
+
+  const hub = readFileSync(join(process.cwd(), 'app', 'reels', 'page.tsx'), 'utf-8')
+  assert.ok(
+    hub.includes('/nri-gujarati-wedding-planning-guide/'),
+    'the reel hub does not link to the pillar page',
+  )
+})
+
+test('the pillar page links to at least six reels', () => {
+  const pillar = readFileSync(
+    join(process.cwd(), 'app', 'nri-gujarati-wedding-planning-guide', 'page.tsx'),
+    'utf-8',
+  )
+  const linked = REELS.filter((reel) => pillar.includes(`/reels/${reel.slug}/`))
+  assert.ok(linked.length >= 6, `pillar page links to only ${linked.length} reels`)
+})

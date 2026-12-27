@@ -19,6 +19,8 @@ import {
 import { REELS, reelCoverUrl, type Reel } from "@/lib/reels"
 import { reelLeadBanners } from "@/lib/reel-lead-banners"
 import { ToolLeadBanner } from "@/components/planning-tools/ToolLeadBanner"
+import { ReelVideoPlayer } from "@/components/reels/reel-video-player"
+import { ReelCtaLink } from "@/components/reels/reel-cta-link"
 
 const UPLOAD_DATE = "2026-12-26"
 
@@ -80,18 +82,13 @@ export default async function ReelPage({ params }: Params) {
       <main className="bg-champagne text-charcoal">
         <div className="mx-auto grid max-w-6xl gap-10 px-5 py-12 sm:py-16 lg:grid-cols-[minmax(0,420px)_1fr] lg:gap-14">
           <div>
-            <div className="relative aspect-[9/16] w-full overflow-hidden rounded-2xl bg-midnight-navy shadow-lg">
-              <video
-                className="h-full w-full object-cover"
-                controls
-                playsInline
-                preload="metadata"
-                poster={reelCoverUrl(typed.slug)}
-              >
-                <source src={`/reels/${typed.slug}.mp4`} type="video/mp4" />
-                Your browser does not support embedded video.
-              </video>
-            </div>
+            <ReelVideoPlayer
+              reelId={typed.id}
+              reelTopic={typed.topic}
+              durationSeconds={typed.duration}
+              src={`/reels/${typed.slug}.mp4`}
+              poster={reelCoverUrl(typed.slug)}
+            />
             <p className="mt-3 text-center text-xs text-charcoal/60">
               {typed.duration} seconds · vertical, for Reels, Shorts and TikTok
             </p>
@@ -125,13 +122,15 @@ export default async function ReelPage({ params }: Params) {
                 question in this reel into a line you can paste into your
                 resort contract or email.
               </p>
-              <Link
+              <ReelCtaLink
+                reelId={typed.id}
+                reelTopic={typed.topic}
                 href={typed.link.path}
                 className="inline-flex items-center gap-2 rounded-full bg-midnight-navy px-6 py-3 text-sm font-semibold text-champagne transition-colors hover:bg-brushed-gold hover:text-midnight-navy"
               >
                 Open {typed.link.label}
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
+              </ReelCtaLink>
             </div>
 
             <div className="mt-6 flex flex-wrap gap-3 text-sm">
@@ -147,6 +146,20 @@ export default async function ReelPage({ params }: Params) {
                 className="inline-flex items-center gap-1.5 font-semibold text-brushed-gold underline-offset-4 hover:underline"
               >
                 Free planning tools
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+              {/*
+                The pillar page of the Gujarati NRI planning cluster. Every
+                reel answers one of its questions, so every reel links
+                back to it. That reciprocal link is what tells a search
+                engine the reel belongs to the cluster rather than
+                floating on its own.
+              */}
+              <Link
+                href="/nri-gujarati-wedding-planning-guide/"
+                className="inline-flex items-center gap-1.5 font-semibold text-brushed-gold underline-offset-4 hover:underline"
+              >
+                The full written guide
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>

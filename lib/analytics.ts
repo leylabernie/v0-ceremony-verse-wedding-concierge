@@ -114,12 +114,21 @@ export function getAcquisitionContext(): AcquisitionContext {
 
 export type Calculator = 'resort' | 'shipping' | 'budget' | 'guest';
 export type Audience = 'nri_couple' | 'nri_parent';
+export type ReelEngagementAction =
+  | 'play'
+  | 'watched_50'
+  | 'watched_90'
+  | 'completed'
+  | 'cta_click'
+  | 'tool_click';
+
 export type AnalyticsEvent =
   | { name: 'calc_threshold_triggered'; properties: { calculator: Calculator; threshold_type: string; value: number } }
   | { name: 'calc_cta_clicked'; properties: { calculator: Calculator; cta_target: '30min_consult' | '300_feasibility_plan' | 'outfit_sourcing' | 'whatsapp'; source_rule: string } }
   | { name: 'ai_concierge_intent_classified'; properties: { audience_segment: Audience; primary_topic: string } }
   | { name: 'ai_concierge_lead_converted'; properties: { channel: 'whatsapp' | 'schedule_call'; audience_segment: Audience | 'unclassified' } }
-  | { name: 'geo_referrer_detected'; properties: { engine: 'perplexity' | 'chatgpt' | 'gemini' | 'claude' | 'other_ai'; referrer_url: string } };
+  | { name: 'geo_referrer_detected'; properties: { engine: 'perplexity' | 'chatgpt' | 'gemini' | 'claude' | 'other_ai'; referrer_url: string } }
+  | { name: 'reel_engagement'; properties: { reel_id: string; reel_topic: string; action: ReelEngagementAction } };
 
 /** These events describe interactions, not verified bookings or revenue. */
 export function captureEvent({name, properties}: AnalyticsEvent) {
