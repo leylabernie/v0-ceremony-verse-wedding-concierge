@@ -1,5 +1,6 @@
 import Link from "next/link"
 import { buildBreadcrumb, buildFaqSchema, buildMetadata, JsonLd } from "@/lib/seo"
+import { YOUTUBE_CHANNEL_URL } from "@/lib/youtube"
 
 export const metadata = buildMetadata({
   path: "/faq/",
@@ -41,6 +42,18 @@ export default function FAQPage() {
           <p className="mb-6 text-sm font-medium uppercase tracking-[0.25em] text-[#7a6841]">The Trust Center</p>
           <h1 className="mb-6 font-serif text-4xl font-semibold sm:text-5xl lg:text-6xl">Your Questions, Answered</h1>
           <p className="mx-auto max-w-2xl text-lg leading-8 text-[#4d403a]">Clear answers about Mexico, Jamaica, and Punta Cana planning, provider responsibilities, the free consultation, public starting fees, and optional paid India outfit sourcing.</p>
+          <p className="mx-auto mt-6 max-w-2xl text-[15px] leading-7 text-[#4d403a]">
+            Many of these answers also exist as short video on the{" "}
+            <a
+              href={YOUTUBE_CHANNEL_URL}
+              target="_blank"
+              rel="me noopener noreferrer"
+              className="font-semibold text-[#7a6841] underline"
+            >
+              CeremonyVerse YouTube channel
+            </a>
+            .
+          </p>
         </div>
       </section>
       <section className="px-6 py-16 sm:py-20">

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { YOUTUBE_CHANNEL_URL } from "@/lib/youtube";
 
 /**
  * Lightweight server-rendered footer — added to layout.tsx so it renders
@@ -89,6 +90,14 @@ export function GlobalFooter() {
                 style={{ fontSize: "12px", color: "#7a6841", textDecoration: "none" }}
               >
                 Follow @ceremonyverseweddings on Instagram
+              </a>
+              <a
+                href={YOUTUBE_CHANNEL_URL}
+                target="_blank"
+                rel="me noopener noreferrer"
+                style={{ fontSize: "12px", color: "#7a6841", textDecoration: "none" }}
+              >
+                Watch the CeremonyVerse YouTube channel
               </a>
               <a
                 href="https://www.trustpilot.com/review/ceremonyverse.com"

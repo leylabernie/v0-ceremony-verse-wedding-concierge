@@ -1,5 +1,6 @@
 import Link from "next/link"
 import { buildMetadata, buildBreadcrumb, JsonLd } from "@/lib/seo"
+import { YOUTUBE_CHANNEL_URL } from "@/lib/youtube"
 
 export const metadata = buildMetadata({
   path: "/about/",
@@ -48,6 +49,18 @@ export default function AboutPage() {
             <p className="mb-3 text-xs font-semibold uppercase tracking-[0.22em] text-[#7a6841]">What the experience taught us</p>
             <h2 className="font-serif text-4xl font-semibold sm:text-5xl">Turn wedding complexity into visible decisions</h2>
             <p className="mt-5 text-lg leading-8 text-[#4d403a]">Mini&apos;s family experience shaped the questions, safeguards, and practical support she brings to each planning conversation.</p>
+            <p className="mt-4 text-[15px] leading-7 text-[#4d403a]">
+              The same experience is on video. Watch the{" "}
+              <a
+                href={YOUTUBE_CHANNEL_URL}
+                target="_blank"
+                rel="me noopener noreferrer"
+                className="font-semibold text-[#7a6841] underline"
+              >
+                CeremonyVerse YouTube channel
+              </a>{" "}
+              for short planning checklists and cost breakdowns.
+            </p>
           </div>
           <div className="mt-12 grid gap-6 md:grid-cols-3">
             {[

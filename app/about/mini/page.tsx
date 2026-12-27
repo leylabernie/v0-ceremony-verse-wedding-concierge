@@ -8,6 +8,7 @@ import {
   SITE_EMAIL,
   SITE_PHONE,
 } from "@/lib/seo"
+import { YOUTUBE_CHANNEL_URL } from "@/lib/youtube"
 
 export const metadata = buildMetadata({
   path: "/about/mini/",
@@ -202,6 +203,18 @@ export default function AboutMiniPage() {
               </li>
             ))}
           </ul>
+          <p className="mt-8 text-[15px] leading-7 text-[#4d403a]">
+            I also cover the same questions on video. The{" "}
+            <a
+              href={YOUTUBE_CHANNEL_URL}
+              target="_blank"
+              rel="me noopener noreferrer"
+              className="font-semibold text-[#7a6841] underline"
+            >
+              CeremonyVerse YouTube channel
+            </a>{" "}
+            has short planning checklists and cost breakdowns for the same topics above.
+          </p>
         </div>
       </section>
 

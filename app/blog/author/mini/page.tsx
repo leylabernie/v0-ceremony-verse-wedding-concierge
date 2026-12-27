@@ -6,6 +6,7 @@ import {
   buildPersonSchema,
   JsonLd,
 } from "@/lib/seo"
+import { YOUTUBE_CHANNEL_URL } from "@/lib/youtube"
 
 export const metadata = buildMetadata({
   path: "/blog/author/mini/",
@@ -306,6 +307,18 @@ export default function AuthorMiniArchivePage() {
           </h1>
           <p className="mt-6 text-lg leading-8 text-white/80">
             I&rsquo;m <Link href="/about/mini/" className="text-[#c5a059] underline underline-offset-4">Mini (Bhamini)</Link>, the founder of CeremonyVerse and the author of every guide listed below. Each article is written from firsthand family-wedding experience or from my documented remote-sourcing practice — not generated from a prompt. If you have a question I haven&rsquo;t answered yet, <Link href="/contact/" className="text-[#c5a059] underline underline-offset-4">email me</Link> and I may turn it into the next post.
+          </p>
+          <p className="mt-5 text-lg leading-8 text-white/80">
+            I also cover the same questions on video. The{" "}
+            <a
+              href={YOUTUBE_CHANNEL_URL}
+              target="_blank"
+              rel="me noopener noreferrer"
+              className="text-[#c5a059] underline underline-offset-4"
+            >
+              CeremonyVerse YouTube channel
+            </a>{" "}
+            has short planning checklists and cost breakdowns for the topics below.
           </p>
         </div>
       </section>
