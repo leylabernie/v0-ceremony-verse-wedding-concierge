@@ -14,6 +14,7 @@ const clients = {
   "guest-list": load("../app/planning-tools/guest-list/guest-list-client").GuestListClient,
   "wedding-checklist": load("../app/planning-tools/wedding-checklist/wedding-checklist-client").WeddingChecklistClient,
   "vision-boards": load("../app/planning-tools/vision-boards/vision-boards-client").VisionBoardsClient,
+  "baraat-event-planner": load("../app/planning-tools/baraat-event-planner/baraat-event-planner-client").BaraatEventPlannerClient,
 }
 
 type ClickLink = { href?: string; onClick?: () => void; children?: ReactNode }

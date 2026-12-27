@@ -2,7 +2,7 @@ import { createRequire } from 'node:module'
 const load = createRequire(import.meta.url)
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { existsSync, statSync } from 'node:fs'
+import { existsSync, statSync, readdirSync } from 'node:fs'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { Children, isValidElement, type ReactNode } from 'react'
@@ -235,6 +235,32 @@ test('every reel link destination also has a lead path on its page', () => {
   const banners = reelLeadBanners as Record<string, unknown>
   for (const reel of REELS) {
     assert.ok(banners[reel.id], `${reel.id} has no lead banner to pair with its CTA`)
+  }
+})
+
+test('every reel CTA destination offers a way to start a conversation', () => {
+  // Reel traffic lands on the tool or guide, not on the reel page. If that
+  // destination has no lead path, the traffic converts to nothing.
+  for (const reel of REELS) {
+    const rel = reel.link.path.replace(/^\//, '').replace(/\/$/, '')
+    const dir = join(process.cwd(), 'app', rel)
+    const candidates = [
+      join(dir, 'page.tsx'),
+      join(dir, 'page.tsx'),
+      ...(existsSync(dir) ? readdirSync(dir).map((f) => join(dir, f)) : []),
+    ]
+    const files = candidates.filter((f) => existsSync(f) && f.endsWith('.tsx'))
+    assert.ok(files.length > 0, `${reel.id} CTA destination has no source file: ${dir}`)
+
+    const combined = files.map((f) => readFileSync(f, 'utf-8')).join('\n')
+    const hasSchedule = combined.includes('/schedule/')
+    const hasWhatsApp = /wa\.me\/|api\.whatsapp\.com/.test(combined)
+    const hasContact = combined.includes('/contact/')
+    const hasLeadBanner = combined.includes('ToolLeadBanner')
+    assert.ok(
+      hasSchedule || hasWhatsApp || hasContact || hasLeadBanner,
+      `${reel.id} CTA destination (${reel.link.path}) offers no way to start a conversation`,
+    )
   }
 })
 

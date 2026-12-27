@@ -38,4 +38,15 @@ export const toolLeadBanners = {
     primaryCtaText: "Talk to Mini About Sourcing",
     primaryCtaHref: "/schedule/?from=tool-vision-boards",
   },
+  "baraat-event-planner": {
+    badgeText: "EVENT REQUIREMENTS",
+    title: "Booking a resort for a Baraat, Haldi or Sangeet?",
+    description:
+      "Each event asks the resort for something specific — a clear procession pathway, a lawn with shade and a wash-up station, sound past 10 PM, power that is not shared with the kitchen. Bring your event list and the venue you are considering to a free 30-minute call, and Mini will tell you which requirements to get in writing before you sign.",
+    primaryCtaText: "Book a Free 30-Minute Call",
+    primaryCtaHref: "/schedule/?from=tool-baraat-planner",
+    secondaryCtaText: "Ask on WhatsApp",
+    secondaryCtaHref:
+      "https://api.whatsapp.com/send/?phone=12153419990&text=Hi%20Mini%2C%20I%20used%20the%20Baraat%20and%20Event%20Logistics%20Planner%20and%20want%20to%20ask%20about%20my%20venue%20requirements.&type=phone_number&app_absent=0",
+  },
 } satisfies Record<string, ToolLeadBannerProps>
