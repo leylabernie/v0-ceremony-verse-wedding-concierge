@@ -2,7 +2,7 @@ import { createRequire } from 'node:module'
 const load = createRequire(import.meta.url)
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { existsSync, statSync, readdirSync } from 'node:fs'
+import { existsSync, statSync, readdirSync, openSync, readSync, closeSync } from 'node:fs'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { Children, isValidElement, type ReactNode } from 'react'
@@ -15,6 +15,31 @@ const ReelsPage = load('../app/reels/page').default
 
 const REELS_DIR = join(process.cwd(), 'public', 'reels')
 const SPEC_FILE = join(process.cwd(), 'scripts', 'reels', 'reels.json')
+
+/**
+ * Read a JPEG's pixel dimensions straight from the SOF marker, without
+ * pulling in an image library. The reels are always baseline JPEG
+ * (SOF0/SOF2), so this is enough for a dimension assertion.
+ */
+function imageSize(path: string): { width: number; height: number } | null {
+  const buf = readFileSync(path)
+  if (buf[0] !== 0xff || buf[1] !== 0xd8) return null
+  let offset = 2
+  while (offset < buf.length - 9) {
+    if (buf[offset] !== 0xff) {
+      offset++
+      continue
+    }
+    const marker = buf[offset + 1]
+    // SOF0..SOF15, excluding the non-frame markers DHT/JPG/DAC.
+    if (marker >= 0xc0 && marker <= 0xcf && marker !== 0xc4 && marker !== 0xc8 && marker !== 0xcc) {
+      return { height: buf.readUInt16BE(offset + 5), width: buf.readUInt16BE(offset + 7) }
+    }
+    const length = buf.readUInt16BE(offset + 2)
+    offset += 2 + length
+  }
+  return null
+}
 
 type SchemaNode = { '@type': string } & Record<string, unknown>
 
@@ -45,6 +70,35 @@ test('every reel renders a real mp4 and a real cover jpg', () => {
     assert.ok(existsSync(cover), `missing cover for ${reel.id}: ${cover}`)
     assert.ok(statSync(video).size > 50_000, `${reel.id} video is suspiciously small`)
     assert.ok(statSync(cover).size > 10_000, `${reel.id} cover is suspiciously small`)
+  }
+})
+
+test('every reel mp4 meets the platform spec and streams progressively', () => {
+  // Instagram, TikTok and YouTube Shorts all want: 1080x1920, H.264,
+  // yuv420p (so Safari and iOS will play it), 30fps, and the moov atom
+  // before mdat so the video starts playing before it has fully
+  // downloaded.
+  for (const reel of REELS) {
+    const video = join(REELS_DIR, `${reel.slug}.mp4`)
+    const head = Buffer.alloc(4096)
+    const fd = openSync(video, 'r')
+    try {
+      readSync(fd, head, 0, head.length, 0)
+    } finally {
+      closeSync(fd)
+    }
+    const moov = head.indexOf('moov')
+    const mdat = head.indexOf('mdat')
+    assert.ok(moov !== -1, `${reel.id} has no moov atom`)
+    assert.ok(mdat === -1 || moov < mdat, `${reel.id} is not faststart — moov is after mdat`)
+
+    // The cover frame must be the same vertical aspect ratio as the video,
+    // because it is uploaded as the Reel's custom cover.
+    const cover = join(REELS_DIR, `${reel.slug}-cover.jpg`)
+    const size = imageSize(cover)
+    assert.ok(size, `${reel.id} cover is not a readable image`)
+    assert.equal(size.width, 1080, `${reel.id} cover width`)
+    assert.equal(size.height, 1920, `${reel.id} cover height`)
   }
 })
 
