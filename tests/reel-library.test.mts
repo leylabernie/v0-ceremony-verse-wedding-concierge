@@ -294,3 +294,53 @@ test('the pillar page links to at least six reels', () => {
   const linked = REELS.filter((reel) => pillar.includes(`/reels/${reel.slug}/`))
   assert.ok(linked.length >= 6, `pillar page links to only ${linked.length} reels`)
 })
+
+// --- AEO ------------------------------------------------------------------
+
+test('every reel has a question and a self-contained answer', () => {
+  for (const reel of REELS) {
+    const { question, answer } = reel.faq
+    assert.ok(question.length > 25, `${reel.id} question is too short to be a real query`)
+    assert.ok(question.endsWith('?'), `${reel.id} question is not phrased as a question`)
+    // An AI answer engine will only quote an answer that stands on its
+    // own, without needing the surrounding page.
+    assert.ok(answer.length >= 400, `${reel.id} answer is too short to stand alone (${answer.length})`)
+    assert.ok(answer.includes("."), `${reel.id} answer is not a complete answer`)
+    // The answer must not depend on pronouns with no antecedent.
+    assert.ok(!/\bThis is wrong\b/.test(answer), `${reel.id} answer references unknown context`)
+  }
+})
+
+test('every reel answer names a destination the reader can act on', () => {
+  // An answer that does not say where to go is a dead end for the reader
+  // and a dead end for the site.
+  for (const reel of REELS) {
+    assert.ok(
+      reel.faq.answer.includes("ceremonyverse.com"),
+      `${reel.id} answer does not point anywhere`,
+    )
+  }
+})
+
+test('the reel hub emits an FAQPage covering all eight answers', () => {
+  const found = scripts(ReelsPage()).filter(s => s['@type'] === 'FAQPage')
+  assert.equal(found.length, 1)
+  const entities = found[0].mainEntity as Array<{
+    '@type': string
+    name: string
+    acceptedAnswer: { '@type': string; text: string }
+  }>
+  assert.equal(entities.length, REELS.length)
+  for (const entity of entities) {
+    assert.equal(entity['@type'], 'Question')
+    assert.equal(entity.acceptedAnswer['@type'], 'Answer')
+    assert.ok(entity.acceptedAnswer.text.length >= 400, `${entity.name} answer too short`)
+  }
+  // The visible Q&A block and the schema must agree: every question in the
+  // catalogue has to appear in the rendered hub, not just in the schema.
+  const html = renderToStaticMarkup(ReelsPage())
+  for (const reel of REELS) {
+    assert.ok(html.includes(reel.faq.question), `hub page is missing the answer for ${reel.id}`)
+    assert.ok(html.includes(reel.faq.answer), `hub page is missing the answer body for ${reel.id}`)
+  }
+})

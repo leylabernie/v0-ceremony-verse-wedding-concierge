@@ -21,6 +21,7 @@ import { ArrowRight, Play } from "lucide-react"
 import {
   JsonLd,
   buildBreadcrumb,
+  buildFaqSchema,
   buildMetadata,
   buildVideoListSchema,
   buildVideoSchema,
@@ -73,11 +74,19 @@ const videoListSchema = buildVideoListSchema({
   items: videoSchemas,
 })
 
+/*
+ * Every reel answers one question. Collecting them here means the hub can
+ * answer all eight in one place, which is the shape an AI answer engine
+ * prefers over eight separate pages it has to decide between.
+ */
+const hubFaqSchema = buildFaqSchema(orderedReels.map((reel) => reel.faq))
+
 export default function ReelsPage() {
   return (
     <>
       <JsonLd id="schema-breadcrumb-reels" data={breadcrumbSchema} />
       <JsonLd id="schema-video-list-reels" data={videoListSchema} />
+      <JsonLd id="schema-faq-reels" data={hubFaqSchema} />
 
       <main className="bg-champagne text-charcoal">
         <section className="mx-auto max-w-6xl px-5 py-16 sm:py-24">
@@ -181,6 +190,41 @@ export default function ReelsPage() {
               >
                 Book a planning call
               </Link>
+            </div>
+          </div>
+        </section>
+
+        {/*
+          The written answers, collected. This is the block an AI answer
+          engine lifts from when someone asks one of these questions
+          directly, and it is the same content the FAQPage schema on this
+          page asserts.
+        */}
+        <section className="border-t border-charcoal/10">
+          <div className="mx-auto max-w-3xl px-5 py-16">
+            <h2 className="mb-3 font-serif text-3xl">The questions, answered</h2>
+            <p className="mb-8 text-base leading-relaxed text-charcoal/75">
+              Each answer below is the full version of what the reel covers,
+              written out so you can act on it without watching anything.
+            </p>
+            <div className="space-y-8">
+              {orderedReels.map((reel) => (
+                <article key={reel.id}>
+                  <h3 className="mb-2 font-serif text-xl leading-snug">
+                    {reel.faq.question}
+                  </h3>
+                  <p className="mb-3 text-[15px] leading-7 text-charcoal/80">
+                    {reel.faq.answer}
+                  </p>
+                  <Link
+                    href={`/reels/${reel.slug}/`}
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-brushed-gold underline-offset-4 hover:underline"
+                  >
+                    Watch the {reel.duration}-second reel
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                </article>
+              ))}
             </div>
           </div>
         </section>

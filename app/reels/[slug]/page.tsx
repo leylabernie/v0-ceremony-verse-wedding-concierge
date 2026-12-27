@@ -13,6 +13,7 @@ import { ArrowRight, Play } from "lucide-react"
 import {
   JsonLd,
   buildBreadcrumb,
+  buildFaqSchema,
   buildMetadata,
   buildVideoSchema,
 } from "@/lib/seo"
@@ -74,10 +75,22 @@ export default async function ReelPage({ params }: Params) {
     keywords: typed.keyword,
   })
 
+  /*
+   * The AEO payload. An AI answer engine indexes a question with a
+   * self-contained answer, not a video. Emitting the reel's question and
+   * full answer as FAQPage schema — and showing the same text on the page
+   * — makes the reel quotable and keeps the page's visible content and
+   * its structured data in agreement.
+   */
+  const faqSchema = buildFaqSchema([
+    { question: typed.faq.question, answer: typed.faq.answer },
+  ])
+
   return (
     <>
       <JsonLd id={`schema-breadcrumb-${typed.slug}`} data={breadcrumbSchema} />
       <JsonLd id={`schema-video-${typed.slug}`} data={videoSchema} />
+      <JsonLd id={`schema-faq-${typed.slug}`} data={faqSchema} />
 
       <main className="bg-champagne text-charcoal">
         <div className="mx-auto grid max-w-6xl gap-10 px-5 py-12 sm:py-16 lg:grid-cols-[minmax(0,420px)_1fr] lg:gap-14">
@@ -114,6 +127,16 @@ export default async function ReelPage({ params }: Params) {
                   <li key={i}>{line}</li>
                 ))}
             </ol>
+
+            {/*
+              The written answer behind the reel. This is the text an AI
+              answer engine can quote, and it is the same text the
+              FAQPage schema on this page asserts.
+            */}
+            <section className="mb-8 rounded-2xl border border-charcoal/10 bg-white/70 p-6">
+              <h2 className="mb-3 font-serif text-xl">{typed.faq.question}</h2>
+              <p className="text-[15px] leading-7 text-charcoal/80">{typed.faq.answer}</p>
+            </section>
 
             <div className="rounded-2xl border border-brushed-gold/40 bg-white/70 p-6">
               <h2 className="mb-2 font-serif text-xl">Get the checklist</h2>
