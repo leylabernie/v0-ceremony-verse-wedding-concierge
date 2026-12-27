@@ -17,6 +17,8 @@ import {
   buildVideoSchema,
 } from "@/lib/seo"
 import { REELS, reelCoverUrl, type Reel } from "@/lib/reels"
+import { reelLeadBanners } from "@/lib/reel-lead-banners"
+import { ToolLeadBanner } from "@/components/planning-tools/ToolLeadBanner"
 
 const UPLOAD_DATE = "2026-12-26"
 
@@ -147,6 +149,15 @@ export default async function ReelPage({ params }: Params) {
                 Free planning tools
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
+            </div>
+
+            {/*
+              The conversion step for reel traffic. A viewer who arrived
+              from Instagram, TikTok or a Short has one specific question;
+              this answers it with a person rather than a form.
+            */}
+            <div className="mt-8">
+              <ToolLeadBanner {...reelLeadBanners[typed.id]} />
             </div>
           </div>
         </div>

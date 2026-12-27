@@ -38,8 +38,18 @@ export type ReelPlatformCopy = {
   hashtags: [string, string, string];
 };
 
+export type ReelId =
+  | "r01"
+  | "r02"
+  | "r03"
+  | "r04"
+  | "r05"
+  | "r06"
+  | "r07"
+  | "r08";
+
 export type Reel = {
-  id: string;
+  id: ReelId;
   /** File slug: public/reels/<slug>.mp4 and <slug>-cover.jpg */
   slug: string;
   /** The on-screen headline, and the reel's search intent. */
@@ -263,7 +273,7 @@ export const REELS: Reel[] = [
 ];
 
 /** Stable lookup by reel id. */
-export function getReel(id: string): Reel | undefined {
+export function getReel(id: ReelId): Reel | undefined {
   return REELS.find((r) => r.id === id);
 }
 
@@ -285,7 +295,7 @@ export function getReelBySlug(slug: string): Reel | undefined {
  * source photograph with a neighbour in the order below, so never post
  * two of them back to back.
  */
-export const REEL_LAUNCH_ORDER: string[] = [
+export const REEL_LAUNCH_ORDER: ReelId[] = [
   "r04", // room block — broadest pain point, proven post #1 on the site
   "r02", // catering / Jain — answer-first checklist, strong search intent
   "r01", // baraat — emotionally specific, own-family story

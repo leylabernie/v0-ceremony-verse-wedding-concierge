@@ -9,6 +9,7 @@ import { Children, isValidElement, type ReactNode } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { JsonLd, buildVideoSchema, buildVideoListSchema } from '../lib/seo'
 import { REELS, REEL_LAUNCH_ORDER, reelCoverUrl, reelVideoUrl } from '../lib/reels'
+import { reelLeadBanners } from '../lib/reel-lead-banners'
 
 const ReelsPage = load('../app/reels/page').default
 
@@ -206,4 +207,52 @@ test('no reel caption invents a resort beyond the three published ones', () => {
       )
     }
   }
+})
+
+// --- conversion path ------------------------------------------------------
+
+test('every reel has a lead banner with a reel-scoped attribution key', () => {
+  const banners = reelLeadBanners as Record<string, { primaryCtaHref: string; secondaryCtaHref?: string }>
+  for (const reel of REELS) {
+    const banner = banners[reel.id]
+    assert.ok(banner, `${reel.id} has no lead banner`)
+    // The from= key is how the team tells which reel produced the lead.
+    assert.match(
+      banner.primaryCtaHref,
+      new RegExp(`[?&]from=reel-${reel.id}(?:&|$)`),
+      `${reel.id} lead banner does not carry from=reel-${reel.id}`,
+    )
+    assert.match(banner.primaryCtaHref, /^\/schedule\//, `${reel.id} lead banner must point at /schedule/`)
+    if (banner.secondaryCtaHref) {
+      assert.match(banner.secondaryCtaHref, /wa\.me|api\.whatsapp\.com/, `${reel.id} secondary CTA must be WhatsApp`)
+    }
+  }
+})
+
+test('every reel link destination also has a lead path on its page', () => {
+  // The reel CTA sends people to a tool or guide; the banner on the same
+  // page converts them. Both must exist.
+  const banners = reelLeadBanners as Record<string, unknown>
+  for (const reel of REELS) {
+    assert.ok(banners[reel.id], `${reel.id} has no lead banner to pair with its CTA`)
+  }
+})
+
+// --- GEO surfaces ---------------------------------------------------------
+
+test('llms.txt lists the reel hub and every reel permalink', () => {
+  const llms = readFileSync(join(process.cwd(), 'public', 'llms.txt'), 'utf-8')
+  assert.ok(llms.includes('https://www.ceremonyverse.com/reels/'), 'llms.txt is missing the reel hub')
+  for (const reel of REELS) {
+    assert.ok(
+      llms.includes(`https://www.ceremonyverse.com/reels/${reel.slug}/`),
+      `llms.txt is missing ${reel.slug}`,
+    )
+  }
+})
+
+test('the image sitemap includes a poster frame for every reel', () => {
+  const route = readFileSync(join(process.cwd(), 'app', 'sitemap-images.xml', 'route.ts'), 'utf-8')
+  assert.ok(route.includes('reelCoverUrl'), 'image sitemap does not pull the reel poster frames')
+  assert.ok(route.includes('REELS'), 'image sitemap does not iterate the reel catalogue')
 })
