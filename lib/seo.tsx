@@ -10,6 +10,7 @@ import type { Metadata } from "next"
 import React from "react"
 import { mexicoPackages } from "@/lib/mexico-packages"
 import { destinationFeasibilityPlan } from "@/lib/destination-feasibility-plan"
+import { YOUTUBE_CHANNEL_URL } from "@/lib/youtube"
 
 // Base URL is env-driven so preview/staging deployments can override it;
 // production falls back to the canonical www domain. Trailing slash stripped
@@ -270,6 +271,9 @@ export const AUTHOR_PERSON = {
   knowsAbout: AUTHOR_KNOWS_ABOUT,
   sameAs: [
     "https://www.instagram.com/ceremonyverseweddings/",
+    // YouTube channel — connects the founder's video entity to this profile
+    // so Google and AI answer engines can attribute the channel to Mini.
+    YOUTUBE_CHANNEL_URL,
     "https://wa.me/12153419990",
   ],
   address: {
@@ -617,6 +621,9 @@ export function buildLocalBusinessSchema(): object {
     sameAs: [
       "https://wa.me/12153419990",
       "https://www.instagram.com/ceremonyverseweddings/",
+      // YouTube channel — binds the channel entity to the business so the
+      // channel inherits this domain's topical authority.
+      YOUTUBE_CHANNEL_URL,
       // Booking portal — apex-canonical. Declaring it in sameAs tells crawlers
       // and AI scrapers that both domains are one business identity.
       "https://ceremonyversetravel.com",
@@ -789,6 +796,9 @@ export function buildOrganizationSchema(): object {
     sameAs: [
       "https://wa.me/12153419990",
       "https://www.instagram.com/ceremonyverseweddings/",
+      // YouTube channel — same business identity; also the referral path that
+      // sends this domain's authority to the channel.
+      YOUTUBE_CHANNEL_URL,
       // Booking portal — apex-canonical, same business identity as the main site.
       "https://ceremonyversetravel.com",
     ],
