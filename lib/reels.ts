@@ -1,0 +1,307 @@
+/**
+ * CeremonyVerse reel catalogue.
+ *
+ * Single source of truth for everything about a published reel:
+ *  - the rendered media (public/reels/<slug>.mp4 + <slug>-cover.jpg)
+ *  - the per-platform posting copy (Instagram, TikTok, YouTube Shorts)
+ *  - the destination each CTA points at
+ *  - the launch order
+ *
+ * The render script (scripts/reels/make_reels.py) owns the *visual* spec.
+ * This module owns the *distribution* spec. They are kept in sync by the
+ * `id` field, which both sides share.
+ *
+ * Voice rule (per instagram-launch-assets.md): Mini speaks in first person.
+ * Never post as the brand talking about itself in the third person, and
+ * never invent client stories, numbers, or resort names beyond what the
+ * site already publishes.
+ */
+
+/** Where a reel's CTA sends the viewer. All paths are verified live routes. */
+export type ReelLink = {
+  /** Path on ceremonyverse.com, e.g. "/blog/…". No trailing slash. */
+  path: string;
+  /** Human label used in the caption, e.g. "the Jain catering checklist". */
+  label: string;
+};
+
+export type ReelPlatformCopy = {
+  /** Instagram Reels caption — the longest form, allows a full story. */
+  instagram: string;
+  /** TikTok caption — shorter, punchier, one idea. */
+  tiktok: string;
+  /** YouTube Shorts title — query-first, front-loaded keyword. */
+  youtubeTitle: string;
+  /** YouTube Shorts description — short, links out once. */
+  youtubeDescription: string;
+  /** Exactly three hashtags, per the ongoing Shorts rule. */
+  hashtags: [string, string, string];
+};
+
+export type Reel = {
+  id: string;
+  /** File slug: public/reels/<slug>.mp4 and <slug>-cover.jpg */
+  slug: string;
+  /** The on-screen headline, and the reel's search intent. */
+  title: string;
+  /** One-line topic cluster this reel belongs to. */
+  topic: string;
+  /** Duration in seconds. */
+  duration: number;
+  /** The spoken/on-screen hook — the first 3 seconds. */
+  hook: string;
+  /** Where the CTA goes. */
+  link: ReelLink;
+  /** Alt text for the cover image (accessibility + image SEO). */
+  coverAlt: string;
+  /** Primary search phrase this reel answers. */
+  keyword: string;
+  copy: ReelPlatformCopy;
+};
+
+export const REELS: Reel[] = [
+  {
+    id: "r01",
+    slug: "baraat-horse",
+    title: "The horse almost ruined the baraat",
+    topic: "baraat-planning",
+    duration: 14,
+    hook: "The resort had a horse. What it did not have was a horse trained for 150 people and a dhol.",
+    link: {
+      path: "/planning-tools/baraat-event-planner",
+      label: "the free Baraat & Event Logistics Planner",
+    },
+    coverAlt:
+      "Indian wedding baraat in pink and mint sherwanis dancing outside a resort in Cancun, Mexico",
+    keyword: "indian wedding baraat planner mexico",
+    copy: {
+      instagram:
+        "The baraat almost didn't happen at our 2019 wedding.\n\nThe resort had a horse. What the resort did not have was a horse trained for the noise and movement of a 150-person baraat behind a dhol. We found out the day before — from the equestrian vendor, casually, like it was a small thing.\n\nThat's when I learned: resorts are built for one-night weddings. Our events ask for a 400-meter unobstructed pathway, a Haldi lawn with shade and a wash-up station, a Sangeet with sound past 10 PM, and power that isn't shared with the kitchen.\n\nI turned every one of those lessons into a free checklist builder. Tick the events you're hosting — Ganesh Puja, Mehndi, Sangeet, Baraat, Vidai, Reception — pick your procession type, and it generates the exact resort venue requirements to get in writing before you sign.\n\nThe horse question alone is worth it.\n\nFree tool in bio — ceremonyverse.com, Planning Tools → Baraat & Event Logistics Planner.",
+      tiktok:
+        "The resort had a horse. What it did not have was a horse trained for 150 people and a dhol. We found out the day before.\n\nAsk what the resort's animal vendor has actually handled before you book. Free checklist in bio.",
+      youtubeTitle: "Baraat at a Mexico resort: the horse almost ruined it",
+      youtubeDescription:
+        "What the resort's animal vendor has actually handled matters. Ask before you book. Free baraat checklist: ceremonyverse.com/planning-tools/baraat-event-planner",
+      hashtags: ["#Baraat", "#IndianWedding", "#DestinationWeddingMexico"],
+    },
+  },
+  {
+    id: "r02",
+    slug: "vegetarian-is-not-jain",
+    title: "\"Vegetarian\" is not the same as Jain",
+    topic: "catering",
+    duration: 14,
+    hook: "At an all-inclusive resort, that difference can unravel your whole menu.",
+    link: {
+      path: "/blog/jain-satvik-indian-wedding-food-mexico-resorts-checklist",
+      label: "the Jain catering checklist",
+    },
+    coverAlt:
+      "Indian bride and groom in red wedding attire seated under a floral mandap",
+    keyword: "jain satvik indian wedding food mexico resorts checklist",
+    copy: {
+      instagram:
+        "\"Vegetarian\" is not the same as Jain. And at an all-inclusive resort, that difference can unravel your entire wedding menu.\n\nAt our 2019 wedding, the resort kitchen tried hard — but they couldn't make a Jain version of every dish, because we never put the requirement in writing early enough. The Jain guests were fed. Barely, and late. I started a notebook that night of every question I wished I'd asked.\n\nThat notebook became a contract-ready checklist: no onion, garlic, or root vegetables. Separate cookware. Eggless cake. A live chef on site. A labeled corner for Jain plates. Six clauses you can paste straight into your resort contract.\n\nThe deadlines matter more than the checklist, too: specialty chef requests go to the resort 180 days out, strict Jain-Satvik-Halal ingredients lock at 90 days, and the traveling vendor meal count finalizes at 30.\n\nFree in bio — ceremonyverse.com, Blog → Jain & Satvik Indian Wedding Food in Mexico.",
+      tiktok:
+        "\"Vegetarian\" is not the same as Jain. We never put it in writing early enough, so the Jain guests were fed. Barely, and late.\n\nPut it in writing BEFORE you sign. Six clauses in the link in bio.",
+      youtubeTitle: "Jain vs vegetarian at an all-inclusive resort: 6 clauses to put in writing",
+      youtubeDescription:
+        "No onion, garlic, root vegetables. Separate cookware. Eggless cake. Live chef. Labeled corner. Six contract-ready clauses: ceremonyverse.com/blog/jain-satvik-indian-wedding-food-mexico-resorts-checklist",
+      hashtags: ["#JainWedding", "#IndianWeddingFood", "#DestinationWeddingMexico"],
+    },
+  },
+  {
+    id: "r03",
+    slug: "mandap-staging-mismatch",
+    title: "The mandap was built to spec. It did not fit.",
+    topic: "resort-proposal",
+    duration: 13,
+    hook: "Our decorator built it exactly as designed. The resort required their own staging for the platform.",
+    link: {
+      path: "/blog/indian-destination-wedding-resort-proposal-traps",
+      label: "the resort proposal traps guide",
+    },
+    coverAlt:
+      "Indian bride in a red lehenga standing in a decorated marble mandap at a destination wedding",
+    keyword: "indian destination wedding resort proposal traps",
+    copy: {
+      instagram:
+        "The mandap was built to spec. It did not fit.\n\nAt our 2019 wedding, our decorator built the mandap exactly as it was designed in the approved renderings. The problem wasn't our decorator. The problem was that the resort required their own staging for the platform, and their staging had a size constraint we were never told about.\n\nTwo people from two different companies were both doing their job correctly. The plan was still wrong.\n\nThis is the trap most families walk into: you approve a mandap design before anyone confirms which staging the resort provides, how big it can be, what it can carry, and whether the resort's own setup even permits your structure.\n\nSo before you approve any mandap design, ask the resort four questions:\n\n→ Do you provide the platform, or does the decorator?\n→ What are the maximum width, depth and weight?\n→ What does your staging look like? Send photos.\n→ Can we build on it, or does it have to be freestanding?\n\nThen send that answer to your decorator in writing.\n\nFree guide in bio — ceremonyverse.com, Blog → Indian Destination Wedding Resort Proposal Traps.",
+      tiktok:
+        "The mandap was built to spec. It did not fit. The resort required their own staging — and had a size constraint nobody told us about.\n\nAsk which staging the resort requires BEFORE you approve the design.",
+      youtubeTitle: "Mandap sizing trap: ask which staging the resort requires first",
+      youtubeDescription:
+        "Your decorator can be right and the plan can still be wrong. Ask about platform width, depth, weight and photos before approving the design. Guide: ceremonyverse.com/blog/indian-destination-wedding-resort-proposal-traps",
+      hashtags: ["#IndianWeddingMandap", "#DestinationWedding", "#WeddingPlanningTips"],
+    },
+  },
+  {
+    id: "r04",
+    slug: "room-block-buildings",
+    title: "We asked for the rate. We never asked for the building.",
+    topic: "room-block",
+    duration: 14,
+    hook: "The rate was good. The block was split across two buildings.",
+    link: {
+      path: "/planning-tools/guest-list",
+      label: "the Room-Block Matrix Calculator",
+    },
+    coverAlt:
+      "Two women in pastel sarees walking together at a destination wedding in Riviera Maya, Mexico",
+    keyword: "indian destination wedding room block building placement",
+    copy: {
+      instagram:
+        "Nobody warns you that the room block is where Indian destination weddings hurt the most.\n\nAt my family's 2023 wedding in the Riviera Maya, the resort gave us a great room-block rate — and then split the block across two buildings. Our elderly aunts and uncles got rooms a ten-minute walk from the main lobby. No elevator access for the young families. We had asked for the rate. We never asked for the building.\n\nSo I built a free tool that asks the questions your resort salesperson won't:\n\n→ How many rooms do 120 guests actually need? (It's not 60 — traditional family distribution needs a buffer.)\n→ How many of those must be accessible, lobby-level rooms for grandparents?\n→ How many King rooms versus Double-Queen rooms when half your guests arrive as family units with kids?\n\nMove two sliders, enter your guest count, and the full matrix builds itself.\n\nIt's free, it takes two minutes, and it's in our bio — ceremonyverse.com, Planning Tools → Guest List & Room-Block Matrix.",
+      tiktok:
+        "We asked for the rate. We never asked for the building. Grandparents got a 10-minute walk. Families with kids got no elevator.\n\nAsk which building, which floor, and which side of the family. Free tool in bio.",
+      youtubeTitle: "Room block trap: you asked for the rate, not the building",
+      youtubeDescription:
+        "Which building, which floor, which side of the family. Free Room-Block Matrix Calculator: ceremonyverse.com/planning-tools/guest-list",
+      hashtags: ["#RoomBlock", "#SouthAsianWedding", "#DestinationWeddingMexico"],
+    },
+  },
+  {
+    id: "r05",
+    slug: "vendor-meal-at-the-end",
+    title: "The vendor meal charge arrived on the final invoice",
+    topic: "hidden-costs",
+    duration: 13,
+    hook: "Nobody mentioned vendor meals in the proposal.",
+    link: {
+      path: "/blog/cancun-indian-wedding-hidden-fees-av-decor-vendor-passes",
+      label: "the hidden-fees guide",
+    },
+    coverAlt:
+      "Indian wedding party in blue and gold sherwanis standing together at a destination wedding",
+    keyword: "hidden resort fees indian wedding cancun vendor meals",
+    copy: {
+      instagram:
+        "The vendor meal charge arrived on the final invoice.\n\nAt our 2024 wedding in Royalton, Mexico, nobody mentioned vendor meals in the proposal. We had a decorator, a DJ, a mehndi artist and a photographer — four vendors on site. All four stayed over four hours. Under the resort's policy, that means a resort meal for each of them — billed at the vendor rate, not the group rate.\n\nIt wasn't a large number. It was just the kind of line item you find on the last invoice, after the contract is signed and the number is already sunk.\n\nAt an all-inclusive resort, the vendor rules are usually buried. Ask before you sign:\n\n→ Is a vendor meal included, and at what rate?\n→ What counts as \"on site over four hours\"?\n→ Do we pay vendor rooms, and how many nights?\n→ Is there a vendor pass or wristband fee per person, per day?\n→ Are AV and decor subject to the same rules as catering?\n\nThe free guide lists five costs that show up exactly like this — AV, decor, vendor passes and more — with the question to ask that gets each one in writing. Read it before the proposal, not after the invoice.\n\nFree in bio — ceremonyverse.com, Blog → Hidden Fees in a Cancun Indian Wedding.",
+      tiktok:
+        "Nobody mentioned vendor meals in the proposal. Any vendor on site over four hours gets a resort meal — at the vendor rate.\n\nOur decorator, DJ, mehndi artist and photographer. Ask BEFORE you sign, not at the invoice.",
+      youtubeTitle: "Hidden resort fees: the vendor meal charge on the final invoice",
+      youtubeDescription:
+        "Vendor meals, vendor rooms, vendor passes, AV and decor. Five costs that appear after the contract is signed. Free guide: ceremonyverse.com/blog/cancun-indian-wedding-hidden-fees-av-decor-vendor-passes",
+      hashtags: ["#HiddenFees", "#DestinationWedding", "#IndianWeddingPlanner"],
+    },
+  },
+  {
+    id: "r06",
+    slug: "lehenga-live-video",
+    title: "Your parents will ask one question",
+    topic: "outfit-sourcing",
+    duration: 13,
+    hook: "\"Is the embroidery really that heavy in person?\"",
+    link: {
+      path: "/blog/how-to-buy-bridal-lehenga-from-india-usa",
+      label: "the bridal lehenga sourcing guide",
+    },
+    coverAlt:
+      "Indian bride and groom in red and gold wedding attire smiling at their destination wedding",
+    keyword: "how to buy bridal lehenga from india usa",
+    copy: {
+      instagram:
+        "Your parents will ask one question about any bridal lehenga you order from India.\n\n\"Is the embroidery really that heavy in person?\"\n\nPhotos lie. Light lies. Filters lie. A zardozi lehenga that looks like it weighs eight kilos in a photo can weigh four in your hands — and no one can tell that from a listing page.\n\nSo before you pay, do a live video call with the boutique. Not on WhatsApp. Not with a photo they took for you. On a live call, in daylight, and ask for these three things:\n\n→ Blouse stitching — hold it up and show the inside seam.\n→ Skirt flare — have them spin it, so you can see how far it opens.\n→ Border weight — ask them to weigh it, or compare it against something you know.\n\nThen get the measurements of the finished garment, not the body. The difference is where lehengas actually go wrong.\n\nBefore you pay. Not after it ships.\n\nFree guide in bio — ceremonyverse.com, Blog → How to Buy a Bridal Lehenga from India.",
+      tiktok:
+        "Photos lie. Light lies. Filters lie. Your parents will ask: \"Is the embroidery really that heavy in person?\"\n\nDo a live video call. Daylight. Blouse stitching, skirt flare, border weight. Before you pay.",
+      youtubeTitle: "Buying a bridal lehenga from India: the live video call checklist",
+      youtubeDescription:
+        "Blouse stitching, skirt flare, border weight. Check the zardozi density on a live daylight video call before you pay. Guide: ceremonyverse.com/blog/how-to-buy-bridal-lehenga-from-india-usa",
+      hashtags: ["#BridalLehenga", "#IndianBridalWear", "#WeddingOutfitTips"],
+    },
+  },
+  {
+    id: "r07",
+    slug: "outfit-coordination-became-a-business",
+    title: "I coordinated my son's outfits. Then a couple asked.",
+    topic: "outfit-coordination",
+    duration: 13,
+    hook: "That request is why CeremonyVerse exists.",
+    link: {
+      path: "/how-it-works",
+      label: "how the outfit coordination works",
+    },
+    coverAlt:
+      "Indian groom and groomsmen in navy blue and gold sherwanis with dhol drums at a wedding",
+    keyword: "indian wedding outfit coordination nri brides",
+    copy: {
+      instagram:
+        "I coordinated my son's outfits. Then a couple asked.\n\nThe outfit cost one price. The process was the hard part.\n\nMeasuring remotely across time zones. Fabric swatches sent and returned. Written approvals so nobody was guessing. A deadline that could not slip, because the wedding date could not move.\n\nI documented every step of it — because I'd done it once for my own family, and I knew exactly what had to be true for it to work twice.\n\nWhat turned that documentation into a service is the part nobody expects: a written scope with a remedy. If the tailoring does not meet the spec by the deadline, there is a defined next step. That is the whole difference between \"we'll do our best\" and something you can hand a deadline.\n\nSo now it runs for couples whose families are in three different time zones, sourcing from India, with the same written approvals and the same deadline.\n\nIf that's your situation, this is what it looks like — ceremonyverse.com, How It Works.",
+      tiktok:
+        "I coordinated my son's outfits. Then a couple asked. The outfit cost one price. The process was the hard part.\n\nMeasuring remotely, swatches, written approvals, a deadline that could not slip. Now it's a written scope with a remedy.",
+      youtubeTitle: "Remote Indian wedding outfit coordination: how it works",
+      youtubeDescription:
+        "Measuring remotely across time zones, fabric swatches, written approvals and a deadline that cannot slip. A written scope with a remedy: ceremonyverse.com/how-it-works",
+      hashtags: ["#IndianWeddingOutfits", "#WeddingCoordination", "#NRIWedding"],
+    },
+  },
+  {
+    id: "r08",
+    slug: "parents-see-the-ceremony",
+    title: "Your parents will not care how pretty the mandap is",
+    topic: "site-visit",
+    duration: 13,
+    hook: "If they cannot see the ceremony — or if they are sitting in full sun.",
+    link: {
+      path: "/nri-gujarati-parents-guide-destination-wedding",
+      label: "the guide for Indian parents at a destination wedding",
+    },
+    coverAlt:
+      "Indian bride performing a ritual with guests watching at a destination wedding ceremony",
+    keyword: "nri gujarati parents guide destination wedding",
+    copy: {
+      instagram:
+        "Your parents will not care how pretty the mandap is.\n\nIf they cannot see the ceremony — or if they are sitting in full sun for two hours — the mandap did not work for them.\n\nThis is the part of a destination wedding that gets planned from a distance, by people who are 30 and mobile, for parents who are 65 and not. Three things I now check on every site visit:\n\n→ Shade for elders. Where does the sun sit at the ceremony hour, and is there seating under cover? Not \"some shade\" — shade at 2 PM, in the actual ceremony window.\n\n→ Side seating with a clear view of the havan. Can an elder at the side table actually see the fire and the rituals? Sound matters too — can they hear the pheras?\n\n→ How far is the ceremony space from the rooms? For an elder who is not taking the shuttle, \"across the property\" is a real distance in flip-flops and a sari.\n\nAll three, before you sign the resort contract. Not on the walk-through with the salesperson present.\n\nFree guide in bio — ceremonyverse.com, NRI Gujarati Parents → Destination Wedding Guide.",
+      tiktok:
+        "Your parents will not care how pretty the mandap is. If they cannot see the ceremony — or they're sitting in full sun — it did not work for them.\n\nCheck shade for elders, side seating with a view of the havan, and distance from the rooms. Before you sign.",
+      youtubeTitle: "Planning a destination wedding for Indian parents: 3 checks before you sign",
+      youtubeDescription:
+        "Shade for elders, side seating with a clear view of the havan, and distance from the rooms. All before you sign the resort contract. Guide: ceremonyverse.com/nri-gujarati-parents-guide-destination-wedding",
+      hashtags: ["#IndianWeddingPlanning", "#DestinationWeddingMexico", "#NRIParents"],
+    },
+  },
+];
+
+/** Stable lookup by reel id. */
+export function getReel(id: string): Reel | undefined {
+  return REELS.find((r) => r.id === id);
+}
+
+/** Stable lookup by file slug. */
+export function getReelBySlug(slug: string): Reel | undefined {
+  return REELS.find((r) => r.slug === slug);
+}
+
+/**
+ * The launch order.
+ *
+ * Ordered by topic breadth and by the strength of the source story, not by
+ * recency. The two broadest pain points (room block, then catering) open
+ * the run because they reach the largest audience; the founder story (r07)
+ * lands mid-run, once the audience already trusts the expertise; the two
+ * most specific ones (r06 lehenga, r03 mandap) close it.
+ *
+ * r02 and r08 also need a visual separation from r03 — they share a
+ * source photograph with a neighbour in the order below, so never post
+ * two of them back to back.
+ */
+export const REEL_LAUNCH_ORDER: string[] = [
+  "r04", // room block — broadest pain point, proven post #1 on the site
+  "r02", // catering / Jain — answer-first checklist, strong search intent
+  "r01", // baraat — emotionally specific, own-family story
+  "r05", // hidden costs — matches the top-performing Short (1,085 views)
+  "r08", // parents / site visit — widens the audience to parents
+  "r07", // founder story — why CeremonyVerse exists
+  "r06", // lehenga live video — matches the top Short (1,193 views)
+  "r03", // mandap staging — most specific, closes the run
+];
+
+/** Full public URL of a reel's video file. */
+export function reelVideoUrl(slug: string): string {
+  return `/reels/${slug}.mp4`;
+}
+
+/** Full public URL of a reel's cover image. */
+export function reelCoverUrl(slug: string): string {
+  return `/reels/${slug}-cover.jpg`;
+}

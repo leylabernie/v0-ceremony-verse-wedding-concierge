@@ -1,0 +1,177 @@
+[
+  {
+    "id": "r01",
+    "slug": "baraat-horse",
+    "image": "public/images/proof/family-destination-baarat.webp",
+    "duration": 14,
+    "headline": "The horse almost ruined the baraat",
+    "subhead": "Hard Rock Cancun, 2019 — my family's wedding",
+    "captions": [
+      "The resort had a horse.",
+      "What it did not have was a horse trained for 150 people and a dhol.",
+      "We found out the day before.",
+      "Ask what the resort's animal vendor has actually handled before you book."
+    ],
+    "caption_start": 3.4,
+    "caption_gap": 2.1,
+    "caption_dur": 1.9,
+    "cta": "Full checklist: ceremonyverse.com",
+    "zoom_in": false,
+    "focus": [
+      0.45,
+      0.48
+    ]
+  },
+  {
+    "id": "r02",
+    "slug": "vegetarian-is-not-jain",
+    "image": "public/images/proof/family-wedding-mandap-couple.webp",
+    "duration": 14,
+    "headline": "\"Vegetarian\" is not the same as Jain",
+    "subhead": "At an all-inclusive resort, that difference can unravel your whole menu",
+    "captions": [
+      "We never put the requirement in writing early enough.",
+      "The Jain guests were fed. Barely, and late.",
+      "Put these in writing before you sign:",
+      "No onion, garlic, root vegetables.",
+      "Separate cookware. Eggless cake. Live chef. Labeled corner."
+    ],
+    "caption_start": 3.2,
+    "caption_gap": 1.75,
+    "caption_dur": 1.65,
+    "cta": "Free checklist: ceremonyverse.com",
+    "zoom_in": true
+  },
+  {
+    "id": "r03",
+    "slug": "mandap-staging-mismatch",
+    "image": "public/images/bridal-hero.webp",
+    "duration": 13,
+    "headline": "The mandap was built to spec. It did not fit.",
+    "subhead": "Hard Rock Cancun, 2019",
+    "captions": [
+      "Our decorator built it exactly as designed.",
+      "The resort required their own staging for the platform.",
+      "Their staging had a size constraint.",
+      "Ask which staging the resort requires — before you approve the design."
+    ],
+    "caption_start": 3.0,
+    "caption_gap": 2.0,
+    "caption_dur": 1.8,
+    "cta": "Save this for your resort call",
+    "zoom_in": false,
+    "focus": [
+      0.48,
+      0.45
+    ]
+  },
+  {
+    "id": "r04",
+    "slug": "room-block-buildings",
+    "image": "public/images/editorial/riviera-maya-wedding-guest-walk.webp",
+    "duration": 14,
+    "headline": "We asked for the rate. We never asked for the building.",
+    "subhead": "Generations Riviera Maya, Feb 2023 — about 130 guests",
+    "captions": [
+      "The rate was good.",
+      "The block was split across two buildings.",
+      "Grandparents got a 10-minute walk. Families with kids got no elevator.",
+      "Ask which building, which floor, and which side of the family."
+    ],
+    "caption_start": 3.3,
+    "caption_gap": 2.1,
+    "caption_dur": 1.85,
+    "cta": "Room block tool: ceremonyverse.com",
+    "zoom_in": true
+  },
+  {
+    "id": "r05",
+    "slug": "vendor-meal-at-the-end",
+    "image": "public/images/proof/prior-outfit-wedding-party.webp",
+    "duration": 13,
+    "headline": "The vendor meal charge arrived on the final invoice",
+    "subhead": "Royalton, Mexico, 2024 — about 80 guests",
+    "captions": [
+      "Nobody mentioned vendor meals in the proposal.",
+      "Any vendor on site over four hours gets a resort meal — at the vendor rate.",
+      "Our decorator, DJ, mehndi artist and photographer.",
+      "Ask about vendor meals and vendor rooms BEFORE you sign, not at the invoice."
+    ],
+    "caption_start": 3.0,
+    "caption_gap": 2.0,
+    "caption_dur": 1.85,
+    "cta": "The 5 hidden costs: ceremonyverse.com",
+    "zoom_in": false,
+    "focus": [
+      0.5,
+      0.62
+    ]
+  },
+  {
+    "id": "r06",
+    "slug": "lehenga-live-video",
+    "image": "public/images/proof/prior-outfit-couple.webp",
+    "duration": 13,
+    "headline": "Your parents will ask one question",
+    "subhead": "About any bridal lehenga you order from India",
+    "captions": [
+      "\"Is the embroidery really that heavy in person?\"",
+      "Photos lie. Light lies. Filters lie.",
+      "On a live video call with the boutique, check the zardozi density in daylight.",
+      "Blouse stitching. Skirt flare. Border weight.",
+      "Before you pay. Not after it ships."
+    ],
+    "caption_start": 2.8,
+    "caption_gap": 1.9,
+    "caption_dur": 1.8,
+    "cta": "Lehenga sourcing guide: ceremonyverse.com",
+    "zoom_in": true
+  },
+  {
+    "id": "r07",
+    "slug": "outfit-coordination-became-a-business",
+    "image": "public/images/proof/prior-outfit-groomsmen.webp",
+    "duration": 13,
+    "headline": "I coordinated my son's outfits. Then a couple asked.",
+    "subhead": "That request is why CeremonyVerse exists",
+    "captions": [
+      "Measuring remotely across time zones.",
+      "Fabric swatches. Written approvals. A deadline that could not slip.",
+      "The outfit cost one price. The process was the hard part.",
+      "So I documented it.",
+      "Now it is a written scope with a remedy."
+    ],
+    "caption_start": 3.0,
+    "caption_gap": 1.9,
+    "caption_dur": 1.8,
+    "cta": "See how it works: ceremonyverse.com",
+    "zoom_in": true,
+    "focus": [
+      0.49,
+      0.45
+    ]
+  },
+  {
+    "id": "r08",
+    "slug": "parents-see-the-ceremony",
+    "image": "public/images/services-ceremonial2.webp",
+    "duration": 13,
+    "headline": "Your parents will not care how pretty the mandap is",
+    "subhead": "If they cannot see the ceremony — or if they are sitting in full sun",
+    "captions": [
+      "Check shade for elders.",
+      "Check side seating with a clear view of the havan.",
+      "Check how far the ceremony space is from the rooms.",
+      "All three, before you sign the resort contract."
+    ],
+    "caption_start": 3.0,
+    "caption_gap": 2.05,
+    "caption_dur": 1.85,
+    "cta": "Save for your site visit",
+    "zoom_in": false,
+    "focus": [
+      0.33,
+      0.42
+    ]
+  }
+]

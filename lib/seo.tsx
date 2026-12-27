@@ -372,7 +372,19 @@ interface BuildMetadataOpts {
   keywords?: string | string[]
   alternates?: { languages?: Record<string, string> }
   noIndex?: boolean
-  ogType?: "website" | "article" | "profile"
+  ogType?: "website" | "article" | "profile" | "video.other"
+  /**
+   * MP4 for og:video / og:video:type / og:video:secure_url. Platforms
+   * that support it (Facebook, LinkedIn, Slack, iMessage, WhatsApp)
+   * will play the video inline instead of showing a static thumbnail —
+   * which is the difference between a preview and a click.
+   */
+  video?: {
+    url: string
+    type?: string
+    width?: number
+    height?: number
+  }
 }
 
 export function canonicalUrl(path: string): string {
@@ -387,6 +399,11 @@ export function buildMetadata(opts: BuildMetadataOpts): Metadata {
   const serpTitle = formatSerpTitle(opts.title, normalizedPath)
   const serpDescription = formatSerpDescription(opts.description, normalizedPath)
   const ogType = opts.ogType ?? (opts.publishedTime ? "article" : "website")
+  const videoUrl = opts.video
+    ? opts.video.url.startsWith("http")
+      ? opts.video.url
+      : `${SITE_URL}${opts.video.url.startsWith("/") ? "" : "/"}${opts.video.url}`
+    : undefined
 
   return {
     title: serpTitle,
@@ -411,6 +428,18 @@ export function buildMetadata(opts: BuildMetadataOpts): Metadata {
           alt: opts.title,
         },
       ],
+      ...(videoUrl
+        ? {
+            videos: [
+              {
+                url: videoUrl,
+                type: opts.video?.type ?? "video/mp4",
+                width: opts.video?.width ?? 1080,
+                height: opts.video?.height ?? 1920,
+              },
+            ],
+          }
+        : {}),
       ...(ogType === "article" && opts.publishedTime
         ? {
             publishedTime: opts.publishedTime,
@@ -460,6 +489,88 @@ export function buildBreadcrumb(crumbs: { name: string; url: string }[]): object
   }
 }
 
+/**
+ * VideoObject schema for a published short-form reel.
+ *
+ * Search engines and AI answer engines increasingly read video metadata to
+ * decide whether a page answers a question. Each reel gets its own
+ * VideoObject with a real thumbnail, duration, upload date and a
+ * transcript-style description, so the reel can be surfaced as the answer
+ * to the phrase it targets — not just as a link.
+ *
+ * `contentUrl` points at the MP4 on this site; `embedUrl` points at the
+ * reel's own permalink on the site so a player can be rendered without a
+ * third-party iframe.
+ */
+export function buildVideoSchema(opts: {
+  name: string
+  description: string
+  thumbnailPath: string
+  contentPath: string
+  url: string
+  durationSeconds: number
+  uploadDate: string
+  keywords?: string
+  /** True for clips that are specifically about a place. */
+  isLiveStream?: boolean
+}): object {
+  const url = opts.url.startsWith("http") ? opts.url : `${SITE_URL}${opts.url}`
+  const thumbnail = opts.thumbnailPath.startsWith("http")
+    ? opts.thumbnailPath
+    : `${SITE_URL}${opts.thumbnailPath}`
+  const contentUrl = opts.contentPath.startsWith("http")
+    ? opts.contentPath
+    : `${SITE_URL}${opts.contentPath}`
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    name: opts.name,
+    description: opts.description,
+    thumbnailUrl: [thumbnail],
+    uploadDate: opts.uploadDate,
+    duration: `PT${Math.round(opts.durationSeconds)}S`,
+    contentUrl,
+    embedUrl: url,
+    url,
+    // Mini is the on-camera voice in every reel. Reusing the same Person
+    // entity that signs every article keeps the authorship graph consistent.
+    author: AUTHOR_PERSON,
+    publisher: {
+      "@type": "Organization",
+      name: SITE_NAME,
+      url: SITE_URL,
+      logo: buildLogoImageObject(),
+    },
+    ...(opts.keywords ? { keywords: opts.keywords } : {}),
+  }
+}
+
+/**
+ * ItemList of VideoObjects, for the reel hub page.
+ */
+export function buildVideoListSchema(opts: {
+  name: string
+  description: string
+  url: string
+  items: ReturnType<typeof buildVideoSchema>[]
+}): object {
+  const url = opts.url.startsWith("http") ? opts.url : `${SITE_URL}${opts.url}`
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: opts.name,
+    description: opts.description,
+    url,
+    numberOfItems: opts.items.length,
+    itemListElement: opts.items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      item: item,
+    })),
+  }
+}
+
 export function buildBlogPosting(opts: {
   headline: string
   description: string
@@ -469,8 +580,7 @@ export function buildBlogPosting(opts: {
   dateModified?: string
   authorName?: string
   keywords?: string[]
-}): object {
-  const url = opts.url.startsWith("http") ? opts.url : `${SITE_URL}${opts.url}`
+}): object {  const url = opts.url.startsWith("http") ? opts.url : `${SITE_URL}${opts.url}`
   const urlPath = url.replace(SITE_URL, "") || "/"
   const image = resolveContextualImage(urlPath, opts.image)
 

@@ -46,6 +46,7 @@ const companyLinks = [
   { label: "FAQ", href: "/faq/" },
   { label: "Blog", href: "/blog/" },
   { label: "Wedding Planning Tools", href: "/planning-tools/" },
+  { label: "Wedding Planning Reels", href: "/reels/" },
   { label: "Free Guides", href: "/free-guides/" },
   { label: "About", href: "/about/" },
   { label: "Meet Mini — Founder", href: "/about/mini/" },
