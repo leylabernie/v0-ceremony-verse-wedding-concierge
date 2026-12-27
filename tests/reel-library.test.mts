@@ -264,6 +264,31 @@ test('every reel CTA destination offers a way to start a conversation', () => {
   }
 })
 
+test('every reel CTA destination tags its own schedule links with a page-specific key', () => {
+  // A bare /schedule/ link on a guide cannot be traced back to the page
+  // it was clicked from, so the team cannot tell which content produced
+  // the inquiry. Each destination needs its own from= key.
+  for (const reel of REELS) {
+    const rel = reel.link.path.replace(/^\//, '').replace(/\/$/, '')
+    const dir = join(process.cwd(), 'app', rel)
+    const files = readdirSync(dir)
+      .map((f) => join(dir, f))
+      .filter((f) => f.endsWith('.tsx') && existsSync(f))
+
+    const combined = files.map((f) => readFileSync(f, 'utf-8')).join('\n')
+    const scheduleLinks = [...combined.matchAll(/href="\/schedule\/(\?[^"]*)?"/g)].map(
+      (m) => m[1] ?? '',
+    )
+    if (scheduleLinks.length === 0) continue
+
+    const tagged = scheduleLinks.filter((q) => q.includes('from=') && !q.includes('site-navigation') && !q.includes('mobile-consultation'))
+    assert.ok(
+      tagged.length > 0,
+      `${reel.id} CTA destination (${reel.link.path}) has schedule links with no page-specific from= key`,
+    )
+  }
+})
+
 // --- GEO surfaces ---------------------------------------------------------
 
 test('llms.txt lists the reel hub and every reel permalink', () => {
