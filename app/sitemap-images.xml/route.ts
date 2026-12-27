@@ -4,7 +4,12 @@
  * Maps real, verified image assets in /public/images/ across core destination,
  * resort, planning, wardrobe-sourcing, and editorial guide URLs so Google Images
  * and mobile rich results index visual previews across every topic cluster.
+ *
+ * The reel poster frames are included too: they are the thumbnails Google
+ * uses for the VideoObject results on /reels/, and they are the images an
+ * AI answer engine pulls when it decides a reel is worth citing.
  */
+import { REELS, reelCoverUrl } from "@/lib/reels"
 
 const baseUrl = 'https://www.ceremonyverse.com'
 
@@ -166,6 +171,22 @@ const imageSitemapEntries: ImageEntry[] = [
     ],
   },
 ]
+
+// Reel poster frames. One entry per reel permalink plus the hub, so the
+// thumbnails behind each VideoObject are discoverable in Google Images.
+imageSitemapEntries.push(
+  {
+    url: `${baseUrl}/reels/`,
+    images: REELS.map((reel) => ({
+      src: reelCoverUrl(reel.slug),
+      title: reel.title,
+    })),
+  },
+  ...REELS.map((reel) => ({
+    url: `${baseUrl}/reels/${reel.slug}/`,
+    images: [{ src: reelCoverUrl(reel.slug), title: reel.title }],
+  })),
+)
 
 function escapeXml(s: string): string {
   return s

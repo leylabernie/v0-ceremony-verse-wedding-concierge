@@ -244,6 +244,7 @@ export default function NriGujaratiWeddingPlanningGuidePage() {
             <li><a href="#step-4" className="text-[#7a6841] underline underline-offset-4">4. Source outfits from India</a></li>
             <li><a href="#step-5" className="text-[#7a6841] underline underline-offset-4">5. Confirm ceremony-by-ceremony plan</a></li>
             <li><a href="#costs" className="text-[#7a6841] underline underline-offset-4">Complete cost breakdown</a></li>
+            <li><a href="#reels" className="text-[#7a6841] underline underline-offset-4">Watch the answers on video</a></li>
             <li><a href="#ceremonies" className="text-[#7a6841] underline underline-offset-4">The four-day ceremony sequence</a></li>
             <li><a href="#faqs" className="text-[#7a6841] underline underline-offset-4">Frequently asked questions</a></li>
           </ul>
@@ -400,6 +401,53 @@ export default function NriGujaratiWeddingPlanningGuidePage() {
             For the complete line-item breakdown: <Link href="/indian-destination-wedding-cost/" className="text-[#7a6841] underline underline-offset-4">complete Indian destination wedding cost guide</Link>. For the fees resorts don't volunteer: <Link href="/blog/hidden-resort-fees-4-day-indian-wedding-cancun/" className="text-[#7a6841] underline underline-offset-4">hidden resort fees for a 4-day Indian wedding in Cancún</Link>. To model your own: <Link href="/planning-tools/budget-tracker/" className="text-[#7a6841] underline underline-offset-4">free budget tracker</Link>.
           </p>
         </article>
+      </section>
+
+      {/*
+        The same guidance, in 13-15 second form. Every reel below is a
+        question that comes up in this guide, answered on video from the
+        same family-wedding experience the guide is written from. Linking
+        them here keeps the video and the evergreen guide in one cluster
+        instead of two disconnected sets of pages.
+      */}
+      <section id="reels" className="bg-[#f9f6f3] px-6 py-12 scroll-mt-24">
+        <div className="mx-auto max-w-5xl">
+          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.22em] text-[#7a6841]">Watch it instead</p>
+          <h2 className="font-serif text-3xl font-semibold sm:text-4xl">The same answers, in under 15 seconds</h2>
+          <p className="mt-5 max-w-3xl text-lg leading-8 text-[#4d403a]">
+            Each of these is one question from this guide, answered on video
+            from the same family-wedding experience. All of them are published
+            on Instagram Reels, TikTok and YouTube Shorts as well.
+          </p>
+          <ul className="mt-8 grid gap-4 sm:grid-cols-2">
+            {[
+              { href: "/reels/room-block-buildings/", label: "We asked for the rate. We never asked for the building.", note: "Room block" },
+              { href: "/reels/vegetarian-is-not-jain/", label: "\u201cVegetarian\u201d is not the same as Jain", note: "Catering" },
+              { href: "/reels/baraat-horse/", label: "The horse almost ruined the baraat", note: "Baraat" },
+              { href: "/reels/vendor-meal-at-the-end/", label: "The vendor meal charge arrived on the final invoice", note: "Hidden costs" },
+              { href: "/reels/parents-see-the-ceremony/", label: "Your parents will not care how pretty the mandap is", note: "For parents" },
+              { href: "/reels/mandap-staging-mismatch/", label: "The mandap was built to spec. It did not fit.", note: "Resort proposal" },
+            ].map((reel) => (
+              <li key={reel.href}>
+                <Link
+                  href={reel.href}
+                  className="block rounded-xl border border-[#e6dfd5] bg-white p-5 transition-colors hover:border-[#c5a059]"
+                >
+                  <span className="mb-2 block text-[11px] font-semibold uppercase tracking-[0.16em] text-[#8C5D37]">
+                    {reel.note}
+                  </span>
+                  <span className="font-serif text-lg leading-snug text-[#3D2529]">{reel.label}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-6 text-base leading-7 text-[#4d403a]">
+            The full library, including the two reels about{" "}
+            <Link href="/how-it-works/" className="text-[#7a6841] underline underline-offset-4">remote outfit coordination</Link> and{" "}
+            <Link href="/blog/how-to-buy-bridal-lehenga-from-india-usa/" className="text-[#7a6841] underline underline-offset-4">buying a bridal lehenga from India</Link>, is at{" "}
+            <Link href="/reels/" className="text-[#7a6841] underline underline-offset-4">/reels/</Link>.
+          </p>
+        </div>
       </section>
 
       <section id="ceremonies" className="px-6 py-12 scroll-mt-24">

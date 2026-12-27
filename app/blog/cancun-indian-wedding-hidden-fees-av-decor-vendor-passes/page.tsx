@@ -282,7 +282,7 @@ export default function BlogPost() {
               pricing page
             </Link>
             . You can also{" "}
-            <Link href="/schedule/" className="font-semibold text-[#7a6841] underline underline-offset-4">
+            <Link href="/schedule/?from=guide-hidden-fees" className="font-semibold text-[#7a6841] underline underline-offset-4">
               schedule a conversation
             </Link>{" "}
             before choosing a scope.
@@ -306,7 +306,7 @@ export default function BlogPost() {
                 Review Pricing &amp; Scope
               </Link>
               <Link
-                href="/schedule/"
+                href="/schedule/?from=guide-hidden-fees"
                 className="rounded-full border border-[#c5a059] px-7 py-3 font-semibold text-white transition hover:bg-white/10"
               >
                 Schedule a Conversation

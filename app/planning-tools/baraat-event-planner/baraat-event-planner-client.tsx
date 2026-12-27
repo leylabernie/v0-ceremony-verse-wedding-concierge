@@ -2,6 +2,8 @@
 
 import { useMemo, useState } from "react"
 import { trackEvent } from "@/lib/analytics"
+import { ToolLeadBanner } from "@/components/planning-tools/ToolLeadBanner"
+import { toolLeadBanners } from "@/lib/tool-lead-banners"
 
 /**
  * Multi-day Baraat & Event Logistics Planner — client-side checklist builder.
@@ -315,6 +317,16 @@ export function BaraatEventPlannerClient() {
             </p>
           </div>
         </div>
+      </div>
+
+      {/*
+        The download is the tool's job, but the questions this checklist
+        raises are the questions a resort has to answer in writing. The
+        banner is where that becomes a conversation. It never gates the
+        checklist — both are available without an email address.
+      */}
+      <div className="mx-auto mt-12 max-w-6xl">
+        <ToolLeadBanner {...toolLeadBanners["baraat-event-planner"]} />
       </div>
     </section>
   )

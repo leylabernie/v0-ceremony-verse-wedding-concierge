@@ -1,5 +1,6 @@
 import { MetadataRoute } from "next"
 import { SITE_URL } from "@/lib/seo"
+import { REELS } from "@/lib/reels"
 import { venuePlanningGuides } from "@/lib/venue-planning-guides"
 
 const baseUrl = SITE_URL
@@ -122,6 +123,11 @@ const pages: Entry[] = [
   { path: "/portal/", changeFrequency: "weekly", priority: 0.85, lastModified: new Date("2026-12-09T12:00:00-05:00") },
   { path: "/faq/", changeFrequency: "monthly", priority: 0.6 },
   { path: "/privacy/", changeFrequency: "yearly", priority: 0.4 },
+
+  // Reel library. Each reel is a short-form answer to one planning
+  // question and links to the matching tool or guide, so the reels and
+  // the evergreen pages reinforce each other in search.
+  { path: "/reels/", changeFrequency: "weekly", priority: 0.85, lastModified: new Date("2026-12-26T12:00:00Z") },
 ]
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -139,5 +145,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: guideLastModified,
   }))
 
-  return [...staticEntries, ...dynamicEntries]
+  // One sitemap entry per reel permalink. The reels are published video on
+  // Instagram, TikTok and YouTube Shorts; these are their owned, indexable
+  // equivalents, and each carries a VideoObject schema.
+  const reelEntries: MetadataRoute.Sitemap = REELS.map((reel) => ({
+    url: `${baseUrl}/reels/${reel.slug}/`,
+    changeFrequency: "monthly" as const,
+    priority: 0.7,
+    lastModified: new Date("2026-12-26T12:00:00Z"),
+  }))
+
+  return [...staticEntries, ...dynamicEntries, ...reelEntries]
 }

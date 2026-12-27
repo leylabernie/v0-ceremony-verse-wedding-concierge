@@ -30,3 +30,8 @@ CEREMONYVERSE-PROJECT-HANDOFF.md
 
 # local outreach drafts & founder-approval docs (private — never push)
 outreach-drafts/
+
+# reel render scratch (generated frames, scrims, temp text) — never commit
+.reel-build/
+__pycache__/
+*.pyc

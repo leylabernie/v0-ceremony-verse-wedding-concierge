@@ -228,7 +228,7 @@ export default function BlogPost() {
               <Link href="/pricing/" className="rounded-full bg-[#c5a059] px-7 py-3 font-semibold text-[#1f1f1f]">
                 See Pricing
               </Link>
-              <Link href="/schedule/" className="rounded-full border border-[#c5a059] px-7 py-3 font-semibold text-white">
+              <Link href="/schedule/?from=guide-proposal-traps" className="rounded-full border border-[#c5a059] px-7 py-3 font-semibold text-white">
                 Schedule a Free 30-Minute Call
               </Link>
             </div>
