@@ -433,6 +433,35 @@ ends in a tracked action. Watch for:
   but the baraat planner does not, that is a signal about the *offer*, not
   the reel — put the effort into the page, not the video.
 
+### The on-site events that tell the same story
+
+The reel pages fire a `reel_engagement` event with these milestones:
+
+| Action | Meaning |
+|---|---|
+| `play` | Someone pressed play. |
+| `watched_50` | They got halfway. The caption stack is readable at this pace. |
+| `watched_90` | They stayed to the CTA frame. |
+| `completed` | They reached the end. |
+| `tool_click` | They went to the tool or guide instead of booking. |
+
+Read them together with the platform numbers:
+
+- **`watched_90` high, `tool_click` low** — the reel is landing, but the
+  page underneath is not offering a next step that feels like progress. Fix
+  the page, not the reel.
+- **`watched_90` low** — they are leaving before the CTA frame. The caption
+  stack is too slow to read at that pace; shorten the on-screen lines.
+- **`tool_click` high, `generate_lead` low** — people want the free tool and
+  then stop. The tool is the product for this audience. That is a valid and
+  valuable outcome; it is a top-of-the-funnel win, not a failed funnel.
+- **`generate_lead` with `from=reel-<id>`** — a real inquiry that can be
+  traced to a specific reel. This is the number that decides which reel
+  gets made next.
+
+The attribution key on each lead is the reel id, so the lead record tells
+you exactly which video produced it. Sort by that before judging any reel.
+
 ---
 
 ## 6. Rules that do not change
@@ -453,7 +482,62 @@ ends in a tracked action. Watch for:
 
 ---
 
-## 7. Rebuilding the media
+## 7. What is already live on the site
+
+The reels are not only on the social platforms. Each one has an owned,
+indexable page that the search engines and the AI answer engines read. You
+do not need to do anything for this to work — it is already deployed — but
+it is worth knowing what it does, because it changes what a reel is for.
+
+### The pages
+
+- `https://www.ceremonyverse.com/reels/` — the hub. All eight reels, and
+  below them a "The questions, answered" section carrying the full written
+  answer for each reel.
+- `https://www.ceremonyverse.com/reels/<slug>/` — one page per reel. The
+  video, the transcript of what it says, the full written answer, the link
+  to the tool, and a lead banner.
+
+### What the schema does
+
+| Markup | What it does |
+|---|---|
+| `VideoObject` per reel | Tells a search engine the page contains a 13–15 second video, with a thumbnail, duration and upload date. Eligible for video results. |
+| `ItemList` on the hub | Says the hub is an ordered list of eight videos, in launch order. |
+| `FAQPage` per reel | Makes the reel quotable. An AI answer engine lifts a question-and-answer pair, and the page it lifts from is the one carrying the video and the tool. |
+| `FAQPage` on the hub | Collects all eight answers in one place, which is the shape an answer engine prefers over eight pages to choose between. |
+| `og:video` | Makes link previews play the reel instead of showing a static frame, on Facebook, LinkedIn, WhatsApp, Slack and iMessage. |
+| Sitemap + image sitemap | Gets the reel pages and poster frames indexed, including in Google Images. |
+| `llms.txt` | Lists the hub and all eight reels for AI crawlers that read it. |
+
+### Why the reel pages link back to the pillar guide
+
+The pillar page — `/nri-gujarati-wedding-planning-guide/` — is the head-term
+target for the whole Gujarati NRI planning cluster. It now carries a "Watch
+it instead" section linking six of the reels, and every reel page links back
+to it. That reciprocal linking is what tells a search engine the reels are
+part of the cluster rather than eight unrelated pages competing with it.
+
+### The conversion path on a reel page
+
+```
+reel on Instagram / TikTok / Shorts
+        ↓
+/reels/<slug>/ on ceremonyverse.com
+        ↓                    ↓
+tool_click              lead banner
+(free tool or guide)    (/schedule/?from=reel-<id>)
+        ↓                    ↓
+free use, no signup      generate_lead, attributable to one reel
+```
+
+Both branches are tracked, so you can tell whether a reel is producing
+consultations or producing tool usage. Both are wins; they just need
+different follow-up.
+
+---
+
+## 8. Rebuilding the media
 
 ```bash
 # all eight
