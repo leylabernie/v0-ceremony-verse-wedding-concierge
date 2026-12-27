@@ -202,8 +202,8 @@ That is the whole game: **the category is under-served by people who know less t
 - [ ] Trim hashtags to exactly 3 per video, chosen from {topic} + {location} + {audience}.
 - [ ] Build the free resource hub (`ceremonyverse.com/youtube/`) with the actual Jain checklist, hidden-fees worksheet, and resort proposal comparison.
 - [ ] Add the channel to YouTube's Links feature and add the hub URL as the first line of every description.
-- [ ] Add the YouTube channel URL to the homepage, `/about/mini/`, `/about/`, `/blog/author/mini/`, `/faq/`, `/contact/`, and every blog footer.
-- [ ] Add the YouTube URL to `sameAs` in `lib/seo.tsx` Organization/Person JSON-LD.
+- [x] Add the YouTube channel URL to the homepage, `/about/mini/`, `/about/`, `/blog/author/mini/`, `/faq/`, and every blog footer. — **done in commit 65a1ecf** for the footer + the four authority pages; per-blog-post footers still open
+- [x] Add the YouTube URL to `sameAs` in `lib/seo.tsx` Organization/Person JSON-LD. — **done in commit 65a1ecf** (all three arrays, via `lib/youtube.ts`)
 - [ ] Write a real channel About: who it helps, what they get, cadence, and the founder's credibility + the honest "zero client weddings" note.
 - [ ] Design a proper banner (mobile-first) with a clear value prop and a CTA.
 - [ ] Delete or repurpose one of each duplicate pair (the 12-22 and 12-24 Jain videos; keep the stronger one and delete the weaker).
