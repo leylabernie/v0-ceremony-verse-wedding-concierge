@@ -617,7 +617,13 @@ export function buildServiceSchema(opts: {
   url: string
   image?: string
   category?: string
-  offers?: { name: string; price: number; description?: string }[]
+  offers?: {
+    name: string
+    price: number
+    description?: string
+    url?: string
+    isStartingPrice?: boolean
+  }[]
   areaServed?: string | string[]
 }): object {
   const url = opts.url.startsWith("http") ? opts.url : `${SITE_URL}${opts.url}`
@@ -641,16 +647,34 @@ export function buildServiceSchema(opts: {
           hasOfferCatalog: {
             "@type": "OfferCatalog",
             name: opts.name,
-            itemListElement: opts.offers.map((offer) => ({
-              "@type": "Offer",
-              itemOffered: {
-                "@type": "Service",
-                name: offer.name,
-                description: offer.description ?? "",
-              },
-              price: String(offer.price),
-              priceCurrency: "USD",
-            })),
+            itemListElement: opts.offers.map((offer) => {
+              const offerUrl = offer.url
+                ? offer.url.startsWith("http")
+                  ? offer.url
+                  : `${SITE_URL}${offer.url}`
+                : undefined
+              return {
+                "@type": "Offer",
+                ...(offerUrl ? { url: offerUrl } : {}),
+                itemOffered: {
+                  "@type": "Service",
+                  name: offer.name,
+                  description: offer.description ?? "",
+                  ...(offerUrl ? { url: offerUrl } : {}),
+                },
+                price: String(offer.price),
+                priceCurrency: "USD",
+                ...(offer.isStartingPrice
+                  ? {
+                      priceSpecification: {
+                        "@type": "PriceSpecification",
+                        minPrice: offer.price,
+                        priceCurrency: "USD",
+                      },
+                    }
+                  : {}),
+              }
+            }),
           },
         }
       : {}),
@@ -773,6 +797,11 @@ export function buildLocalBusinessSchema(): object {
             url: `${SITE_URL}/pricing/`,
             price: String(service.numericPrice),
             priceCurrency: "USD",
+            priceSpecification: {
+              "@type": "PriceSpecification",
+              minPrice: service.numericPrice,
+              priceCurrency: "USD",
+            },
             availability: "https://schema.org/InStock",
             seller: { "@id": `${SITE_URL}#business` },
             itemOffered: {

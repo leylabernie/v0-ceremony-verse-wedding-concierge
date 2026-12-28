@@ -1,4 +1,4 @@
-import { buildFaqSchema, JsonLd } from "@/lib/seo"
+import { buildFaqSchema, buildServiceSchema, JsonLd } from "@/lib/seo"
 import Image from "next/image"
 import Link from "next/link"
 import { destinationPackagePricingNote, mexicoAvailabilityMessage, mexicoPackages } from "@/lib/mexico-packages"
@@ -189,10 +189,79 @@ const startingRoutes = [
   },
 ]
 
+const homeServiceSchema = buildServiceSchema({
+  name: "Gujarati & Hindu Destination Wedding Planning & India Outfit Sourcing",
+  description:
+    "Gujarati and Hindu destination-wedding planning across Mexico, Jamaica, and Punta Cana for U.S. and Canadian families, starting with a free 30-minute consultation and optional $300 Feasibility & Action Plan, plus separate flat-fee India wedding-outfit sourcing tiers from $150 to $2,499.",
+  url: "/",
+  image: "/images/proof/family-destination-baarat.webp",
+  category: "Destination Wedding Planning & India Outfit Sourcing",
+  areaServed: [
+    "United States",
+    "Canada",
+    "Mexico",
+    "Jamaica",
+    "Punta Cana, Dominican Republic",
+  ],
+  offers: [
+    {
+      name: "Free 30-Minute Consultation",
+      price: 0,
+      description:
+        "Review your destination, timeframe, estimated guest count, event plan, budget scope, and open questions. Requires no payment or contract.",
+      url: "/schedule/",
+    },
+    {
+      name: destinationFeasibilityPlan.name,
+      price: destinationFeasibilityPlan.price,
+      description: destinationFeasibilityPlan.description,
+      url: destinationFeasibilityPlan.href,
+    },
+    ...mexicoPackages
+      .filter((tier): tier is typeof tier & { numericPrice: number } => typeof tier.numericPrice === "number")
+      .map((tier) => ({
+        name: tier.name,
+        price: tier.numericPrice,
+        description: tier.description,
+        url: "/pricing/",
+        isStartingPrice: true,
+      })),
+    {
+      name: "Groom Outfit Sourcing",
+      price: 150,
+      description:
+        "One groom outfit sourced from India with live video review, measurements, approvals, and delivery support. Products, stitching, shipping, and import charges are separate.",
+      url: "/pricing/#sourcing",
+    },
+    {
+      name: "Bridal Lehenga Sourcing",
+      price: 200,
+      description:
+        "One bridal lehenga sourced from India with free jewelry recommendations, live video review, measurements, approvals, and delivery support. Products, stitching, shipping, and import charges are separate.",
+      url: "/pricing/#sourcing",
+    },
+    {
+      name: "Guided Sourcing",
+      price: 799,
+      description:
+        "India wedding-outfit sourcing for bride, groom, parents, and two siblings with live video review, measurements, approvals, and delivery support. Products, stitching, shipping, and import charges are separate.",
+      url: "/pricing/#sourcing",
+    },
+    {
+      name: "Full Bridal Concierge",
+      price: 2499,
+      description:
+        "End-to-end India outfit sourcing for bride, groom, bridal party, and family for three events. Products, stitching, shipping, and import charges are separate.",
+      url: "/pricing/#sourcing",
+    },
+  ],
+})
+
 export function HomePage() {
   return (
     <main className="bg-[#faf8f5] text-[#1f1f1f]">
       <JsonLd id="home-faq" data={buildFaqSchema(faqs)} />
+      <JsonLd id="home-service" data={homeServiceSchema} />
       <section className="relative min-h-[680px] overflow-hidden">
         <Image
           src="/images/proof/family-destination-baarat.webp"
