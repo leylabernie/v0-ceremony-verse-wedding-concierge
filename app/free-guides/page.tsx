@@ -21,6 +21,7 @@ const destinationTools = [
   ["Moon Palace Cancún Planning Guide", "Work through Lake Terrace and Meditation Garden layouts, production questions and ceremony handoffs.", "/resorts/moon-palace-cancun-indian-wedding/#venue-planning-guide"],
   ["Hard Rock Riviera Maya Planning Guide", "Review published vendor-access charges, outdoor timing and production questions before setting your schedule.", "/resorts/hard-rock-riviera-maya-indian-wedding/#venue-planning-guide"],
   ["Lopesan Costa Bávaro Planning Guide", "Match beach, garden and rooftop options to your guest count, package inclusions and cultural requirements.", "/resorts/lopesan-costa-bavaro-indian-wedding/#venue-planning-guide"],
+  ["12-Point Resort Contract Trap Checklist", "Unlock the 12 written clauses covering room-block attrition, mandap day passes, Havan permits, rain backups, and Jain/satvik kitchens.", "/resort-contract-checklist/"],
   ["5 Questions Before You Choose", "Start with five essential questions about cost, guests, cultural events, wedding-week ownership, and written commitments before choosing a Mexico, Jamaica, or Punta Cana resort.", "/before-signing-indian-wedding-resort-proposal/"],
   ["Destination Decision Map", "Use three lenses to clarify guest reality, celebration needs, and the next destination-wedding question before you choose a path.", "/destination-decision-map/"],
   ["Destination Cost Guide", "Build the complete host budget across resort, events, production, planning, family travel, and contingency.", "/indian-destination-wedding-cost/"],

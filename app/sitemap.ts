@@ -27,6 +27,7 @@ const pages: Entry[] = [
   { path: "/blog/author/mini/", changeFrequency: "weekly", priority: 0.75, lastModified: new Date("2026-09-16T12:00:00Z") },
   { path: "/blog/south-asian-destination-wedding-guide/", changeFrequency: "monthly", priority: 0.8, lastModified: new Date("2026-09-17T09:00:00-04:00") },
   { path: "/planning-tools/", changeFrequency: "monthly", priority: 0.8, lastModified: new Date("2026-09-17T09:00:00-04:00") },
+  { path: "/resort-contract-checklist/", changeFrequency: "monthly", priority: 0.9, lastModified: new Date("2026-12-27T12:00:00Z") },
   { path: "/planning-tools/baraat-event-planner/", changeFrequency: "monthly", priority: 0.8, lastModified: new Date("2026-09-17T09:00:00-04:00") },
   { path: "/planning-tools/catering-deadline-tracker/", changeFrequency: "monthly", priority: 0.8, lastModified: new Date("2026-09-17T09:00:00-04:00") },
   { path: "/planning-tools/strategy-matcher/", changeFrequency: "monthly", priority: 0.9, lastModified: new Date("2026-09-17T09:00:00-04:00") },

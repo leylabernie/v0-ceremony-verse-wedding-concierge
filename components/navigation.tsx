@@ -18,11 +18,18 @@ const destinationSubItems: { label: string; href: string }[] = [
   { label: "Punta Cana", href: "/destinations/punta-cana-indian-wedding/" },
 ]
 
-const navItems: { label: string; href: string; hasDestinationsMenu?: boolean }[] = [
-  { label: "Destinations", href: "/destinations/", hasDestinationsMenu: true },
+const toolsSubItems: { label: string; href: string }[] = [
+  { label: "All Planning Tools", href: "/planning-tools/" },
+  { label: "Resort Contract Checklist", href: "/resort-contract-checklist/" },
+  { label: "Budget Calculator", href: "/planning-tools/budget-tracker/" },
+  { label: "Resort Strategy Matcher", href: "/planning-tools/strategy-matcher/" },
+]
+
+const navItems: { label: string; href: string; subItems?: { label: string; href: string }[] }[] = [
+  { label: "Destinations", href: "/destinations/", subItems: destinationSubItems },
   { label: "Planning Services", href: "/destination-wedding-planning/" },
   { label: "India Shopping", href: "/buy-indian-wedding-outfits-from-india/" },
-  { label: "Planning Tools", href: "/planning-tools/" },
+  { label: "Planning Tools", href: "/planning-tools/", subItems: toolsSubItems },
   { label: "Pricing", href: "/pricing/" },
   { label: "How It Works", href: "/how-it-works/" },
   { label: "Blog", href: "/blog/" },
@@ -32,12 +39,12 @@ const navItems: { label: string; href: string; hasDestinationsMenu?: boolean }[]
 
 export function Navigation() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
-  const [destinationsOpen, setDestinationsOpen] = useState(false)
+  const [openDropdown, setOpenDropdown] = useState<string | null>(null)
   const pathname = usePathname()
 
   const handleLinkClick = () => {
     setMobileMenuOpen(false)
-    setDestinationsOpen(false)
+    setOpenDropdown(null)
   }
 
   // Normalize both sides to trailing-slash form so "/services/" matches
@@ -50,6 +57,10 @@ export function Navigation() {
     if (href === "/destinations/") {
       const norm = (p: string) => (p.endsWith("/") ? p : p + "/")
       return norm(pathname).startsWith("/destinations/")
+    }
+    if (href === "/planning-tools/") {
+      const norm = (p: string) => (p.endsWith("/") ? p : p + "/")
+      return norm(pathname).startsWith("/planning-tools/") || norm(pathname) === "/resort-contract-checklist/"
     }
     const norm = (p: string) => (p.endsWith("/") ? p : p + "/")
     return norm(pathname) === norm(href)
@@ -79,12 +90,12 @@ export function Navigation() {
           <div className="hidden lg:flex min-w-0 flex-1 items-center justify-center px-1 min-[1440px]:px-3">
             <div className="flex items-center gap-0.5 min-[1440px]:gap-2">
               {navItems.map((item) =>
-                item.hasDestinationsMenu ? (
+                item.subItems ? (
                   <div
                     key={item.label}
                     className="relative"
-                    onMouseEnter={() => setDestinationsOpen(true)}
-                    onMouseLeave={() => setDestinationsOpen(false)}
+                    onMouseEnter={() => setOpenDropdown(item.label)}
+                    onMouseLeave={() => setOpenDropdown(null)}
                   >
                     <Link
                       href={item.href}
@@ -95,14 +106,14 @@ export function Navigation() {
                           : "text-midnight-navy hover:text-brushed-gold"
                       )}
                       aria-current={isActive(item.href) ? "page" : undefined}
-                      aria-expanded={destinationsOpen}
+                      aria-expanded={openDropdown === item.label}
                     >
                       {item.label}
                       <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
                     </Link>
-                    {destinationsOpen && (
-                      <div className="absolute left-0 top-full z-50 w-56 rounded-xl border border-[#e6dfd5] bg-white py-2 shadow-lg">
-                        {destinationSubItems.map((sub) => (
+                    {openDropdown === item.label && (
+                      <div className="absolute left-0 top-full z-50 w-60 rounded-xl border border-[#e6dfd5] bg-white py-2 shadow-lg">
+                        {item.subItems.map((sub) => (
                           <Link
                             key={sub.href}
                             href={sub.href}
@@ -190,9 +201,9 @@ export function Navigation() {
                   >
                     {item.label}
                   </Link>
-                  {item.hasDestinationsMenu && (
+                  {item.subItems && (
                     <div className="flex flex-col gap-1 pl-8 pb-2">
-                      {destinationSubItems.slice(1).map((sub) => (
+                      {item.subItems.slice(1).map((sub) => (
                         <Link
                           key={sub.href}
                           href={sub.href}
