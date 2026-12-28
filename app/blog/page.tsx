@@ -277,6 +277,17 @@ export default function BlogIndexPage() {
           <Link href="/blog/author/mini/" style={{ border: "1px solid #7a6841", borderRadius: "999px", padding: "10px 18px", color: "#7a6841", fontWeight: 600, textDecoration: "none" }}>Articles by Mini</Link>
           <Link href="/destinations/" style={{ background: "#7a6841", borderRadius: "999px", padding: "10px 18px", color: "#fff", fontWeight: 600, textDecoration: "none" }}>Compare destinations</Link>
         </div>
+
+        <div style={{ marginTop: "1.75rem", background: "#fff", border: "1.5px solid #c5a059", borderRadius: "12px", padding: "1.25rem 1.5rem", display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "1rem" }}>
+          <div style={{ maxWidth: "620px" }}>
+            <p style={{ color: "#7a6841", fontSize: "0.75rem", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", margin: "0 0 0.25rem" }}>Free Contract Audit Tool</p>
+            <p style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: "1.35rem", fontWeight: 600, color: "#1f1f1f", margin: "0 0 0.25rem" }}>12-Point Mexico &amp; Caribbean Resort Contract Trap Checklist</p>
+            <p style={{ fontSize: "0.9rem", color: "#4d403a", lineHeight: 1.55, margin: 0 }}>Check attrition clauses, mandap/vendor day passes, open-flame Havan permits, indoor rain backups, and Jain/satvik kitchen terms before signing.</p>
+          </div>
+          <Link href="/resort-contract-checklist/" style={{ background: "#7a6841", borderRadius: "999px", padding: "10px 20px", color: "#fff", fontSize: "0.875rem", fontWeight: 600, textDecoration: "none", whiteSpace: "nowrap" }}>
+            Unlock Checklist →
+          </Link>
+        </div>
       </div>
 
       {/* Posts */}

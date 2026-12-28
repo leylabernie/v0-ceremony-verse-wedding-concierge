@@ -6,43 +6,76 @@ import { buildWarmLeadFeasibilityMessage } from "@/lib/consultation-booking";
 import { buildCalculatorResultsEmail } from "@/lib/emails/calculator-results";
 import { buildWelcomeLeadEmail } from "@/lib/emails/welcome-lead";
 import { buildStrategyMatchEmail } from "@/lib/emails/strategy-match-confirmation";
+import { buildContractChecklistEmail } from "@/lib/emails/resort-contract-checklist";
 
 export const runtime = "nodejs";
 
-// Customer-facing success requires the requested email and a confirmed business handoff.
+// Customer-facing success requires the requested email (when provided/required) and a confirmed business handoff.
 
 const optionalText = (max: number) =>
   z.string().trim().max(max).optional().default("");
 
-const leadCaptureSchema = z.object({
-  // Optional name; email alone is sufficient to request a calculator breakdown
-  name: optionalText(120),
-  email: z.string().trim().email().max(254),
-  // Optional contact
-  whatsapp: optionalText(40),
-  // Source context
-  source: optionalText(40), // "calculator" | "chat" | ...
-  calculatorType: optionalText(60),
-  pageUrl: optionalText(500),
-  destination: optionalText(160),
-  // CRM detail (all optional; chat/calculator may supply a subset)
-  targetDates: optionalText(80),
-  guestCount: optionalText(16),
-  eventsPlanned: optionalText(300),
-  budgetRange: optionalText(80),
-  // Escalation
-  escalationFlag: z.boolean().optional().default(false),
-  escalationReason: optionalText(200),
-  // Arbitrary calculator results payload (kept as JSON string or object)
-  results: z.unknown().optional(),
-  // Honeypot
-  website: optionalText(120),
-});
+const leadCaptureSchema = z
+  .object({
+    // Optional name; email alone is sufficient to request a calculator breakdown
+    name: optionalText(120),
+    email: optionalText(254),
+    // Optional contact (required if email is omitted on resort-contract-checklist)
+    whatsapp: optionalText(40),
+    // Source context
+    source: optionalText(40), // "calculator" | "chat" | "resort-contract-checklist" | ...
+    calculatorType: optionalText(60),
+    pageUrl: optionalText(500),
+    destination: optionalText(160),
+    // CRM detail (all optional; chat/calculator may supply a subset)
+    targetDates: optionalText(80),
+    guestCount: optionalText(16),
+    eventsPlanned: optionalText(300),
+    budgetRange: optionalText(80),
+    // Escalation
+    escalationFlag: z.boolean().optional().default(false),
+    escalationReason: optionalText(200),
+    // Arbitrary calculator results payload (kept as JSON string or object)
+    results: z.unknown().optional(),
+    // Honeypot
+    website: optionalText(120),
+  })
+  .superRefine((data, ctx) => {
+    const emailValid = data.email.length > 0 && z.string().email().safeParse(data.email).success;
+    if (data.email.length > 0 && !emailValid) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["email"],
+        message: "Please provide a valid email.",
+      });
+      return;
+    }
+
+    if (data.source === "resort-contract-checklist") {
+      if (!emailValid && data.whatsapp.replace(/\s+/g, "").length < 7) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["email"],
+          message: "Please enter a valid email or WhatsApp number.",
+        });
+      }
+      return;
+    }
+
+    if (!emailValid) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["email"],
+        message: "Please provide a valid email.",
+      });
+    }
+  });
 
 type LeadCapture = z.infer<typeof leadCaptureSchema>;
 
 /** CRM field mapping shared with the Google Sheet / HubSpot schema. */
 function buildCrmRecord(lead: LeadCapture, requestId: string) {
+  const isChecklist = lead.source === "resort-contract-checklist";
   return {
     requestId,
     timestamp: new Date().toISOString(),
@@ -50,16 +83,31 @@ function buildCrmRecord(lead: LeadCapture, requestId: string) {
     email: lead.email,
     phone: lead.whatsapp,
     whatsapp: lead.whatsapp,
-    stage: lead.source === "chat" ? "chat-lead" : "calculator-lead",
+    stage:
+      lead.source === "chat"
+        ? "chat-lead"
+        : isChecklist
+          ? "checklist-lead"
+          : "calculator-lead",
     destination: lead.destination,
     targetDates: lead.targetDates,
     guestCount: lead.guestCount,
     eventsPlanned: lead.eventsPlanned,
     budgetRange: lead.budgetRange,
     siteSource: "ceremonyverse.com",
-    nextStep: lead.source === "chat" ? "follow-up" : "email-results",
+    nextStep:
+      lead.source === "chat"
+        ? "follow-up"
+        : isChecklist
+          ? "checklist-unlock"
+          : "email-results",
     status: "New Lead",
-    offerTag: lead.source === "chat" ? "chat" : "calculator",
+    offerTag:
+      lead.source === "chat"
+        ? "chat"
+        : isChecklist
+          ? "resort-contract-checklist"
+          : "calculator",
     calculatorType: lead.calculatorType,
     pageUrl: lead.pageUrl,
     escalationFlag: lead.escalationFlag,
@@ -103,12 +151,19 @@ async function postJson(
 }
 
 async function sendConfirmationEmail(lead: LeadCapture, key: string): Promise<boolean> {
-  if (lead.source === "chat") return false;
-  const message = lead.source === "room-block-tracker"
-    ? buildWelcomeLeadEmail({ name: lead.name, targetDates: lead.targetDates })
-    : lead.source === "strategy-matcher"
-      ? buildStrategyMatchEmail({ name: lead.name, email: lead.email, results: lead.results })
-      : buildCalculatorResultsEmail(lead);
+  if (lead.source === "chat" || !lead.email) return false;
+  const message =
+    lead.source === "resort-contract-checklist"
+      ? buildContractChecklistEmail({
+          name: lead.name,
+          destination: lead.destination,
+          guestCount: lead.guestCount,
+        })
+      : lead.source === "room-block-tracker"
+        ? buildWelcomeLeadEmail({ name: lead.name, targetDates: lead.targetDates })
+        : lead.source === "strategy-matcher"
+          ? buildStrategyMatchEmail({ name: lead.name, email: lead.email, results: lead.results })
+          : buildCalculatorResultsEmail(lead);
   return sendCeremonyVerseEmail({
     to: lead.email,
     replyTo: ceremonyVerseBusinessEmail(),
@@ -120,12 +175,18 @@ async function sendConfirmationEmail(lead: LeadCapture, key: string): Promise<bo
 async function sendBusinessHandoff(lead: LeadCapture, requestId: string, key: string): Promise<boolean> {
   const { timestamp: _timestamp, ...record } = buildCrmRecord(lead, requestId);
   const details = JSON.stringify(record, null, 2);
-  const label = lead.name || lead.email;
+  const label = lead.name || lead.email || lead.whatsapp;
   const warmLeadReply = buildWarmLeadFeasibilityMessage(lead.name);
   return sendCeremonyVerseEmail({
     to: ceremonyVerseBusinessEmail(),
-    replyTo: lead.email,
-    subject: `CeremonyVerse ${lead.source === "chat" ? "chat" : "calculator"} request — ${label}`,
+    replyTo: lead.email || ceremonyVerseBusinessEmail(),
+    subject: `CeremonyVerse ${
+      lead.source === "chat"
+        ? "chat"
+        : lead.source === "resort-contract-checklist"
+          ? "contract checklist"
+          : "calculator"
+    } request — ${label}`,
     text: `${details}\n\nWarm-lead reply template:\n${warmLeadReply}`,
     html: `<h1>New CeremonyVerse request</h1><pre style="white-space:pre-wrap">${escapeHtml(details)}</pre><h2>Warm-lead reply template</h2><p>${escapeHtml(warmLeadReply)}</p>`,
     idempotencyKey: `lead-business-${key}`,
@@ -165,7 +226,7 @@ export async function POST(request: NextRequest) {
   const parsed = leadCaptureSchema.safeParse(body);
   if (!parsed.success) {
     return NextResponse.json(
-      { success: false, error: "Please provide a valid email." },
+      { success: false, error: parsed.error.issues[0]?.message || "Please provide a valid email." },
       { status: 400 },
     );
   }
@@ -194,7 +255,8 @@ export async function POST(request: NextRequest) {
   ]);
 
   const handoffConfirmed = sheetDelivered || businessDelivered;
-  const emailRequired = lead.source !== "chat";
+  const emailRequired =
+    lead.source !== "chat" && !(lead.source === "resort-contract-checklist" && !lead.email);
   const success = handoffConfirmed && (!emailRequired || confirmationSent);
 
   // A requested worksheet email is not consent for an automated marketing sequence.
