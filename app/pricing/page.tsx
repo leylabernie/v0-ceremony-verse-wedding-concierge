@@ -471,7 +471,7 @@ export default function PricingPage() {
                 {(() => {
                   const href =
                     (tier as { href?: string }).href ??
-                    (tier.name === "Guided Sourcing" ? buildCheckoutHref("f799" as any, "pricing-guided-sourcing") : tier.name === "Full Bridal Concierge" ? buildCheckoutHref("f2499" as any, "pricing-full-bridal-concierge") : tier.name === "Bridal Lehenga Sourcing" ? "https://buy.stripe.com/6oUeVcguu7yj27H6dPeUU06" : "https://buy.stripe.com/28E4gydiiaKv7s10TveUU07");
+                    (tier.name === "Guided Sourcing" ? buildCheckoutHref("f799", "pricing-guided-sourcing") : tier.name === "Full Bridal Concierge" ? buildCheckoutHref("f2499", "pricing-full-bridal-concierge") : tier.name === "Bridal Lehenga Sourcing" ? "https://buy.stripe.com/6oUeVcguu7yj27H6dPeUU06" : "https://buy.stripe.com/28E4gydiiaKv7s10TveUU07");
                   const label = (tier as { cta?: string }).cta ?? (tier.name === "Guided Sourcing" ? "Get Guided India Sourcing — $799" : tier.name === "Full Bridal Concierge" ? "Get Full Bridal Concierge — $2,499" : tier.name === "Bridal Lehenga Sourcing" ? "Get Bridal Lehenga Sourcing — $200" : "Order Groom Sourcing — $150");
                   const isExternal = (tier as { external?: boolean }).external || href.startsWith("https://");
                   return isExternal ? (
