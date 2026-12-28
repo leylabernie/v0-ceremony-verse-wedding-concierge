@@ -326,19 +326,19 @@ export default function BuyFromIndiaPage() {
           <p className="text-[var(--cv-muted)] mb-4">
             Use a documented India-sourcing process without requiring an international shopping trip.
           </p>
-          <div className="mx-auto mb-6 max-w-xl rounded-2xl border border-[var(--cv-border)] bg-white p-4 text-left">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--cv-accent)]">What happens after you book</p>
-            <ol className="mt-2 space-y-1.5 text-sm leading-6 text-[var(--cv-muted)]">
-              <li>1. Instant calendar confirmation with video link</li>
-              <li>2. We review your dates, outfits needed, and budget before the call</li>
-              <li>3. 30-minute call — you leave with the right sourcing tier clearly named ($150, $200, $799, or $2,499)</li>
+          <div className="mx-auto mb-6 max-w-2xl rounded-2xl border border-[var(--cv-border)] bg-white p-5 text-left" data-onboarding-flow="india-sourcing">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--cv-accent)]">3-step instant onboarding ($150 &amp; $200 tiers)</p>
+            <ol className="mt-3 grid gap-3 text-sm leading-6 text-[var(--cv-muted)] sm:grid-cols-3">
+              <li><strong className="text-[var(--cv-ink)]">1. Pay / Reserve Spot:</strong> Complete Stripe checkout for your selected tier.</li>
+              <li><strong className="text-[var(--cv-ink)]">2. Share Outfit Inspiration:</strong> Send photos, budget, &amp; dates via email or WhatsApp.</li>
+              <li><strong className="text-[var(--cv-ink)]">3. 48-Hour Kickoff:</strong> Written brief &amp; live shopping dates confirmed.</li>
             </ol>
-            <p className="mt-3 text-xs leading-5 text-[var(--cv-muted)]">Replies within 24 hours · bhamini@ceremonyverse.com · WhatsApp +1 (215) 341-9990</p>
+            <p className="mt-3 text-xs leading-5 text-[var(--cv-muted)]">Prefer a free call first? Instant calendar confirmation on Google Calendar · Replies within 24 hours · bhamini@ceremonyverse.com · WhatsApp +1 (215) 341-9990</p>
           </div>
 
-          <div className="flex flex-col items-center gap-3.5"><div className="flex flex-wrap items-center justify-center gap-3"><a href="https://buy.stripe.com/28E4gydiiaKv7s10TveUU07" target="_blank" rel="noopener noreferrer" className="inline-flex items-center bg-[var(--cv-accent)] text-white px-7 py-3.5 rounded-full font-semibold hover:opacity-90 transition">Order Groom Sourcing — $150</a><a href="https://buy.stripe.com/6oUeVcguu7yj27H6dPeUU06" target="_blank" rel="noopener noreferrer" className="inline-flex items-center bg-[var(--cv-accent)] text-white px-7 py-3.5 rounded-full font-semibold hover:opacity-90 transition">Get Bridal Lehenga Sourcing — $200</a><a href={buildCheckoutHref("f799", "buy-from-india-guided-sourcing")} target="_blank" rel="noopener noreferrer" className="inline-flex items-center bg-[var(--cv-accent)] text-white px-7 py-3.5 rounded-full font-semibold hover:opacity-90 transition">Get Guided India Sourcing — $799</a><a href={buildCheckoutHref("f2499", "buy-from-india-full-bridal-concierge")} target="_blank" rel="noopener noreferrer" className="inline-flex items-center bg-[var(--cv-accent)] text-white px-7 py-3.5 rounded-full font-semibold hover:opacity-90 transition">Get Full Bridal Concierge — $2,499</a></div>
+          <div className="flex flex-col items-center gap-3.5"><div className="flex flex-wrap items-center justify-center gap-3"><a href="https://buy.stripe.com/28E4gydiiaKv7s10TveUU07" target="_blank" rel="noopener noreferrer" className="inline-flex items-center bg-[var(--cv-accent)] text-white px-7 py-3.5 rounded-full font-semibold hover:opacity-90 transition">Start Now — Reserve Spot ($150 Groom)</a><a href="https://buy.stripe.com/6oUeVcguu7yj27H6dPeUU06" target="_blank" rel="noopener noreferrer" className="inline-flex items-center bg-[var(--cv-accent)] text-white px-7 py-3.5 rounded-full font-semibold hover:opacity-90 transition">Start Now — Reserve Spot ($200 Bridal)</a><a href={buildCheckoutHref("f799", "buy-from-india-guided-sourcing")} target="_blank" rel="noopener noreferrer" className="inline-flex items-center border border-[var(--cv-accent)] bg-white text-[var(--cv-accent)] px-7 py-3.5 rounded-full font-semibold hover:opacity-90 transition">Get Guided India Sourcing — $799</a><a href={buildCheckoutHref("f2499", "buy-from-india-full-bridal-concierge")} target="_blank" rel="noopener noreferrer" className="inline-flex items-center border border-[var(--cv-accent)] bg-white text-[var(--cv-accent)] px-7 py-3.5 rounded-full font-semibold hover:opacity-90 transition">Get Full Bridal Concierge — $2,499</a></div>
             <Link href="/schedule/?from=sourcing-page" className="inline-flex items-center border border-[var(--cv-border)] bg-white text-[var(--cv-ink)] px-8 py-3.5 rounded-full text-[17px] font-semibold no-underline">
-              Request a Free 30-Minute Consultation
+              Book Free 30-Minute Consultation
             </Link>
             <a href="https://wa.me/12153419990" className="text-[17px] text-[var(--cv-body)] no-underline">
               WhatsApp: +1 (215) 341-9990 — replies within 24 hours

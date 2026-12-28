@@ -14,6 +14,7 @@ import { destinationPackagePricingNote, mexicoAvailabilityMessage, mexicoPackage
 import {
   destinationFeasibilityCredit,
   destinationFeasibilityPlan,
+  getFeasibilityPlanCta,
 } from "@/lib/destination-feasibility-plan"
 import { buildCheckoutHref } from "@/lib/checkout-links"
 
@@ -260,6 +261,8 @@ const planningDecisionRoutes = [
 ]
 
 export default function PricingPage() {
+  const feasibilityCta = getFeasibilityPlanCta()
+
   return (
     <main className="min-h-screen bg-[#faf8f5] text-[#1f1f1f]">
       <JsonLd id="schema-service" data={serviceSchema} />
@@ -331,7 +334,7 @@ export default function PricingPage() {
           </div>
 
 
-          <article className="mb-10 rounded-3xl border border-[#c5a059]/50 bg-[#c5a059]/10 p-7 sm:p-10">
+          <article id="feasibility-plan" className="mb-10 rounded-3xl border border-[#c5a059]/50 bg-[#c5a059]/10 p-7 sm:p-10">
             <div className="grid gap-8 lg:grid-cols-[0.75fr_1.25fr] lg:items-center">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-[0.2em] !text-[#c5a059]">Paid starting plan</p>
@@ -355,13 +358,46 @@ export default function PricingPage() {
                   <p className="text-xs font-semibold uppercase tracking-[0.14em] !text-[#c5a059]">Who this is for</p>
                   <p className="mt-1 text-sm leading-6 !text-[#e7ded3]">Choose $300 if you already have proposals or a budget question and need a written decision plan — 60-min session, up to two proposals reviewed, action brief + 20-min follow-up.</p>
                 </div>
-                <Link
-                  href={destinationFeasibilityPlan.href}
-                  className="mt-6 inline-flex rounded-full bg-[#c5a059] px-6 py-3 text-sm font-semibold !text-[#1f1f1f]"
-                >
-                  See the $300 Plan
-                </Link> <span className="ml-4 inline-block text-xs font-medium !text-[#e8cf9d]">100% 30-day credit guarantee</span>
-                <p className="mt-3 text-xs leading-5 !text-white/60">Replies within 24 hours · What happens after you pay is listed on the $300 page</p>
+                <div className="mt-4 rounded-xl border border-[#c5a059]/25 bg-black/25 p-4" data-onboarding-flow="feasibility-300">
+                  <p className="text-xs font-semibold uppercase tracking-[0.14em] !text-[#c5a059]">How instant onboarding works</p>
+                  <ol className="mt-2 grid gap-2 text-xs leading-5 !text-[#e7ded3] sm:grid-cols-3">
+                    <li><strong className="!text-white">1. Pay / Reserve:</strong> Lock in your $300 spot via Stripe.</li>
+                    <li><strong className="!text-white">2. Upload / Share Resort Quote:</strong> Send up to 2 quotes by email or intake link.</li>
+                    <li><strong className="!text-white">3. 48-Hour Kickoff:</strong> Written scope confirmation &amp; working-session dates sent.</li>
+                  </ol>
+                </div>
+                <div className="mt-6 flex flex-wrap items-center gap-3">
+                  {feasibilityCta.external ? (
+                    <a
+                      href={feasibilityCta.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex rounded-full bg-[#c5a059] px-6 py-3 text-sm font-semibold !text-[#1f1f1f]"
+                    >
+                      Start Now — Reserve Spot ($300)
+                    </a>
+                  ) : (
+                    <Link
+                      href={feasibilityCta.href}
+                      className="inline-flex rounded-full bg-[#c5a059] px-6 py-3 text-sm font-semibold !text-[#1f1f1f]"
+                    >
+                      Start Now — Reserve Spot ($300)
+                    </Link>
+                  )}
+                  <Link
+                    href="/schedule/?from=pricing-feasibility-consultation"
+                    className="inline-flex rounded-full border border-white/60 px-6 py-3 text-sm font-semibold !text-white hover:bg-white/10"
+                  >
+                    Book Free 30-Minute Consultation
+                  </Link>
+                  <Link
+                    href={destinationFeasibilityPlan.href}
+                    className="text-xs font-semibold !text-[#e8cf9d] underline underline-offset-4"
+                  >
+                    See full $300 deliverables
+                  </Link>
+                </div>
+                <p className="mt-3 text-xs leading-5 !text-white/60">100% 30-day credit guarantee · Replies within 24 hours · Secure Stripe checkout</p>
               </div>
             </div>
           </article>
@@ -420,73 +456,115 @@ export default function PricingPage() {
             </p>
           </div>
           <div className="mx-auto grid max-w-4xl gap-6 lg:grid-cols-2">
-            {tiers.map((tier) => (
-              <article
-                key={tier.name}
-                className={`flex flex-col rounded-2xl border p-8 sm:p-9 ${
-                  tier.featured
-                    ? "border-[#7a6841] bg-[#f4eee4] shadow-xl"
-                    : "border-[#e6dfd5] bg-white"
-                }`}
-              >
-                {tier.featured && (
-                  <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#7a6841]">
-                    Recommended starting point
-                  </p>
-                )}
-                <h2 className="font-serif text-3xl font-semibold">{tier.name}</h2>
-                <p className="my-5 font-serif text-5xl font-semibold">{tier.price}</p>
-                <p className="mb-2 text-sm font-semibold text-[#7a6841]">{tier.bestFor}</p>
-                <p className="mb-7 leading-7 text-[#4d403a]">{tier.description}</p>
+            {tiers.map((tier) => {
+              const isQuickStartTier = tier.numericPrice === 150 || tier.numericPrice === 200
+              const href =
+                (tier as { href?: string }).href ??
+                (tier.name === "Guided Sourcing"
+                  ? buildCheckoutHref("f799", "pricing-guided-sourcing")
+                  : tier.name === "Full Bridal Concierge"
+                    ? buildCheckoutHref("f2499", "pricing-full-bridal-concierge")
+                    : tier.name === "Bridal Lehenga Sourcing"
+                      ? "https://buy.stripe.com/6oUeVcguu7yj27H6dPeUU06"
+                      : "https://buy.stripe.com/28E4gydiiaKv7s10TveUU07")
+              const label = isQuickStartTier
+                ? `Start Now — Reserve Spot (${tier.price})`
+                : ((tier as { cta?: string }).cta ??
+                  (tier.name === "Guided Sourcing"
+                    ? "Get Guided India Sourcing — $799"
+                    : "Get Full Bridal Concierge — $2,499"))
+              const isExternal = (tier as { external?: boolean }).external || href.startsWith("https://")
+              const consultationHref =
+                tier.numericPrice === 150
+                  ? "/schedule/?from=pricing-groom-150"
+                  : "/schedule/?from=pricing-bridal-200"
 
-                <h3 className="mb-3 font-semibold">Included</h3>
-                <ul className="mb-7 space-y-3 text-sm leading-6 text-[#4d403a]">
-                  {tier.includes.map((item) => (
-                    <li key={item} className="flex gap-3">
-                      <span className="text-[#365c45]" aria-hidden="true">✓</span>
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
+              return (
+                <article
+                  key={tier.name}
+                  className={`flex flex-col rounded-2xl border p-8 sm:p-9 ${
+                    tier.featured
+                      ? "border-[#7a6841] bg-[#f4eee4] shadow-xl"
+                      : "border-[#e6dfd5] bg-white"
+                  }`}
+                >
+                  {tier.featured && (
+                    <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#7a6841]">
+                      Recommended starting point
+                    </p>
+                  )}
+                  <h2 className="font-serif text-3xl font-semibold">{tier.name}</h2>
+                  <p className="my-5 font-serif text-5xl font-semibold">{tier.price}</p>
+                  <p className="mb-2 text-sm font-semibold text-[#7a6841]">{tier.bestFor}</p>
+                  <p className="mb-7 leading-7 text-[#4d403a]">{tier.description}</p>
 
-                <h3 className="mb-3 font-semibold">Not included</h3>
-                <ul className="mb-8 flex-1 space-y-3 text-sm leading-6 text-[#4d403a]">
-                  {tier.excludes.map((item) => (
-                    <li key={item} className="flex gap-3">
-                      <span className="text-[#8b3f3f]" aria-hidden="true">—</span>
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
+                  <h3 className="mb-3 font-semibold">Included</h3>
+                  <ul className="mb-7 space-y-3 text-sm leading-6 text-[#4d403a]">
+                    {tier.includes.map((item) => (
+                      <li key={item} className="flex gap-3">
+                        <span className="text-[#365c45]" aria-hidden="true">✓</span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
 
-                <div className="mb-4 rounded-xl border border-[#e6dfd5] bg-[#faf8f5] p-4">
-                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#7a6841]">Who this is for</p>
-                  <p className="mt-1 text-sm leading-6 text-[#4d403a]">
-                    {tier.name === "Groom Outfit Sourcing" ? "Choose $150 for one groom outfit when outfit cost, stitching, and shipping will be handled separately."
-                      : tier.name === "Bridal Lehenga Sourcing" ? "Choose $200 for one bridal lehenga with free jewelry recommendations; lehenga cost, stitching, and shipping are separate."
-                      : tier.name === "Guided Sourcing" ? "Choose $799 for bride, groom, parents, and two siblings with live video review, measurements, and written approvals."
-                      : "Choose $2,499 for bride, groom, bridal party, and family for three events with one organized process."}
-                  </p>
-                </div>
-                {(() => {
-                  const href =
-                    (tier as { href?: string }).href ??
-                    (tier.name === "Guided Sourcing" ? buildCheckoutHref("f799", "pricing-guided-sourcing") : tier.name === "Full Bridal Concierge" ? buildCheckoutHref("f2499", "pricing-full-bridal-concierge") : tier.name === "Bridal Lehenga Sourcing" ? "https://buy.stripe.com/6oUeVcguu7yj27H6dPeUU06" : "https://buy.stripe.com/28E4gydiiaKv7s10TveUU07");
-                  const label = (tier as { cta?: string }).cta ?? (tier.name === "Guided Sourcing" ? "Get Guided India Sourcing — $799" : tier.name === "Full Bridal Concierge" ? "Get Full Bridal Concierge — $2,499" : tier.name === "Bridal Lehenga Sourcing" ? "Get Bridal Lehenga Sourcing — $200" : "Order Groom Sourcing — $150");
-                  const isExternal = (tier as { external?: boolean }).external || href.startsWith("https://");
-                  return isExternal ? (
-                    <a href={href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center rounded-full bg-[#7a6841] px-6 py-3.5 text-sm font-semibold text-white">
-                      {label}
-                    </a>
-                  ) : (
-                    <Link href={href} className="inline-flex items-center justify-center rounded-full bg-[#7a6841] px-6 py-3.5 text-sm font-semibold text-white">
-                      {label}
-                    </Link>
-                  );
-                })()}
-                <p className="mt-3 text-center text-xs leading-5 text-[#6a5b52]">Replies within 24 hours · Secure Stripe checkout</p>
-              </article>
-            ))}
+                  <h3 className="mb-3 font-semibold">Not included</h3>
+                  <ul className="mb-8 flex-1 space-y-3 text-sm leading-6 text-[#4d403a]">
+                    {tier.excludes.map((item) => (
+                      <li key={item} className="flex gap-3">
+                        <span className="text-[#8b3f3f]" aria-hidden="true">—</span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className="mb-4 rounded-xl border border-[#e6dfd5] bg-[#faf8f5] p-4">
+                    <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#7a6841]">Who this is for</p>
+                    <p className="mt-1 text-sm leading-6 text-[#4d403a]">
+                      {tier.name === "Groom Outfit Sourcing" ? "Choose $150 for one groom outfit when outfit cost, stitching, and shipping will be handled separately."
+                        : tier.name === "Bridal Lehenga Sourcing" ? "Choose $200 for one bridal lehenga with free jewelry recommendations; lehenga cost, stitching, and shipping are separate."
+                        : tier.name === "Guided Sourcing" ? "Choose $799 for bride, groom, parents, and two siblings with live video review, measurements, and written approvals."
+                        : "Choose $2,499 for bride, groom, bridal party, and family for three events with one organized process."}
+                    </p>
+                  </div>
+                  {isQuickStartTier ? (
+                    <div
+                      className="mb-4 rounded-xl border border-[#d9cfbf] bg-[#f4eee4] p-4"
+                      data-onboarding-flow={`sourcing-${tier.numericPrice}`}
+                    >
+                      <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#7a6841]">
+                        3-step onboarding flow
+                      </p>
+                      <ol className="mt-2 space-y-1 text-xs leading-5 text-[#4d403a]">
+                        <li><strong className="text-[#1f1f1f]">1. Pay / Reserve:</strong> Complete {tier.price} Stripe checkout.</li>
+                        <li><strong className="text-[#1f1f1f]">2. Share Outfit Inspiration:</strong> Email or WhatsApp reference photos, budget, and dates.</li>
+                        <li><strong className="text-[#1f1f1f]">3. 48-Hour Kickoff:</strong> Written brief &amp; live shopping dates confirmed.</li>
+                      </ol>
+                    </div>
+                  ) : null}
+                  <div className="flex flex-col gap-2.5">
+                    {isExternal ? (
+                      <a href={href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center rounded-full bg-[#7a6841] px-6 py-3.5 text-center text-sm font-semibold text-white">
+                        {label}
+                      </a>
+                    ) : (
+                      <Link href={href} className="inline-flex items-center justify-center rounded-full bg-[#7a6841] px-6 py-3.5 text-center text-sm font-semibold text-white">
+                        {label}
+                      </Link>
+                    )}
+                    {isQuickStartTier ? (
+                      <Link
+                        href={consultationHref}
+                        className="inline-flex items-center justify-center rounded-full border border-[#7a6841] bg-white px-6 py-3 text-center text-sm font-semibold text-[#7a6841] transition hover:bg-[#7a6841] hover:text-white"
+                      >
+                        Book Free 30-Minute Consultation
+                      </Link>
+                    ) : null}
+                  </div>
+                  <p className="mt-3 text-center text-xs leading-5 text-[#6a5b52]">Replies within 24 hours · Secure Stripe checkout</p>
+                </article>
+              )
+            })}
           </div>
         </div>
       </section>
