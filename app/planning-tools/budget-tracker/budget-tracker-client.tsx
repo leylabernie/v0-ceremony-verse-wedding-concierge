@@ -2,11 +2,29 @@
 
 import { useMemo, useState } from "react"
 import { CalculatorLeadCapture } from "@/components/calculator-lead-capture"
+import { DynamicPlanningCallout } from "@/components/planning-tools/DynamicPlanningCallout"
 import { ToolLeadBanner } from "@/components/planning-tools/ToolLeadBanner"
 import { toolLeadBanners } from "@/lib/tool-lead-banners"
 import { useLocalStorageState } from "@/hooks/use-local-storage-state"
 
 type Row = { id: string; category: string; item: string; estimated: string; actual: string }
+type BudgetContext = {
+  guestCount: string
+  eldersTraveling: boolean
+  hasHavan: boolean
+  hasBaraat: boolean
+  hasOutdoorEvents: boolean
+  dietaryNeeds: string[]
+}
+const BUDGET_DIETARY_OPTIONS = ["Pure Vegetarian", "Satvik", "Strict Jain"] as const
+const DEFAULT_CONTEXT: BudgetContext = {
+  guestCount: "",
+  eldersTraveling: false,
+  hasHavan: false,
+  hasBaraat: false,
+  hasOutdoorEvents: false,
+  dietaryNeeds: [],
+}
 const uid = () => Math.random().toString(36).slice(2, 10)
 const money = (n: number) => n.toLocaleString("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 })
 const DEFAULTS: Row[] = [
@@ -23,7 +41,19 @@ const DEFAULTS: Row[] = [
 export function BudgetTrackerClient() {
   const [totalBudget, setTotalBudget] = useLocalStorageState<string>("cv-budget-total-v1", "")
   const [rows, setRows, hydrated] = useLocalStorageState<Row[]>("cv-budget-rows-v1", DEFAULTS)
+  const [context, setContext] = useLocalStorageState<BudgetContext>("cv-budget-context-v1", DEFAULT_CONTEXT)
   const [draft, setDraft] = useState<Row>({ id: "", category: "", item: "", estimated: "", actual: "" })
+
+  const parsedGuestCount = Number.parseInt(context.guestCount, 10)
+  const guestCountNumber = Number.isFinite(parsedGuestCount) && parsedGuestCount > 0 ? parsedGuestCount : null
+  const toggleDietary = (option: string) => {
+    setContext((prev) => ({
+      ...prev,
+      dietaryNeeds: prev.dietaryNeeds.includes(option)
+        ? prev.dietaryNeeds.filter((item) => item !== option)
+        : [...prev.dietaryNeeds, option],
+    }))
+  }
 
   const totals = useMemo(() => {
     const estimated = rows.reduce((n, r) => n + (Number(r.estimated) || 0), 0)
@@ -86,6 +116,99 @@ export function BudgetTrackerClient() {
           </table>
         </div>
       </section>
+
+      <section className="rounded-2xl border border-[#e6dfd5] bg-white p-6 sm:p-8">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#7a6841]">Optional · saved locally</p>
+            <h2 className="mt-1 font-serif text-2xl font-semibold">Tailor your written resort checklist</h2>
+          </div>
+          <p className="text-xs text-[#5e4a40]">100% free — no email required.</p>
+        </div>
+        <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <label className="block text-sm font-semibold text-[#1f1f1f]">
+            Estimated guests
+            <input
+              type="number"
+              min="0"
+              step="1"
+              inputMode="numeric"
+              placeholder="e.g., 120"
+              value={context.guestCount}
+              onChange={(e) => setContext((prev) => ({ ...prev, guestCount: e.target.value }))}
+              className="mt-1.5 block w-full rounded-xl border border-[#d9cfbf] bg-white px-3 py-2 text-sm font-normal text-[#1f1f1f] outline-none focus:border-[#7a6841]"
+            />
+          </label>
+          <label className="flex cursor-pointer items-start gap-2.5 rounded-xl border border-[#e6dfd5] bg-[#faf8f5] p-3 text-sm text-[#4d403a]">
+            <input
+              type="checkbox"
+              checked={context.hasHavan}
+              onChange={(e) => setContext((prev) => ({ ...prev, hasHavan: e.target.checked }))}
+              className="mt-0.5 size-4 shrink-0 accent-[#7a6841]"
+            />
+            <span><strong className="font-semibold text-[#1f1f1f]">Open-flame Havan</strong> ceremony</span>
+          </label>
+          <label className="flex cursor-pointer items-start gap-2.5 rounded-xl border border-[#e6dfd5] bg-[#faf8f5] p-3 text-sm text-[#4d403a]">
+            <input
+              type="checkbox"
+              checked={context.hasBaraat}
+              onChange={(e) => setContext((prev) => ({ ...prev, hasBaraat: e.target.checked }))}
+              className="mt-0.5 size-4 shrink-0 accent-[#7a6841]"
+            />
+            <span><strong className="font-semibold text-[#1f1f1f]">Baraat procession</strong></span>
+          </label>
+          <label className="flex cursor-pointer items-start gap-2.5 rounded-xl border border-[#e6dfd5] bg-[#faf8f5] p-3 text-sm text-[#4d403a]">
+            <input
+              type="checkbox"
+              checked={context.eldersTraveling}
+              onChange={(e) => setContext((prev) => ({ ...prev, eldersTraveling: e.target.checked }))}
+              className="mt-0.5 size-4 shrink-0 accent-[#7a6841]"
+            />
+            <span><strong className="font-semibold text-[#1f1f1f]">Grandparents / elders</strong> traveling</span>
+          </label>
+          <label className="flex cursor-pointer items-start gap-2.5 rounded-xl border border-[#e6dfd5] bg-[#faf8f5] p-3 text-sm text-[#4d403a]">
+            <input
+              type="checkbox"
+              checked={context.hasOutdoorEvents}
+              onChange={(e) => setContext((prev) => ({ ...prev, hasOutdoorEvents: e.target.checked }))}
+              className="mt-0.5 size-4 shrink-0 accent-[#7a6841]"
+            />
+            <span><strong className="font-semibold text-[#1f1f1f]">Outdoor events</strong> needing backup</span>
+          </label>
+          <div className="flex flex-wrap items-center gap-2 rounded-xl border border-[#e6dfd5] bg-[#faf8f5] p-3">
+            <span className="w-full text-xs font-semibold text-[#1f1f1f]">Kitchen needs:</span>
+            {BUDGET_DIETARY_OPTIONS.map((option) => {
+              const active = context.dietaryNeeds.includes(option)
+              return (
+                <button
+                  key={option}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => toggleDietary(option)}
+                  className={`rounded-full border px-3 py-1 text-xs font-semibold transition ${
+                    active
+                      ? "border-[#7a6841] bg-[#7a6841] text-white"
+                      : "border-[#c7bcae] bg-white text-[#4d403a] hover:border-[#7a6841]"
+                  }`}
+                >
+                  {option}
+                </button>
+              )
+            })}
+          </div>
+        </div>
+      </section>
+
+      <DynamicPlanningCallout
+        tool="budget-tracker"
+        guestCount={guestCountNumber}
+        eldersTraveling={context.eldersTraveling}
+        hasHavan={context.hasHavan}
+        hasBaraat={context.hasBaraat}
+        hasOutdoorEvents={context.hasOutdoorEvents}
+        dietaryNeeds={context.dietaryNeeds}
+      />
+
       <CalculatorLeadCapture
         calculatorType="budget-tracker"
         results={{

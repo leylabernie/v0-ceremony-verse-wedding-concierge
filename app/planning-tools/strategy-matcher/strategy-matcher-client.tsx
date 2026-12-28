@@ -1,6 +1,7 @@
 "use client"
 
 import { useMemo, useState } from "react"
+import { DynamicPlanningCallout } from "@/components/planning-tools/DynamicPlanningCallout"
 import { trackEvent } from "@/lib/analytics"
 
 /**
@@ -15,7 +16,15 @@ import { trackEvent } from "@/lib/analytics"
 
 const VISIONS = ["South Asian Destination Wedding", "Luxury Honeymoon", "Family Resort Escape", "Group Cruise"] as const
 
-const CULTURAL_EVENTS = ["Ganesh Puja", "Mehndi", "Sangeet", "Baraat Procession", "Vidai", "Reception"] as const
+const CULTURAL_EVENTS = [
+  "Ganesh Puja",
+  "Mehndi",
+  "Sangeet",
+  "Mandap / Havan (Open Flame)",
+  "Baraat Procession",
+  "Vidai",
+  "Reception",
+] as const
 
 const BARAAT_STYLES = ["Traditional Horse", "Luxury Car", "Golf Cart", "Walking Only"] as const
 
@@ -46,9 +55,9 @@ const STEP_TITLES: Record<StepKey, { eyebrow: string; title: string; blurb: stri
     blurb: "Strict requirements succeed only when they reach the kitchen coordinator early — select all that apply, or none if everyone eats anything.",
   },
   contact: {
-    eyebrow: "Step 5 · Your details",
-    title: "Where should Mini send your strategy match?",
-    blurb: "Mini Patel personally reviews every submission and replies with the next practical step — no payment, no obligation.",
+    eyebrow: "Step 5 · Your instant checklist",
+    title: "Your resort checklist is ready — no email required",
+    blurb: "Review what to confirm in writing right below. Entering your email is optional and only sends your answers to Mini for a personal follow-up.",
   },
 }
 
@@ -82,6 +91,17 @@ export function StrategyMatcherClient() {
   const currentStep = steps[stepIndex]
   const progress = steps.length > 1 ? (stepIndex / (steps.length - 1)) * 100 : 100
   const selectedEvents = CULTURAL_EVENTS.filter((event) => events[event])
+  const selectedDietary = DIETARY.filter((item) => dietary[item])
+  const parsedGuest = Number.parseInt(guestCount, 10)
+  const calloutProps = {
+    tool: "strategy-matcher" as const,
+    guestCount: Number.isFinite(parsedGuest) && parsedGuest > 0 ? parsedGuest : null,
+    eldersTraveling,
+    hasHavan: Boolean(events["Mandap / Havan (Open Flame)"]),
+    hasBaraat: Boolean(events["Baraat Procession"]),
+    hasOutdoorEvents: vision === "South Asian Destination Wedding" && selectedEvents.length > 0,
+    dietaryNeeds: selectedDietary,
+  }
 
   function goNext() {
     if (stepKey === "vision" && !vision) {
@@ -175,6 +195,7 @@ export function StrategyMatcherClient() {
               </a>
             </p>
           </div>
+          <DynamicPlanningCallout {...calloutProps} className="mt-6" />
         </div>
       </section>
     )
@@ -324,9 +345,22 @@ export function StrategyMatcherClient() {
               </div>
             ) : null}
 
-            {/* Step 5 — Lead capture frame */}
+            {/* Step 5 — Instant checklist + optional lead capture frame */}
             {stepKey === "contact" ? (
-              <form onSubmit={handleSubmit} className="mt-6" noValidate={false}>
+              <div className="mt-6">
+                <DynamicPlanningCallout {...calloutProps} />
+
+                <div className="mt-8 border-t border-[#e6dfd5] pt-6">
+                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#7a6841]">
+                    Optional · personal follow-up
+                  </p>
+                  <p className="mt-1 text-sm leading-6 text-[#4d403a]">
+                    Want Mini Patel to review these answers and email your tracking tracker? Share your email below —
+                    or skip this step and use the checklist and links above.
+                  </p>
+                </div>
+
+                <form onSubmit={handleSubmit} className="mt-4" noValidate={false}>
                 {/* Honeypot field — visually hidden, ignored by humans. */}
                 <input
                   type="text"
@@ -394,7 +428,8 @@ export function StrategyMatcherClient() {
                   </a>
                   . No payment is requested at any step.
                 </p>
-              </form>
+                </form>
+              </div>
             ) : null}
 
             {error ? (
@@ -405,16 +440,16 @@ export function StrategyMatcherClient() {
           </div>
 
           {/* Navigation */}
-          {stepKey !== "contact" ? (
-            <div className="mt-8 flex items-center justify-between">
-              <button
-                type="button"
-                onClick={goBack}
-                disabled={stepIndex === 0}
-                className="rounded-full border border-[#c7bcae] px-6 py-2.5 text-sm font-semibold text-[#5e4a40] transition hover:border-[#7a6841] disabled:invisible"
-              >
-                ← Back
-              </button>
+          <div className="mt-8 flex items-center justify-between">
+            <button
+              type="button"
+              onClick={goBack}
+              disabled={stepIndex === 0}
+              className="rounded-full border border-[#c7bcae] px-6 py-2.5 text-sm font-semibold text-[#5e4a40] transition hover:border-[#7a6841] disabled:invisible"
+            >
+              ← Back
+            </button>
+            {stepKey !== "contact" ? (
               <button
                 type="button"
                 onClick={goNext}
@@ -422,8 +457,8 @@ export function StrategyMatcherClient() {
               >
                 Continue →
               </button>
-            </div>
-          ) : null}
+            ) : null}
+          </div>
         </div>
       </div>
     </section>
