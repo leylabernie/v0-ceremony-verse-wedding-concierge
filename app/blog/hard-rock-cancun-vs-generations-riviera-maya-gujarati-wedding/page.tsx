@@ -268,7 +268,7 @@ export default function BlogPost() {
 
           <h2 className="pt-4 font-serif text-3xl font-semibold text-[#1f1f1f]">
             4 Core Buyer Questions to Lock Down Before You Sign
-          </h2>
+          </h2><BlogFeasibilityInvitation />
           <p>
             Private resort group contracts vary by season, guest count, and event calendar, so I never publish guessed
             private contract rates. Where numbers come up during planning, treat them as illustrative benchmarks only
@@ -376,7 +376,6 @@ export default function BlogPost() {
           <h2 className="pt-4 font-serif text-3xl font-semibold text-[#1f1f1f]">
             How to Choose Between Them for Your Family
           </h2>
-          <BlogFeasibilityInvitation />
           <p>
             If your priority is a lively, high-energy weekend where guests move effortlessly between pool, nightlife,
             Garba, and Baraat events with ~20-minute CUN airport transfers and larger indoor ballroom rain backups,{" "}
@@ -416,17 +415,16 @@ export default function BlogPost() {
               Compare Your Cancún &amp; Riviera Maya Shortlist Before Signing
             </h2>
             <p className="mx-auto mt-4 max-w-2xl leading-7 text-[#e8dfd2]">
-              Start by modeling your guest count and event costs in our free Budget Calculator—or book the{" "}
-              <strong>$300 Destination Wedding Feasibility &amp; Action Plan</strong> to review your Jain/satvik
-              kitchen addendum, Baraat and rain backup options, vendor-fee clauses, and room-block attrition terms
-              before you commit to a deposit.
+              Start by modeling your guest count and event costs in our free Budget Calculator—or book a free
+              30-minute consultation with Mini to discuss your Jain/satvik kitchen addendum, Baraat and rain backup
+              options, vendor-fee clauses, and room-block attrition terms before committing to a deposit.
             </p>
             <div className="mt-7 flex flex-col justify-center gap-4 sm:flex-row">
               <Link
-                href="/schedule/?service=feasibility"
+                href="/schedule/?from=hard-rock-vs-generations"
                 className="rounded-full bg-[#c5a059] px-7 py-3 font-semibold text-[#1f1f1f] transition hover:bg-[#d6b36d]"
               >
-                Book the $300 Feasibility &amp; Action Plan
+                Book Free 30-Minute Consultation
               </Link>
               <Link
                 href="/planning-tools/budget-tracker/"

@@ -1,7 +1,18 @@
 "use client"
 
-import { useEffect, useMemo, useState } from "react"
+import { useCallback, useMemo, useState, useSyncExternalStore } from "react"
 import Link from "next/link"
+
+const PORTAL_STORAGE_EVENT = "cv-portal-checklist-change"
+
+function subscribePortalStorage(callback: () => void) {
+  window.addEventListener("storage", callback)
+  window.addEventListener(PORTAL_STORAGE_EVENT, callback)
+  return () => {
+    window.removeEventListener("storage", callback)
+    window.removeEventListener(PORTAL_STORAGE_EVENT, callback)
+  }
+}
 
 type TabId = "roadmap" | "roomblock" | "guests" | "vendors" | "requests"
 
@@ -115,7 +126,6 @@ export default function PortalClient() {
   const [unlockedCode, setUnlockedCode] = useState<string | null>(null)
   const [authError, setAuthError] = useState<string | null>(null)
   const [isVerifying, setIsVerifying] = useState(false)
-  const [checked, setChecked] = useState<Record<string, boolean>>({})
   const [guestQuery, setGuestQuery] = useState("")
   const [guestFilter, setGuestFilter] = useState<"All" | "Yes" | "No" | "Pending">("All")
   const [vendorFilter, setVendorFilter] = useState("All")
@@ -125,20 +135,43 @@ export default function PortalClient() {
   const workspaceLabel = unlockedCode ? `Workspace — ${unlockedCode}` : "Sample Couple Workspace (Cancún 150-Guest Gujarati Wedding)"
   const storageKey = useMemo(() => `cv_portal_checklist_${unlockedCode || "demo"}`, [unlockedCode])
 
-  // Load checklist from localStorage
-  useEffect(() => {
-    try {
-      const raw = localStorage.getItem(storageKey)
-      if (raw) setChecked(JSON.parse(raw))
-      else setChecked({})
-    } catch {}
-  }, [storageKey])
+  const rawChecked = useSyncExternalStore(
+    subscribePortalStorage,
+    () => {
+      try {
+        return window.localStorage.getItem(storageKey) ?? "{}"
+      } catch {
+        return "{}"
+      }
+    },
+    () => "{}",
+  )
 
-  useEffect(() => {
+  const checked = useMemo<Record<string, boolean>>(() => {
     try {
-      localStorage.setItem(storageKey, JSON.stringify(checked))
-    } catch {}
-  }, [checked, storageKey])
+      const parsed = JSON.parse(rawChecked)
+      return parsed && typeof parsed === "object" && !Array.isArray(parsed)
+        ? (parsed as Record<string, boolean>)
+        : {}
+    } catch {
+      return {}
+    }
+  }, [rawChecked])
+
+  const setChecked = useCallback(
+    (
+      updater:
+        | Record<string, boolean>
+        | ((previous: Record<string, boolean>) => Record<string, boolean>),
+    ) => {
+      const next = typeof updater === "function" ? updater(checked) : updater
+      try {
+        window.localStorage.setItem(storageKey, JSON.stringify(next))
+        window.dispatchEvent(new Event(PORTAL_STORAGE_EVENT))
+      } catch {}
+    },
+    [checked, storageKey],
+  )
 
   const totalTasks = flatChecklist.length
   const completed = flatChecklist.filter((t) => checked[t.id]).length
