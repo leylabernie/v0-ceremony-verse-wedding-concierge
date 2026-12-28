@@ -44,6 +44,7 @@ const pages: Entry[] = [
   { path: "/destinations/jamaica-indian-wedding/", changeFrequency: "monthly", priority: 0.9, lastModified: new Date("2026-09-13T12:00:00Z") },
   { path: "/destinations/punta-cana-indian-wedding/", changeFrequency: "monthly", priority: 0.9 },
   { path: "/resorts/", changeFrequency: "monthly", priority: 0.9 },
+  { path: "/resorts/hard-rock-cancun-vs-generations-riviera-maya/", changeFrequency: "monthly", priority: 0.85, lastModified: new Date("2026-12-27T12:00:00Z") },
   { path: "/resorts/moon-palace-cancun-indian-wedding/", changeFrequency: "monthly", priority: 0.85 },
   { path: "/resorts/lopesan-costa-bavaro-indian-wedding/", changeFrequency: "monthly", priority: 0.85 },
   { path: "/resorts/hard-rock-riviera-maya-indian-wedding/", changeFrequency: "monthly", priority: 0.85 },

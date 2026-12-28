@@ -109,6 +109,26 @@ export default function ResortsPage() {
               </article>
             ))}
           </div>
+          <div className="mt-10 rounded-2xl border border-[#d9cfbf] bg-[#f4eee4] p-7 sm:flex sm:items-center sm:justify-between sm:gap-6">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#7a6841]">
+                Side-by-side 100–150 guest comparison
+              </p>
+              <h3 className="mt-2 font-serif text-2xl font-semibold text-[#1f1f1f]">
+                Hard Rock Hotel Cancún vs. Generations Riviera Maya
+              </h3>
+              <p className="mt-2 max-w-2xl text-sm leading-6 text-[#4d403a]">
+                Compare transfers, elder mobility, room-block attrition, vendor and mandap rules, Baraat routes, Havan
+                policies, rain backups, and Indian catering based on Mini&apos;s 2019 and 2023 family celebrations.
+              </p>
+            </div>
+            <Link
+              href="/resorts/hard-rock-cancun-vs-generations-riviera-maya/"
+              className="mt-5 inline-flex shrink-0 justify-center rounded-full bg-[#7a6841] px-6 py-3 text-sm font-semibold text-white sm:mt-0"
+            >
+              Read the comparison
+            </Link>
+          </div>
           <p className="mt-10 text-center text-sm leading-7 text-[#5e4a40]">
             Comparing by region first? See the destination guides for{" "}
             <Link href="/destinations/cancun-indian-wedding/" className="font-semibold text-[#7a6841] underline underline-offset-4">Cancún</Link>,{" "}
