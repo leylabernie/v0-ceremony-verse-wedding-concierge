@@ -1,6 +1,7 @@
 import { DestinationLandingPage } from "@/components/destination-landing-page"
 import { destinationPages } from "@/lib/destination-pages"
 import StoryVideoEmbed from "@/components/StoryVideoEmbed"
+import StoryVideoEmbed from "@/components/StoryVideoEmbed"
 import { buildMetadata } from "@/lib/seo"
 
 const data = destinationPages.cancun
