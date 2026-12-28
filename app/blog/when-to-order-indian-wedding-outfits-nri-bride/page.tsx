@@ -1,3 +1,4 @@
+import { BlogBottomConversionBox } from "@/components/blog-bottom-conversion-box"
 import { BlogFeasibilityInvitation } from "@/components/blog-feasibility-invitation"
 import { ArticlePlanningUpdate } from "@/components/article-planning-update";
 import { buildMetadata, buildBlogPosting, buildBreadcrumb, JsonLd } from "@/lib/seo";
@@ -149,6 +150,7 @@ export default function TimelineGuidePage() {
         </div>
               <SourcingCallout />
       <ArticlePlanningUpdate title="Work backward from the final fitting" paragraphs={["Set the final local fitting first, then allow time for inspection, a correction if needed, shipping, production, and design approval. Ask the actual maker for its current lead time and record when the clock starts. An order is not ready for production while measurements or design choices remain open.", "For Mexico, Jamaica, or Punta Cana, use departure as the hard packing deadline. Schedule a complete outfit trial with shoes and accessories before that date. Connect this calendar to the wedding schedule so the couple does not spend the final week resolving garment and resort decisions simultaneously."]} />
+      <BlogBottomConversionBox variant="sourcing" />
       </article>
     </main>
   );

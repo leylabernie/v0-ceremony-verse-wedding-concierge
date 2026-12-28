@@ -1,3 +1,4 @@
+import { BlogBottomConversionBox } from "@/components/blog-bottom-conversion-box"
 import { BlogFeasibilityInvitation } from "@/components/blog-feasibility-invitation"
 import { ArticlePlanningUpdate } from "@/components/article-planning-update";
 import { buildMetadata, buildBlogPosting, buildBreadcrumb, JsonLd } from "@/lib/seo";
@@ -637,6 +638,7 @@ export default function CustomSherwaniSizingGuideBlogPost() {
         </div>
               <SourcingCallout />
       <ArticlePlanningUpdate title="Fit the sherwani around the ceremony schedule" paragraphs={["Ask the tailor to record both body measurements and intended garment ease. Photograph the measuring tape position with consent, label the units, and keep one approved measurement sheet. Test sitting, walking, raising the arms, and the weight of the stole during a local fitting.", "For a destination wedding, finish the fitting before the travel week and assign who carries the sherwani, shoes, safa, and accessories. Keep a backup fastening kit and a garment bag plan. The same event schedule should inform the groom’s dressing time and photographer access."]} />
+      <BlogBottomConversionBox variant="sourcing" />
       </article>
     </main>
   );

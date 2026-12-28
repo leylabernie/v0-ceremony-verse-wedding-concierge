@@ -1,3 +1,4 @@
+import { BlogBottomConversionBox } from "@/components/blog-bottom-conversion-box"
 import { BlogFeasibilityInvitation } from "@/components/blog-feasibility-invitation"
 import { ArticlePlanningUpdate } from "@/components/article-planning-update";
 import { SeoNav } from "@/components/seo-nav"
@@ -221,6 +222,7 @@ export default function HowToTakeLehengaMeasurementsPage() {
 
         <SourcingCallout />
       <ArticlePlanningUpdate title="Add a movement check and approval date" paragraphs={["Use the chosen maker’s chart and label inches or centimeters on every sheet. Repeat uncertain measurements with a helper and ask the maker to explain any unclear landmark. Body measurements and finished garment dimensions serve different purposes; do not substitute one for the other.", "When the outfit arrives, test sitting, bending, walking, and raising your arms while wearing the intended undergarments and shoes. Book a local fitter if the result needs adjustment. Keep the final fitting earlier than the departure date so the wedding timeline has room for a correction."]} />
+      <BlogBottomConversionBox variant="sourcing" />
       </article>
     </main>
   )

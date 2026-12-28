@@ -1,3 +1,4 @@
+import { BlogBottomConversionBox } from "@/components/blog-bottom-conversion-box"
 import Link from "next/link";
 import { BlogFeasibilityInvitation } from "@/components/blog-feasibility-invitation";
 import { VisibleFaqs } from "@/components/visible-faqs";
@@ -392,6 +393,7 @@ export default function BlogPost() {
             the specific property, events, and dates.
           </p>
         </section>
+      <BlogBottomConversionBox variant="resort" />
       </article>
     </main>
   );

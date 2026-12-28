@@ -1,3 +1,4 @@
+import { BlogBottomConversionBox } from "@/components/blog-bottom-conversion-box"
 import { BlogFeasibilityInvitation } from "@/components/blog-feasibility-invitation"
 import { ArticlePlanningUpdate } from "@/components/article-planning-update";
 import Link from "next/link";
@@ -189,6 +190,7 @@ export default function BulkReturnGiftsGuideBlogPost() {
           <SourcingCallout />
         </div>
       <ArticlePlanningUpdate title="Plan the gifting journey from supplier to guest" paragraphs={["Decide whether favors will be delivered to the home, shipped to the destination, or assembled locally. Count units, spare pieces, packaging volume, and who will carry or receive each carton. Ask about breakage replacement before approving fragile goods.", "Check carrier and official import rules for food, liquids, seeds, and other restricted materials before choosing the favor. At the resort, agree on storage, room delivery permissions, and any distribution charge. Guest gifts should have their own line in the complete wedding budget."]} />
+      <BlogBottomConversionBox variant="sourcing" />
       </article>
     </main>
   );

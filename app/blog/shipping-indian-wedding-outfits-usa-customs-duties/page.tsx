@@ -1,3 +1,4 @@
+import { BlogBottomConversionBox } from "@/components/blog-bottom-conversion-box"
 import { BlogFeasibilityInvitation } from "@/components/blog-feasibility-invitation"
 import { ArticlePlanningUpdate } from "@/components/article-planning-update";
 import { buildMetadata, buildBlogPosting, buildBreadcrumb, JsonLd } from "@/lib/seo";
@@ -175,6 +176,7 @@ export default function ShippingGuidePage() {
         </div>
               <SourcingCallout />
       <ArticlePlanningUpdate title="Keep a shipping decision record" paragraphs={["Before dispatch, confirm the delivery country, recipient details, itemized invoice, material description, declared value, carrier service, and responsibility for import charges. Obtain a current carrier or broker estimate for the actual shipment rather than applying a general article’s rate.", "Build the arrival deadline around inspection and local alterations before departure. Store tracking and delivery evidence with the garment approval. If outfits will continue to a destination wedding, treat that onward journey as a separate packing and customs question."]} />
+      <BlogBottomConversionBox variant="sourcing" />
       </article>
     </main>
   );

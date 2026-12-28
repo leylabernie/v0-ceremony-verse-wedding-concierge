@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { BlogBottomConversionBox, type BlogConversionVariant } from "@/components/blog-bottom-conversion-box"
 import { BlogFeasibilityInvitation } from "@/components/blog-feasibility-invitation"
 import { JsonLd, buildBlogPosting, buildBreadcrumb, buildFaqSchema } from "@/lib/seo"
 
@@ -20,6 +21,7 @@ export type EditorialGuideData = {
   sections?: EditorialGuideSection[]
   faqs?: { question: string; answer: string }[]
   sources?: { label: string; href: string }[]
+  conversionVariant?: BlogConversionVariant
 }
 
 export function EditorialGuide({ data }: { data: EditorialGuideData }) {
@@ -35,6 +37,9 @@ export function EditorialGuide({ data }: { data: EditorialGuideData }) {
   const faqs = data.faqs ?? []
   const sources = data.sources ?? []
   const showGuideNav = sections.length > 1
+  const conversionVariant: BlogConversionVariant =
+    data.conversionVariant ??
+    (/sourcing|lehenga|sherwani|saree|jewelry|tariff|outfit/i.test(data.path) ? "sourcing" : "resort")
 
   // The invitation belongs after the second visible h2; calculate its slot
   // without mutating a counter inside callbacks during render.
@@ -71,6 +76,7 @@ export function EditorialGuide({ data }: { data: EditorialGuideData }) {
       {faqs.length > 0 ? <section className="my-12"><h2 className="font-serif text-4xl font-semibold">Frequently asked questions</h2>{inviteAfterFaqs ? <BlogFeasibilityInvitation /> : null}{faqs.map(faq=><article key={faq.question} className="mt-6 rounded-xl border border-[#d9cfbf] bg-white p-6"><h3 className="font-serif text-2xl font-semibold">{faq.question}</h3><p className="mt-3 leading-7 text-[#4d403a]">{faq.answer}</p></article>)}</section> : null}
       {sources.length > 0 ? <section className="border-t border-[#d9cfbf] pt-8"><h2 className="font-serif text-3xl font-semibold">Sources and current proposals</h2>{inviteAfterSources ? <BlogFeasibilityInvitation /> : null}<p className="mt-4 leading-7 text-[#4d403a]">Official sources reviewed September 13, 2026. Package prices, participation, access, and availability can change. The schedules and decision worksheets above are CeremonyVerse planning examples; your wedding-specific written proposals control the services and amounts.</p><ul className="mt-5 list-disc space-y-3 pl-5">{sources.map(source=><li key={source.href}><a href={source.href} target="_blank" rel="noopener noreferrer" className="text-[#7a6841] underline">{source.label}</a></li>)}</ul></section> : null}
       {inviteAsFallback ? <BlogFeasibilityInvitation /> : null}
+      <BlogBottomConversionBox variant={conversionVariant} />
     </article>
   </main>
 }

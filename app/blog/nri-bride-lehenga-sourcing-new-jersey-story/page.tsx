@@ -1,3 +1,4 @@
+import { BlogBottomConversionBox } from "@/components/blog-bottom-conversion-box"
 import { ArticlePlanningUpdate } from "@/components/article-planning-update";
 import { BlogFeasibilityInvitation } from "@/components/blog-feasibility-invitation";
 import Link from "next/link"
@@ -146,6 +147,7 @@ export default function BrideSourcingScenarioPage() {
 
         <SourcingCallout />
       <ArticlePlanningUpdate title="Use this example as a decision worksheet" paragraphs={["Treat the scenario in this article as an illustration of the sourcing process, not proof of a completed client booking or a promised outcome. Before using the same approach, write your own event date, location, garment brief, budget, and fitting constraints.", "Keep the design approval, seller responsibilities, shipping plan, and local alteration appointment visible in one timeline. If the wedding is abroad, add the departure date and destination schedule. A useful sourcing plan should fit the wider celebration rather than compete with it."]} />
+      <BlogBottomConversionBox variant="sourcing" />
       </article>
     </main>
   )

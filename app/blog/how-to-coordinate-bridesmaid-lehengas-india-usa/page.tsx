@@ -1,3 +1,4 @@
+import { BlogBottomConversionBox } from "@/components/blog-bottom-conversion-box"
 import { BlogFeasibilityInvitation } from "@/components/blog-feasibility-invitation"
 import { ArticlePlanningUpdate } from "@/components/article-planning-update";
 import { buildMetadata, buildBlogPosting, buildBreadcrumb, JsonLd } from "@/lib/seo";
@@ -179,6 +180,7 @@ export default function BridesmaidGuidePage() {
         </div>
               <SourcingCallout />
       <ArticlePlanningUpdate title="Use one approval sheet for the whole group" paragraphs={["Give every bridesmaid a separate row for size, blouse preference, lining, approved color, delivery address, and fitting deadline. Assign a single person to consolidate changes before they reach the seller. Get permission before sharing personal measurements or addresses with the group.", "Plan for different comfort needs rather than requiring an identical fit. At a destination wedding, coordinate footwear and the walking route as carefully as color. Add a delivery checkpoint before travel and a local alteration buffer instead of scheduling the first fitting after arrival."]} />
+      <BlogBottomConversionBox variant="sourcing" />
       </article>
     </main>
   );

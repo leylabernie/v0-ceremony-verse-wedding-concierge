@@ -1,3 +1,4 @@
+import { BlogBottomConversionBox } from "@/components/blog-bottom-conversion-box"
 import { BlogFeasibilityInvitation } from "@/components/blog-feasibility-invitation"
 import Link from "next/link";
 import { SeoNav } from "@/components/seo-nav";
@@ -314,6 +315,7 @@ export default function BlogPost() {
           </p>
         </div>
         <VisibleFaqs schema={faqSchema} />
+      <BlogBottomConversionBox variant="resort" />
       </article>
     </main>
   );

@@ -1,3 +1,4 @@
+import { BlogBottomConversionBox } from "@/components/blog-bottom-conversion-box"
 import { BlogFeasibilityInvitation } from "@/components/blog-feasibility-invitation"
 import { ArticlePlanningUpdate } from "@/components/article-planning-update";
 import { buildMetadata, buildBlogPosting, buildBreadcrumb, JsonLd } from "@/lib/seo";
@@ -277,6 +278,7 @@ export default function BridalLehengaCostGuide() {
         </div>
               <SourcingCallout />
       <ArticlePlanningUpdate title="Compare the complete outfit cost before paying a deposit" paragraphs={["Use the quoted garment price as the first line, then add customization, blouse work, alterations, accessories, domestic delivery, international shipping, and applicable import charges. Record the currency and quote date. A cheaper base garment can become the more expensive option when the omitted work is added.", "Keep outfit spending separate from resort and planning fees so the family can see both decisions clearly. Ask which costs remain estimates and leave a reserve for a final fitting. Do not treat historic examples in an article as a vendor’s current price."]} />
+      <BlogBottomConversionBox variant="sourcing" />
       </article>
     </main>
   );

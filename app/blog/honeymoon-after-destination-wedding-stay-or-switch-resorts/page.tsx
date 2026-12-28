@@ -1,3 +1,4 @@
+import { BlogBottomConversionBox } from "@/components/blog-bottom-conversion-box"
 import { BlogFeasibilityInvitation } from "@/components/blog-feasibility-invitation"
 import Link from "next/link"
 import { SeoNav } from "@/components/seo-nav"
@@ -46,6 +47,7 @@ export default function HoneymoonResortGuide() {
         <p>If your family is still choosing the wedding venue, bring the room-block proposal to a <Link href="/contact/">free 30-minute wedding planning consultation</Link>.</p>
         <h2>Source</h2>
         <p><Link href="/blog/room-to-mandap-wedding-guest-route/">My family’s Riviera Maya room-block experience</Link> explains why I ask about the actual building and room before planning a move.</p>
+      <BlogBottomConversionBox variant="resort" />
       </article>
     </main>
   )

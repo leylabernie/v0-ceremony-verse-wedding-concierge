@@ -1,3 +1,4 @@
+import { BlogBottomConversionBox } from "@/components/blog-bottom-conversion-box"
 import { BlogFeasibilityInvitation } from "@/components/blog-feasibility-invitation"
 import { ArticlePlanningUpdate } from "@/components/article-planning-update";
 import { buildMetadata, buildBlogPosting, buildBreadcrumb, JsonLd } from "@/lib/seo";
@@ -193,6 +194,7 @@ export default function ScamsGuidePage() {
         </div>
               <SourcingCallout />
       <ArticlePlanningUpdate title="Make the approval record usable if something goes wrong" paragraphs={["Save the seller’s identity, invoice, specifications, promised dates, approved images, payment receipt, and change requests in one folder. Ask the seller to describe its correction and cancellation process before payment. A social-media following alone does not prove that the seller can deliver your exact order.", "Use written milestone decisions rather than scattered voice notes. If a promised detail changes, record the proposed remedy before approving further work. Leave time for a local fitting and a practical backup outfit; sourcing support does not replace the seller’s own contractual obligations."]} />
+      <BlogBottomConversionBox variant="sourcing" />
       </article>
     </main>
   );
