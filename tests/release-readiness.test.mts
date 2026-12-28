@@ -543,16 +543,31 @@ test("canonical www URLs, robots, sitemap, global service offers, and FAQ markup
   const businessSchema = buildLocalBusinessSchema() as {
     email: string
     description: string
-    hasOfferCatalog: { itemListElement: Array<{ price?: string; itemOffered?: { name?: string } }> }
+    memberOf?: { identifier?: string[] }
+    hasOfferCatalog: {
+      itemListElement: Array<{
+        price?: string
+        priceSpecification?: { "@type"?: string; minPrice?: number; priceCurrency?: string }
+        itemOffered?: { name?: string }
+      }>
+    }
   }
   assert.equal(businessSchema.email, "bhamini@ceremonyverse.com")
   assert.match(businessSchema.description, /family weddings, not client projects/)
+  assert.deepEqual(businessSchema.memberOf?.identifier, [
+    "Florida Seller of Travel No. FST ST15578",
+    "California Seller of Travel No. 2090937-50",
+    "Washington UBID No. 603189022",
+  ])
   const offers = businessSchema.hasOfferCatalog.itemListElement
-  assert.ok(offers.length >= 6)
+  assert.ok(offers.length >= 9)
+  assert.ok(offers.some((o) => o.price === "0.00"))
+  assert.ok(offers.some((o) => o.price === "150"))
+  assert.ok(offers.some((o) => o.price === "200"))
   assert.ok(offers.some((o) => o.price === "300"))
-  assert.ok(offers.some((o) => o.price === "4000"))
-  assert.ok(offers.some((o) => o.price === "5500"))
-  assert.ok(offers.some((o) => o.price === "8000"))
+  assert.ok(offers.some((o) => o.price === "4000" && o.priceSpecification?.minPrice === 4000))
+  assert.ok(offers.some((o) => o.price === "5500" && o.priceSpecification?.minPrice === 5500))
+  assert.ok(offers.some((o) => o.price === "8000" && o.priceSpecification?.minPrice === 8000))
   assert.ok(offers.some((o) => o.price === "799"))
   assert.ok(offers.some((o) => o.price === "2499"))
 
@@ -589,6 +604,54 @@ test("canonical www URLs, robots, sitemap, global service offers, and FAQ markup
     1,
     "Homepage must emit exactly one FAQPage JSON-LD block",
   )
+  const homeFaqMatch = homeHtml.match(/<script id="home-faq" type="application\/ld\+json">([\s\S]*?)<\/script>/)
+  assert.ok(homeFaqMatch, "Homepage must emit #home-faq JSON-LD")
+  const parsedHomeFaq = JSON.parse(homeFaqMatch[1]) as {
+    "@type": string
+    mainEntity: Array<{ "@type": string; name: string; acceptedAnswer: { text: string } }>
+  }
+  assert.equal(parsedHomeFaq["@type"], "FAQPage")
+  assert.equal(parsedHomeFaq.mainEntity.length, 10)
+  assert.ok(parsedHomeFaq.mainEntity.every((q) => q.name.length > 0 && q.acceptedAnswer.text.length > 0))
+
+  const homeServiceMatch = homeHtml.match(/<script id="home-service" type="application\/ld\+json">([\s\S]*?)<\/script>/)
+  assert.ok(homeServiceMatch, "Homepage must emit #home-service JSON-LD")
+  const parsedHomeService = JSON.parse(homeServiceMatch[1]) as {
+    "@type": string
+    provider: { "@id": string }
+    areaServed: Array<{ "@type": string; name: string }>
+    hasOfferCatalog: {
+      itemListElement: Array<{
+        price: string
+        priceCurrency: string
+        priceSpecification?: { "@type": string; minPrice: number; priceCurrency: string }
+      }>
+    }
+  }
+  assert.equal(parsedHomeService["@type"], "Service")
+  assert.equal(parsedHomeService.provider["@id"], "https://www.ceremonyverse.com#business")
+  assert.ok(
+    parsedHomeService.areaServed.some(
+      (area) => area["@type"] === "Place" && area.name === "Punta Cana, Dominican Republic",
+    ),
+  )
+  const homeOffers = parsedHomeService.hasOfferCatalog.itemListElement
+  assert.equal(homeOffers.length, 9)
+  for (const price of ["0", "150", "200", "300", "4000", "5500", "8000", "799", "2499"]) {
+    assert.ok(homeOffers.some((o) => o.price === price && o.priceCurrency === "USD"), `missing $${price} offer`)
+  }
+  for (const minPrice of [4000, 5500, 8000]) {
+    assert.ok(
+      homeOffers.some(
+        (o) =>
+          o.price === String(minPrice) &&
+          o.priceSpecification?.["@type"] === "PriceSpecification" &&
+          o.priceSpecification.minPrice === minPrice &&
+          o.priceSpecification.priceCurrency === "USD",
+      ),
+      `missing starting-at minPrice ${minPrice}`,
+    )
+  }
 })
 
 test("calculators render ungated results and optional email-only breakdown capture", () => {
