@@ -1,0 +1,4 @@
+export default function StoryVideoEmbed({src,poster,title,description}:{src:string;poster:string;title:string;description:string}){
+ const schema={"@context":"https://schema.org","@type":"VideoObject",name:title,description,thumbnailUrl:`https://www.ceremonyverse.com${poster}`,uploadDate:"2026-12-27",contentUrl:`https://www.ceremonyverse.com${src}`};
+ return <div className="mx-auto w-full max-w-sm"><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema)}}/><div className="aspect-[9/16] overflow-hidden rounded-2xl"><video className="h-full w-full object-cover" controls preload="none" poster={poster} playsInline><source src={src} type="video/mp4"/></video></div><a href="/contact" className="mt-4 block rounded-full bg-black px-6 py-3 text-center text-white">Free 30-Minute Consultation</a></div>
+}
