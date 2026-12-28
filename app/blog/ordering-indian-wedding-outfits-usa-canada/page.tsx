@@ -1,3 +1,4 @@
+import { BlogBottomConversionBox } from "@/components/blog-bottom-conversion-box"
 import { BlogFeasibilityInvitation } from "@/components/blog-feasibility-invitation"
 import { VisibleFaqs } from "@/components/visible-faqs";
 import Link from "next/link";
@@ -247,6 +248,7 @@ export default function BlogPost() {
           </p>
         </div>
       <VisibleFaqs schema={faqSchema} />
+      <BlogBottomConversionBox variant="sourcing" />
       </article>
     </main>
   );

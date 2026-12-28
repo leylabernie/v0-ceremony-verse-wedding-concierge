@@ -1,3 +1,4 @@
+import { BlogBottomConversionBox } from "@/components/blog-bottom-conversion-box"
 import { BlogFeasibilityInvitation } from "@/components/blog-feasibility-invitation"
 import { ArticlePlanningUpdate } from "@/components/article-planning-update";
 import { SeoNav } from "@/components/seo-nav";
@@ -302,6 +303,7 @@ export default function NriWeddingPlanningTimeline() {
         </div>
               <SourcingCallout />
       <ArticlePlanningUpdate title="Add decision gates before deposits and departure" paragraphs={["Use four checkpoints: an approved family brief, a comparable set of written proposals, finalized event and vendor responsibilities, and a wedding-week handover. At each checkpoint, name the person making the decision and list the missing information. Calendar reminders alone cannot resolve an unassigned decision.", "For a destination wedding, connect the room-block deadlines, guest travel, ritual permissions, menu approval, outfit fittings, and vendor access. Keep a low-attendance budget scenario alongside the expected guest count. Review what changes if the family chooses Mexico, Jamaica, or Punta Cana."]} />
+      <BlogBottomConversionBox variant="sourcing" />
       </article>
     </main>
   );

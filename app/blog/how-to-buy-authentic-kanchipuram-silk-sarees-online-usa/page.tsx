@@ -1,3 +1,4 @@
+import { BlogBottomConversionBox } from "@/components/blog-bottom-conversion-box"
 import { BlogFeasibilityInvitation } from "@/components/blog-feasibility-invitation"
 import { ArticlePlanningUpdate } from "@/components/article-planning-update";
 import { buildMetadata, buildBlogPosting, buildBreadcrumb, JsonLd } from "@/lib/seo";
@@ -635,6 +636,7 @@ export default function KanchipuramSilkGuideBlogPost() {
         </div>
               <SourcingCallout />
       <ArticlePlanningUpdate title="Create a verification and draping record" paragraphs={["Before approving a saree, request clear images of the full body, border, pallu, reverse, and blouse piece in consistent lighting. Ask the seller to state fiber composition and any authenticity claim on the invoice. Keep the invoice and the actual seller’s return terms with the approval record.", "Plan the blouse fitting, fall and edging work if desired, draping assistance, and jewelry together. For a destination ceremony, identify who carries and prepares the saree and how much dressing time is needed. These practical choices belong in the wedding-week schedule."]} />
+      <BlogBottomConversionBox variant="sourcing" />
       </article>
     </main>
   );

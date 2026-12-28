@@ -1,3 +1,4 @@
+import { BlogBottomConversionBox } from "@/components/blog-bottom-conversion-box"
 import { BlogFeasibilityInvitation } from "@/components/blog-feasibility-invitation"
 import { ArticlePlanningUpdate } from "@/components/article-planning-update";
 import { SeoNav } from "@/components/seo-nav";
@@ -262,6 +263,7 @@ export default function GujaratiWeddingOutfitGuideBlogPost() {
         </div>
               <SourcingCallout />
       <ArticlePlanningUpdate title="Match each outfit to your family\u2019s actual events" paragraphs={["Create one wardrobe row for each confirmed celebration: Pithi, Mehndi, Garba or Sangeet, ceremony, and reception. Record who approves the look, which heirlooms are included, whether help with draping is needed, and where the outfit will be stored. Panetar and Gharchola decisions should follow your family’s practice.", "At a beach resort, allow a comfortable change window between events and check the walking surface before choosing footwear. Share the approved dress code with guests early. An outfit plan becomes much more useful when it is connected to the four-day wedding schedule."]} />
+      <BlogBottomConversionBox variant="sourcing" />
       </article>
     </main>
   );

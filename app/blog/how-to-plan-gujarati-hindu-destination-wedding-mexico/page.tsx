@@ -1,3 +1,4 @@
+import { BlogBottomConversionBox } from "@/components/blog-bottom-conversion-box"
 import { GujaratiMexicoPlanningGuide, gujaratiMexicoGuideFaqs } from "@/components/gujarati-mexico-planning-guide"
 import { VisibleFaqs } from "@/components/visible-faqs";
 import { SeoNav } from "@/components/seo-nav";
@@ -63,6 +64,7 @@ export default function BlogPost() {
 
         <GujaratiMexicoPlanningGuide />
         <VisibleFaqs schema={faqSchema} />
+      <BlogBottomConversionBox variant="resort" />
       </article>
     </main>
   );

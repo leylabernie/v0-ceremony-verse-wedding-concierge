@@ -1,3 +1,4 @@
+import { BlogBottomConversionBox } from "@/components/blog-bottom-conversion-box"
 import { BlogFeasibilityInvitation } from "@/components/blog-feasibility-invitation"
 import { ArticlePlanningUpdate } from "@/components/article-planning-update";
 import { VisibleFaqs } from "@/components/visible-faqs";
@@ -177,6 +178,7 @@ export default function BlogPost() {
         <SourcingCallout />
       <VisibleFaqs schema={faqSchema} />
       <ArticlePlanningUpdate title="Connect the wardrobe plan to the four-day Mexico brief" paragraphs={["Start with the family-approved Mehndi, Pithi or Haldi, Garba or Sangeet, ceremony, and reception schedule. Give each outfit a fitting deadline, travel bag, and dressing contact. Share only the details each vendor needs; personal measurements should not circulate with the public itinerary.", "Work backward from departure rather than the ceremony date. Leave room for inspection, alterations, and a full outfit trial at home. The resort’s dressing access and event timing affect this plan, so decide those details alongside the wedding package and guest rooms."]} />
+      <BlogBottomConversionBox variant="sourcing" />
       </article>
     </main>
   );

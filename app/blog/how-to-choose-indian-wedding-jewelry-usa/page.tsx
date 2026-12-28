@@ -1,3 +1,4 @@
+import { BlogBottomConversionBox } from "@/components/blog-bottom-conversion-box"
 import { BlogFeasibilityInvitation } from "@/components/blog-feasibility-invitation"
 import { ArticlePlanningUpdate } from "@/components/article-planning-update";
 import Link from "next/link";
@@ -202,6 +203,7 @@ export default function HowToChooseIndianWeddingJewelryBlogPost() {
           <SourcingCallout />
         </div>
       <ArticlePlanningUpdate title="Check jewelry with the complete outfit" paragraphs={["During a fitting, test necklace placement against the blouse neckline and check earring comfort over a realistic wearing period. Photograph the approved combination for the dresser. Record which pieces are owned, borrowed, rented, or still to be purchased so no item silently becomes another person’s responsibility.", "For travel, make an inventory, photograph valuable items privately, and check the relevant carrier, customs, and insurance requirements directly. Avoid putting personal valuables in a shared event packing list. Connect jewelry preparation with the dressing schedule and guest travel plan."]} />
+      <BlogBottomConversionBox variant="sourcing" />
       </article>
     </main>
   );

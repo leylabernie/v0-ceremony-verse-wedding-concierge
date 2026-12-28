@@ -1,3 +1,4 @@
+import { BlogBottomConversionBox } from "@/components/blog-bottom-conversion-box"
 import Link from "next/link";
 import { BlogFeasibilityInvitation } from "@/components/blog-feasibility-invitation";
 import { SeoNav } from "@/components/seo-nav";
@@ -445,6 +446,7 @@ export default function BlogPost() {
             signed resort contract.
           </p>
         </div>
+      <BlogBottomConversionBox variant="resort" />
       </article>
     </main>
   );

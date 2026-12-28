@@ -1,3 +1,4 @@
+import { BlogBottomConversionBox } from "@/components/blog-bottom-conversion-box"
 import { BlogFeasibilityInvitation } from "@/components/blog-feasibility-invitation"
 import { SeoNav } from "@/components/seo-nav";
 import { buildMetadata, buildBlogPosting, buildBreadcrumb, JsonLd } from "@/lib/seo";
@@ -273,6 +274,7 @@ export default function LehengaBuyingGuideBlogPost() {
           </p>
         </div>
               <SourcingCallout />
+      <BlogBottomConversionBox variant="sourcing" />
       </article>
     </main>
   );

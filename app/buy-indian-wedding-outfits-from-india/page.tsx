@@ -319,12 +319,15 @@ export default function BuyFromIndiaPage() {
       {/* CTA */}
       <section className="py-20 text-center px-6">
         <div className="max-w-2xl mx-auto">
-          <h2 className="text-3xl font-semibold mb-6">
-            Start Your Shopping Process
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--cv-accent)] mb-2">
+            India Sourcing From $150
+          </p>
+          <h2 className="text-3xl font-semibold mb-4">
+            Skip overpriced US boutiques—shop live in India with written sizing &amp; shipping support
           </h2>
 
-          <p className="text-[var(--cv-muted)] mb-4">
-            Use a documented India-sourcing process without requiring an international shopping trip.
+          <p className="text-[var(--cv-muted)] mb-6">
+            Start with $150 Groom Outfit Sourcing or $200 Bridal Lehenga Sourcing (+ free jewelry recommendations), or use a documented full-family sourcing scope without requiring an international shopping trip.
           </p>
           <div className="mx-auto mb-6 max-w-2xl rounded-2xl border border-[var(--cv-border)] bg-white p-5 text-left" data-onboarding-flow="india-sourcing">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--cv-accent)]">3-step instant onboarding ($150 &amp; $200 tiers)</p>

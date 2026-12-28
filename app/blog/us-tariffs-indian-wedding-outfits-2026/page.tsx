@@ -1,3 +1,4 @@
+import { BlogBottomConversionBox } from "@/components/blog-bottom-conversion-box"
 import { BlogFeasibilityInvitation } from "@/components/blog-feasibility-invitation"
 import { ArticlePlanningUpdate } from "@/components/article-planning-update";
 import { SeoNav } from "@/components/seo-nav";
@@ -208,6 +209,7 @@ export default function TariffsBlogPost() {
         </div>
               <SourcingCallout />
       <ArticlePlanningUpdate title="Replace assumed rates with a shipment-specific estimate" paragraphs={["Tariff and import treatment must be checked for the shipment date, destination, item classification, material, origin, and value. Ask the carrier or a qualified broker for the basis of its estimate and which handling charges are additional. This update adds a decision worksheet; it does not certify a current tariff percentage.", "Compare the complete delivered cost with the local alternative and retain a reserve for uncertain charges. Keep the garment deadline separate from the wedding’s resort deposits. Use the shipping guide and our planning tools to organize estimates, then replace them when written information arrives."]} />
+      <BlogBottomConversionBox variant="sourcing" />
       </article>
     </main>
   );

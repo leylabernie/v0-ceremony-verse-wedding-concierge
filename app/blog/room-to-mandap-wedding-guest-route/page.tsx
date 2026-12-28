@@ -1,3 +1,4 @@
+import { BlogBottomConversionBox } from "@/components/blog-bottom-conversion-box"
 import { BlogFeasibilityInvitation } from "@/components/blog-feasibility-invitation"
 import Image from "next/image"
 import Link from "next/link"
@@ -48,6 +49,7 @@ export default function WeddingGuestRoute() {
         <p>If you are still comparing proposals, bring the maps and unresolved questions to a <Link href="/contact/">free 30-minute resort proposal review</Link>. For resort stays and wedding guest travel quotes, visit <a href="https://ceremonyversetravel.com/">CeremonyVerse Travel</a>, an affiliate of A.S.A.P. Cruises Inc. / OutsideAgents.com. The resort confirms room locations, transport arrangements and availability.</p>
         <h2>Sources</h2>
         <p><Link href="/real-weddings/">Mini’s account of the family wedding at Generations Riviera Maya</Link> documents the original room assignments. The sample request above is a template you can adapt for your resort.</p>
+      <BlogBottomConversionBox variant="resort" />
       </article>
     </main>
   )

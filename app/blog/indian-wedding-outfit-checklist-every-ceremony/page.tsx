@@ -1,3 +1,4 @@
+import { BlogBottomConversionBox } from "@/components/blog-bottom-conversion-box"
 import { BlogFeasibilityInvitation } from "@/components/blog-feasibility-invitation"
 import { ArticlePlanningUpdate } from "@/components/article-planning-update";
 import { buildMetadata, buildBlogPosting, buildBreadcrumb, JsonLd } from "@/lib/seo";
@@ -192,6 +193,7 @@ export default function OutfitChecklistPage() {
         </div>
               <SourcingCallout />
       <ArticlePlanningUpdate title="Give each outfit an event owner" paragraphs={["For every ceremony, list the outfit, footwear, jewelry, underlayers, draping help, pressing requirements, and the person responsible for moving the bag. Label by wearer and event. Keep heirlooms and borrowed pieces in a separate return checklist.", "Use the final event order to pack, not a generic list from another wedding. If Haldi and Sangeet share a day, allow cleanup and dressing time. For Mexico, Jamaica, or Punta Cana, connect the wardrobe checklist with transfers, hotel check-in, and the welcome-event start."]} />
+      <BlogBottomConversionBox variant="sourcing" />
       </article>
     </main>
   );

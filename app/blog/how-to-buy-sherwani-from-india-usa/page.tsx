@@ -1,3 +1,4 @@
+import { BlogBottomConversionBox } from "@/components/blog-bottom-conversion-box"
 import { BlogFeasibilityInvitation } from "@/components/blog-feasibility-invitation"
 import { buildMetadata, buildBlogPosting, buildBreadcrumb, JsonLd } from "@/lib/seo";
 import Link from "next/link";
@@ -326,6 +327,7 @@ export default function SherwaniGuidePage() {
 
         </div>
               <SourcingCallout />
+      <BlogBottomConversionBox variant="sourcing" />
       </article>
     </main>
   );
