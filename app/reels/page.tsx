@@ -31,7 +31,7 @@ import { ReelCtaLink } from "@/components/reels/reel-cta-link"
 
 // The reels were produced in this run; keep the upload date stable so the
 // VideoObject uploadDate does not drift on every deploy.
-const UPLOAD_DATE = "2026-12-26"
+const UPLOAD_DATE = "2026-12-26T12:00:00-05:00"
 
 export const metadata = buildMetadata({
   path: "/reels/",

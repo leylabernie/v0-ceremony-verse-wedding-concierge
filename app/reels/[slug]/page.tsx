@@ -23,7 +23,7 @@ import { ToolLeadBanner } from "@/components/planning-tools/ToolLeadBanner"
 import { ReelVideoPlayer } from "@/components/reels/reel-video-player"
 import { ReelCtaLink } from "@/components/reels/reel-cta-link"
 
-const UPLOAD_DATE = "2026-12-26"
+const UPLOAD_DATE = "2026-12-26T12:00:00-05:00"
 
 type Params = { params: Promise<{ slug: string }> }
 

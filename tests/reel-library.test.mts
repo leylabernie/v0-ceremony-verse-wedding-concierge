@@ -164,7 +164,7 @@ test('a reel VideoObject carries everything a search engine needs', () => {
     contentPath: reelVideoUrl(reel.slug),
     url: `/reels/${reel.slug}/`,
     durationSeconds: reel.duration,
-    uploadDate: '2026-12-26',
+    uploadDate: '2026-12-26T12:00:00-05:00',
     keywords: reel.keyword,
   })
   assert.equal(schema['@type'], 'VideoObject')
@@ -180,6 +180,43 @@ test('a reel VideoObject carries everything a search engine needs', () => {
   assert.equal((schema.publisher as { name: string }).name, 'CeremonyVerse')
 })
 
+test('every VideoObject.uploadDate is a full ISO 8601 datetime with timezone', () => {
+  // Google requires uploadDate to be a full ISO 8601 date-time string
+  // (including a time component and a timezone offset or Z). A bare
+  // YYYY-MM-DD value is rejected by the rich-result validator and will
+  // fail this assertion in CI.
+  const iso8601Datetime = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:Z|[+-]\d{2}:\d{2})$/
+  for (const reel of REELS) {
+    const schema = buildVideoSchema({
+      name: reel.title,
+      description: reel.hook,
+      thumbnailPath: reelCoverUrl(reel.slug),
+      contentPath: reelVideoUrl(reel.slug),
+      url: `/reels/${reel.slug}/`,
+      durationSeconds: reel.duration,
+      uploadDate: '2026-12-26T12:00:00-05:00',
+      keywords: reel.keyword,
+    })
+    const uploadDate = schema.uploadDate as string
+    assert.match(
+      uploadDate,
+      iso8601Datetime,
+      `${reel.id} uploadDate "${uploadDate}" is not a full ISO 8601 datetime with timezone — bare YYYY-MM-DD values fail Google rich-result validation`,
+    )
+  }
+  // Also verify the rendered hub page emits compliant dates.
+  const hubNodes = scripts(ReelsPage()).filter(s => s['@type'] === 'ItemList')
+  assert.equal(hubNodes.length, 1)
+  const items = hubNodes[0].itemListElement as Array<{ item: { uploadDate: string } }>
+  for (const { item } of items) {
+    assert.match(
+      item.uploadDate,
+      iso8601Datetime,
+      `hub page VideoObject uploadDate "${item.uploadDate}" is not a full ISO 8601 datetime with timezone`,
+    )
+  }
+})
+
 test('the video list schema covers every reel in launch order', () => {
   const items = REEL_LAUNCH_ORDER.map(id => {
     const reel = REELS.find(r => r.id === id)!
@@ -190,7 +227,7 @@ test('the video list schema covers every reel in launch order', () => {
       contentPath: reelVideoUrl(reel.slug),
       url: `/reels/${reel.slug}/`,
       durationSeconds: reel.duration,
-      uploadDate: '2026-12-26',
+      uploadDate: '2026-12-26T12:00:00-05:00',
     })
   })
   const list = buildVideoListSchema({
