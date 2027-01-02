@@ -326,9 +326,9 @@ export default function MexicoDestinationGuidePage() {
                     <td className="p-4 text-center font-medium text-[#1f1f1f] bg-[#f4eee4]">Included via $150, $200, $799, or $2,499 — Groom Outfit, Bridal Lehenga, Guided, or Full Bridal Concierge</td>
                   </tr>
                   <tr className="bg-[#faf8f5]">
-                    <th className="p-4 font-semibold text-[#1f1f1f]">On-site Mexico partner execution</th>
+                    <th className="p-4 font-semibold text-[#1f1f1f]">Contracted On-Site Mexico Execution Team</th>
                     <td className="p-4 text-center text-[#4d403a]">Separate external planner required</td>
-                    <td className="p-4 text-center font-medium text-[#1f1f1f] bg-[#f4eee4]">Coordinated directly with our Mexico planning partner</td>
+                    <td className="p-4 text-center font-medium text-[#1f1f1f] bg-[#f4eee4]">On-site in Mexico under your written scope, coordinated with Mini</td>
                   </tr>
                 </tbody>
               </table>

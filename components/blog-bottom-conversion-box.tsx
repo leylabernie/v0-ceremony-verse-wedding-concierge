@@ -73,7 +73,7 @@ export function BlogBottomConversionBox({
       <p className="mt-3 text-sm leading-6 text-[#4d403a] sm:text-base sm:leading-7">
         Start with flat-fee <strong>$150 Groom Outfit Sourcing</strong> or{" "}
         <strong>$200 Bridal Lehenga Sourcing</strong> (+ free jewelry recommendations), or step up to{" "}
-        <strong>$799 Guided Sourcing</strong> and <strong>$2,499 Full Bridal Concierge</strong>. Products, stitching,
+        <strong>$799 Guided Family Sourcing</strong> and <strong>$2,499 Full Bridal Concierge</strong>. Products, stitching,
         shipping, and U.S./Canada import duties are separate.
       </p>
       <div className="mt-6 flex flex-wrap items-center gap-3">

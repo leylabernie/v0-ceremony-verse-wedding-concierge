@@ -95,7 +95,7 @@ export function IndiaSourcingOfferBox() {
             lineHeight: 1.4,
           }}
         >
-          Compare $150 Groom, $799 Guided Family &amp; $2,499 Full Bridal Concierge tiers
+          Compare $150 Groom, $799 Guided Family Sourcing &amp; $2,499 Full Bridal Concierge tiers
         </Link>
       </div>
       <p

@@ -850,7 +850,7 @@ export function buildLocalBusinessSchema(): object {
           seller: { "@id": `${SITE_URL}#business` },
           itemOffered: {
             "@type": "Service",
-            name: "Guided India Sourcing",
+            name: "Guided Family Sourcing",
             description:
               "India wedding-outfit sourcing for bride, groom, parents, and two siblings with live video review, measurements, approvals, and delivery coordination.",
             url: `${SITE_URL}/buy-indian-wedding-outfits-from-india/`,
@@ -892,7 +892,7 @@ export function buildGlobalFaqSchema(): object {
     {
       question: "How much does India wedding-outfit sourcing cost?",
       answer:
-        "Published India sourcing service fees are $150 for Groom Outfit Sourcing, $200 for Bridal Lehenga Sourcing, $799 for Guided Sourcing, and $2,499 for Full Bridal Concierge. Products, shipping, customs, taxes, brokerage, and alterations are separate unless expressly included in signed terms.",
+        "Published India sourcing service fees are $150 for Groom Outfit Sourcing, $200 for Bridal Lehenga Sourcing, $799 for Guided Family Sourcing, and $2,499 for Full Bridal Concierge. Products, shipping, customs, taxes, brokerage, and alterations are separate unless expressly included in signed terms.",
     },
     {
       question: "Who handles rooms, flights, and airport transfers?",

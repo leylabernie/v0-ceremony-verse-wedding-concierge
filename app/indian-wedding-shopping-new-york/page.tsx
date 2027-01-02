@@ -103,7 +103,7 @@ export default function NewYorkPage() {
               </div>
               <div className="bg-stone-50 p-6 rounded-lg border border-stone-200">
                 <h3 className="font-semibold text-stone-900 mb-2">How New York markups compare to a documented India estimate</h3>
-                <p className="text-stone-700">New York boutiques carry Manhattan- and Long Island-area overhead for imported inventory and in-store service. India sourcing shifts that cost structure to vendor price plus CeremonyVerse’s flat service tier ($150 Groom Outfit Sourcing, $200 Bridal Lehenga Sourcing, $799 Guided Sourcing, or $2,499 Full Bridal Concierge), plus shipment, insurance, customs duties, taxes, brokerage, and local alterations. Both paths vary by item and season, and neither is uniformly cheaper. The comparison is organized as line items with written terms, not a guaranteed saving.</p>
+                <p className="text-stone-700">New York boutiques carry Manhattan- and Long Island-area overhead for imported inventory and in-store service. India sourcing shifts that cost structure to vendor price plus CeremonyVerse’s flat service tier ($150 Groom Outfit Sourcing, $200 Bridal Lehenga Sourcing, $799 Guided Family Sourcing, or $2,499 Full Bridal Concierge), plus shipment, insurance, customs duties, taxes, brokerage, and local alterations. Both paths vary by item and season, and neither is uniformly cheaper. The comparison is organized as line items with written terms, not a guaranteed saving.</p>
               </div>
             </div>
 

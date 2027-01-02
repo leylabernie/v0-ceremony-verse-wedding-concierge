@@ -37,7 +37,7 @@ const serviceSchema = buildServiceSchema({
       description: "One bridal lehenga with free jewelry recommendations — lehenga cost, stitching, and shipping are client responsibility.",
     },
     {
-      name: "Guided Sourcing",
+      name: "Guided Family Sourcing",
       price: 799,
       description: "Live shopping and order coordination for bride, groom, parents, and two siblings.",
     },
@@ -129,7 +129,7 @@ export default function IndianWeddingShoppingCaliforniaPage() {
             <div style={{ background: "#f9f6f3", borderRadius: "14px", padding: "24px", border: "1px solid #e6dfd5" }}>
               <h3 style={{ fontWeight: 600, fontSize: "17px", color: "#1f1f1f", marginBottom: "8px" }}>How local California markups compare to a documented India estimate</h3>
               <p style={{ fontSize: "17px", lineHeight: 1.6, color: "#4d403a" }}>
-                California boutiques factor in showroom rent in high-cost corridors, imported inventory carrying costs, and in-store tailoring overhead. India sourcing shifts that cost structure to vendor price plus CeremonyVerse&apos;s flat service tier ($150 Groom Outfit Sourcing, $200 Bridal Lehenga Sourcing, $799 Guided Sourcing, or $2,499 Full Bridal Concierge), plus shipment, insurance, customs duties, taxes, brokerage, and local alterations. Both paths vary by item and season, and neither is uniformly cheaper. CeremonyVerse organizes a line-item comparison with written lead times, available review checkpoints, and remedy terms — not a savings guarantee — so your family can decide on documented scope and timing.
+                California boutiques factor in showroom rent in high-cost corridors, imported inventory carrying costs, and in-store tailoring overhead. India sourcing shifts that cost structure to vendor price plus CeremonyVerse&apos;s flat service tier ($150 Groom Outfit Sourcing, $200 Bridal Lehenga Sourcing, $799 Guided Family Sourcing, or $2,499 Full Bridal Concierge), plus shipment, insurance, customs duties, taxes, brokerage, and local alterations. Both paths vary by item and season, and neither is uniformly cheaper. CeremonyVerse organizes a line-item comparison with written lead times, available review checkpoints, and remedy terms — not a savings guarantee — so your family can decide on documented scope and timing.
               </p>
             </div>
           </div>
@@ -167,7 +167,7 @@ export default function IndianWeddingShoppingCaliforniaPage() {
               { tier: "Free 30-Minute Consultation", price: "Free", desc: "Tell us about your wedding, your outfit needs, and your budget. We'll share how we can help — no obligation." },
               { tier: "Groom Outfit Sourcing", price: "$150", desc: "One groom outfit — outfit cost, stitching, and shipping are client responsibility. Live video shopping, measurements, and approvals included." },
               { tier: "Bridal Lehenga Sourcing", price: "$200", desc: "One bridal lehenga with free jewelry recommendations — lehenga cost, stitching, and shipping are client responsibility." },
-              { tier: "Guided Sourcing", price: "$799", desc: "Live shopping and order coordination for bride, groom, parents, and two siblings." },
+              { tier: "Guided Family Sourcing", price: "$799", desc: "Live shopping and order coordination for bride, groom, parents, and two siblings." },
               { tier: "Full Bridal Concierge", price: "$2,499", desc: "One organized sourcing process for bride, groom, bridal party, and family for three events." }
             ].map((item) => (
               <div key={item.tier} style={{ background: "#f9f6f3", borderRadius: "14px", padding: "24px", border: "1px solid #e6dfd5", textAlign: "center" }}>

@@ -48,7 +48,7 @@ const serviceSchema = buildServiceSchema({
       description: "One bridal lehenga with free jewelry recommendations — lehenga cost, stitching, and shipping are client responsibility.",
     },
     {
-      name: "Guided Sourcing",
+      name: "Guided Family Sourcing",
       price: 799,
       description: "Live video shopping sessions with India vendors for bride, groom, parents, and two siblings.",
     },

@@ -30,7 +30,7 @@ export const destinationFeasibilityCredit =
   `When you sign a CeremonyVerse destination-planning contract within ${destinationFeasibilityPlan.creditWindowDays} days after the written plan is delivered, the full ${destinationFeasibilityPlan.priceLabel} is credited toward your CeremonyVerse planning service fee. The credit does not apply to resort, venue, vendor, travel, or other third-party charges. If no planning contract is signed within that period, the ${destinationFeasibilityPlan.priceLabel} plan remains a completed standalone service and is non-refundable once work begins.`
 
 export const destinationFeasibilityPaymentNote =
-  "A secure checkout is available when the production Stripe configuration is enabled. Start with a free 30-minute consultation if you would like to confirm fit or scope first."
+  "Secure Stripe checkout is live for the $300 plan. Start with a free 30-minute consultation if you would like to confirm fit or scope first."
 
 export type FeasibilityPlanCta = {
   href: string

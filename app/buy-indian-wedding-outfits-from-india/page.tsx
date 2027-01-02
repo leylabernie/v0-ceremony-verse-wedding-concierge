@@ -24,7 +24,7 @@ const sourcingFaqSchema = buildFaqSchema([
   {
     question: "How much does CeremonyVerse India wedding-outfit sourcing cost?",
     answer:
-      "Published flat service fees are $150 USD for Groom Outfit Sourcing (one groom outfit), $200 USD for Bridal Lehenga Sourcing (one bridal lehenga with free jewelry recommendations), $799 USD for Guided Sourcing (bride, groom, parents, and two siblings), and $2,499 USD for Full Bridal Concierge (bride, groom, bridal party, and family for three events). Outfit costs, stitching, shipping, insurance, customs duties, taxes, brokerage, and alterations are billed separately.",
+      "Published flat service fees are $150 USD for Groom Outfit Sourcing (one groom outfit), $200 USD for Bridal Lehenga Sourcing (one bridal lehenga with free jewelry recommendations), $799 USD for Guided Family Sourcing (bride, groom, parents, and two siblings), and $2,499 USD for Full Bridal Concierge (bride, groom, bridal party, and family for three events). Each tier is a flat sourcing/styling service fee only — garment cost is separate, paid direct to India at India prices. Stitching, shipping, insurance, customs duties, taxes, brokerage, and alterations are billed separately.",
   },
   {
     question: "Does CeremonyVerse charge a percentage markup on bridal lehengas or sherwanis?",
@@ -33,7 +33,7 @@ const sourcingFaqSchema = buildFaqSchema([
   {
     question: "Do you coordinate India wedding-outfit orders for both the United States and Canada?",
     answer:
-      "Yes. All four sourcing tiers — $150 Groom Outfit Sourcing, $200 Bridal Lehenga Sourcing, $799 Guided Sourcing, and $2,499 Full Bridal Concierge — support families across the U.S. and Canada, including measurement coordination, live video review, written approvals, and carrier tracking.",
+      "Yes. All four sourcing tiers — $150 Groom Outfit Sourcing, $200 Bridal Lehenga Sourcing, $799 Guided Family Sourcing, and $2,499 Full Bridal Concierge — support families across the U.S. and Canada, including measurement coordination, live video review, written approvals, and carrier tracking.",
   },
 ]);
 
@@ -67,7 +67,7 @@ export default function BuyFromIndiaPage() {
         <div className="max-w-4xl mx-auto">
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-semibold mb-6">
             Indian Wedding Shopping from India, Coordinated for USA &amp; Canada
-          </h1><p className="mb-5 text-xs font-semibold uppercase tracking-[0.18em] text-[var(--cv-accent)]">Updated December 2026</p><div className="mx-auto mb-7 max-w-3xl rounded-2xl border border-[var(--cv-border)] bg-white p-6 text-left shadow-sm"><p className="text-sm leading-7 text-[var(--cv-ink)]">You can safely buy custom bridal lehengas, groom sherwanis, and family outfits directly from India without flying there by using live video shopping, documented measurements, pre-shipping video/photo checks, and tracked US/Canada delivery. CeremonyVerse&apos;s flat-fee India sourcing starts at $150 for a groom outfit, $200 for a bridal lehenga (with free jewelry recommendations), $799 for guided family sourcing, and $2,499 for full bridal concierge across three events (outfit, shipping, duties, and alterations billed separately).</p><p className="mt-3 text-sm leading-7 text-[var(--cv-muted)]"><span className="font-semibold text-[var(--cv-ink)]">Who this is for:</span> US and Canadian NRI couples, parents, and wedding parties who want custom-made Indian wedding attire from India with transparent pricing, written approvals, and a clear delivery timeline—without guessing which online vendor is legitimate.</p></div><div className="mb-7 flex flex-wrap items-center justify-center gap-3"><Link href="/schedule/?from=buy-from-india-hero" className="inline-flex items-center rounded-full bg-[var(--cv-accent)] px-7 py-3.5 text-sm font-semibold text-white no-underline hover:opacity-90 transition">Book a Free 30-Minute Consultation</Link><Link href="/pricing/#sourcing" className="inline-flex items-center rounded-full border border-[var(--cv-border)] bg-white px-7 py-3.5 text-sm font-semibold text-[var(--cv-ink)] no-underline hover:bg-[#faf8f5] transition">Compare Sourcing Packages</Link></div>
+          </h1><p className="mb-5 text-xs font-semibold uppercase tracking-[0.18em] text-[var(--cv-accent)]">Updated December 2026</p><div className="mx-auto mb-7 max-w-3xl rounded-2xl border border-[var(--cv-border)] bg-white p-6 text-left shadow-sm"><p className="text-sm leading-7 text-[var(--cv-ink)]">You can safely buy custom bridal lehengas, groom sherwanis, and family outfits directly from India without flying there by using live video shopping, documented measurements, pre-shipping video/photo checks, and tracked US/Canada delivery. CeremonyVerse&apos;s flat-fee India sourcing starts at $150 for a groom outfit, $200 for a bridal lehenga (with free jewelry recommendations), $799 for guided family sourcing, and $2,499 for full bridal concierge across three events (flat service fee only — garment cost is separate, paid direct to India at India prices; stitching, shipping, duties, and alterations billed separately).</p><p className="mt-3 text-sm leading-7 text-[var(--cv-muted)]"><span className="font-semibold text-[var(--cv-ink)]">Who this is for:</span> US and Canadian NRI couples, parents, and wedding parties who want custom-made Indian wedding attire from India with transparent pricing, written approvals, and a clear delivery timeline—without guessing which online vendor is legitimate.</p></div><div className="mb-7 flex flex-wrap items-center justify-center gap-3"><Link href="/schedule/?from=buy-from-india-hero" className="inline-flex items-center rounded-full bg-[var(--cv-accent)] px-7 py-3.5 text-sm font-semibold text-white no-underline hover:opacity-90 transition">Book a Free 30-Minute Consultation</Link><Link href="/pricing/#sourcing" className="inline-flex items-center rounded-full border border-[var(--cv-border)] bg-white px-7 py-3.5 text-sm font-semibold text-[var(--cv-ink)] no-underline hover:bg-[#faf8f5] transition">Compare Sourcing Packages</Link></div>
 
           <p className="text-[var(--cv-muted)] text-lg">
             For couples and families who want access to India-based options without managing every vendor, measurement, approval, shipment, and deadline alone.
@@ -220,6 +220,50 @@ export default function BuyFromIndiaPage() {
         </div>
       </section>
 
+      <section className="py-16 px-6" aria-label="Shopping independently versus with CeremonyVerse">
+        <div className="max-w-6xl mx-auto">
+          <h2 className="text-3xl font-semibold text-center mb-4">Shopping Independently vs. With CeremonyVerse</h2>
+          <p className="text-[var(--cv-muted)] text-center max-w-3xl mx-auto mb-10">
+            You can buy directly from India on your own — many families do. The difference is who does the documented
+            coordination work, and how the costs are separated. Every CeremonyVerse tier is a flat sourcing/styling
+            service fee only — garment cost is separate, paid direct to India at India prices.
+          </p>
+          <div className="overflow-x-auto rounded-2xl border border-[var(--cv-border)] bg-white">
+            <table className="w-full min-w-[640px] border-collapse text-left text-sm leading-6">
+              <thead>
+                <tr>
+                  <th scope="col" className="p-4 font-semibold text-[var(--cv-ink)]">Step</th>
+                  <th scope="col" className="p-4 font-semibold text-[var(--cv-ink)]">Shopping Independently</th>
+                  <th scope="col" className="p-4 font-semibold text-white bg-[var(--cv-accent)]">With CeremonyVerse</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[var(--cv-border)]">
+                {[
+                  ["Vendor research", "You find, message, and compare India vendors yourself, across time zones and languages.", "Documented vendor research within your selected tier, with a written comparison record."],
+                  ["Measurements", "You collect and send measurements yourself; inconsistent records are easy to lose in chat threads.", "Measurement coordination with written records and approvals on file for each person in scope."],
+                  ["Item review", "Screenshots and catalog photos, with no scheduled live check of the actual piece.", "Live or recorded item review when the vendor and item allow, documented before payment."],
+                  ["Approvals & order record", "Decisions scattered across messages, relatives, and tailors.", "One written brief and written approvals identifying the approved item, specifications, and price components."],
+                  ["Pre-shipping check", "No checkpoint unless you arrange one with the vendor.", "Available pre-shipping photo/video review against the approved reference — an evidence checkpoint, not a guarantee of fit or workmanship."],
+                  ["Shipping & customs", "You arrange the courier, tracking, and customs paperwork yourself.", "Shipping-document and tracking support within scope. Carrier timing and customs decisions remain with the carrier and authorities."],
+                  ["What you pay", "Garment, stitching, shipping, duties, and alterations — all arranged and paid by you.", "Flat CeremonyVerse service fee only ($150 / $200 / $799 / $2,499). Garment cost is paid direct to India at India prices; stitching, shipping, customs, taxes, brokerage, and alterations are itemized separately."],
+                ].map(([step, independent, withCv]) => (
+                  <tr key={step}>
+                    <th scope="row" className="p-4 font-semibold text-[var(--cv-ink)]">{step}</th>
+                    <td className="p-4 text-[var(--cv-muted)]">{independent}</td>
+                    <td className="p-4 text-[var(--cv-muted)] bg-[#faf8f5]">{withCv}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-4 text-center text-sm leading-6 text-[var(--cv-muted)]">
+            CeremonyVerse does not guarantee third-party fit, workmanship, handmade color variation, carrier delivery
+            dates, or customs decisions — those remain with the vendor, tailor, carrier, and authorities named in your
+            written scope.
+          </p>
+        </div>
+      </section>
+
       <section className="px-6 py-8">
         <div className="max-w-6xl mx-auto rounded-2xl border border-[var(--cv-border)] bg-white p-6 sm:p-7">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
@@ -339,7 +383,7 @@ export default function BuyFromIndiaPage() {
             <p className="mt-3 text-xs leading-5 text-[var(--cv-muted)]">Prefer a free call first? Instant calendar confirmation on Google Calendar · Replies within 24 hours · bhamini@ceremonyverse.com · WhatsApp +1 (215) 341-9990</p>
           </div>
 
-          <div className="flex flex-col items-center gap-3.5"><div className="flex flex-wrap items-center justify-center gap-3"><a href="https://buy.stripe.com/28E4gydiiaKv7s10TveUU07" target="_blank" rel="noopener noreferrer" className="inline-flex items-center bg-[var(--cv-accent)] text-white px-7 py-3.5 rounded-full font-semibold hover:opacity-90 transition">Start Now — Reserve Spot ($150 Groom)</a><a href="https://buy.stripe.com/6oUeVcguu7yj27H6dPeUU06" target="_blank" rel="noopener noreferrer" className="inline-flex items-center bg-[var(--cv-accent)] text-white px-7 py-3.5 rounded-full font-semibold hover:opacity-90 transition">Start Now — Reserve Spot ($200 Bridal)</a><a href={buildCheckoutHref("f799", "buy-from-india-guided-sourcing")} target="_blank" rel="noopener noreferrer" className="inline-flex items-center border border-[var(--cv-accent)] bg-white text-[var(--cv-accent)] px-7 py-3.5 rounded-full font-semibold hover:opacity-90 transition">Get Guided India Sourcing — $799</a><a href={buildCheckoutHref("f2499", "buy-from-india-full-bridal-concierge")} target="_blank" rel="noopener noreferrer" className="inline-flex items-center border border-[var(--cv-accent)] bg-white text-[var(--cv-accent)] px-7 py-3.5 rounded-full font-semibold hover:opacity-90 transition">Get Full Bridal Concierge — $2,499</a></div>
+          <div className="flex flex-col items-center gap-3.5"><div className="flex flex-wrap items-center justify-center gap-3"><a href="https://buy.stripe.com/28E4gydiiaKv7s10TveUU07" target="_blank" rel="noopener noreferrer" className="inline-flex items-center bg-[var(--cv-accent)] text-white px-7 py-3.5 rounded-full font-semibold hover:opacity-90 transition">Start Now — Reserve Spot ($150 Groom)</a><a href="https://buy.stripe.com/6oUeVcguu7yj27H6dPeUU06" target="_blank" rel="noopener noreferrer" className="inline-flex items-center bg-[var(--cv-accent)] text-white px-7 py-3.5 rounded-full font-semibold hover:opacity-90 transition">Start Now — Reserve Spot ($200 Bridal)</a><a href={buildCheckoutHref("f799", "buy-from-india-guided-sourcing")} target="_blank" rel="noopener noreferrer" className="inline-flex items-center border border-[var(--cv-accent)] bg-white text-[var(--cv-accent)] px-7 py-3.5 rounded-full font-semibold hover:opacity-90 transition">Get Guided Family Sourcing — $799</a><a href={buildCheckoutHref("f2499", "buy-from-india-full-bridal-concierge")} target="_blank" rel="noopener noreferrer" className="inline-flex items-center border border-[var(--cv-accent)] bg-white text-[var(--cv-accent)] px-7 py-3.5 rounded-full font-semibold hover:opacity-90 transition">Get Full Bridal Concierge — $2,499</a></div>
             <Link href="/schedule/?from=sourcing-page" className="inline-flex items-center border border-[var(--cv-border)] bg-white text-[var(--cv-ink)] px-8 py-3.5 rounded-full text-[17px] font-semibold no-underline">
               Book Free 30-Minute Consultation
             </Link>

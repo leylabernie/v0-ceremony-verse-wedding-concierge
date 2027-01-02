@@ -117,6 +117,85 @@ export default function AboutPage() {
         </div>
       </section>
 
+      <section id="wedding-planning-team" className="scroll-mt-40 bg-white px-6 py-20 sm:py-24">
+        <div className="mx-auto max-w-6xl">
+          <div className="mx-auto max-w-3xl text-center">
+            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.22em] text-[#7a6841]">Meet Your Wedding Planning Team</p>
+            <h2 className="font-serif text-4xl font-semibold sm:text-5xl">One family-facing planner, one contracted on-site team in Mexico</h2>
+            <p className="mt-5 text-lg leading-8 text-[#4d403a]">
+              You always know who is responsible for what. Mini leads your planning from Philadelphia; a contracted
+              local team executes the agreed scope on site in Mexico; the resort and your vendors remain responsible
+              for their own contracts and delivery.
+            </p>
+          </div>
+
+          <div className="mt-12 grid gap-6 lg:grid-cols-2">
+            <article className="rounded-2xl border border-[#e6dfd5] bg-[#faf8f5] p-8">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#7a6841]">Founder &amp; family-facing planner</p>
+              <h3 className="mt-3 font-serif text-3xl font-semibold">Bhamini (Mini) Patel</h3>
+              <ul className="mt-5 space-y-3 leading-7 text-[#4d403a]">
+                <li>• <strong>Philadelphia-based</strong>, working in English &amp; Gujarati with families across the United States and Canada.</li>
+                <li>• <strong>30+ years of multi-site operations experience</strong> — the logistics discipline behind the timelines, guest coordination, and written approvals she runs for every family.</li>
+                <li>• <strong>3 documented family destination weddings in Mexico:</strong> Hard Rock Hotel Cancún (2019), Generations Riviera Maya (February 2023), and Royalton (2024) — including written satvik and Jain catering confirmations.</li>
+                <li>• <strong>Registered Seller of Travel</strong> via OutsideAgents.com / A.S.A.P. Cruises Inc.: Florida FST ST15578 · California 2090937-50 · Washington 603189022.</li>
+              </ul>
+              <p className="mt-5 leading-7 text-[#4d403a]">
+                Mini is your single point of contact for resort-proposal questions, the cultural brief, event
+                timelines, family and guest coordination, and approvals.{" "}
+                <Link href="/about/mini/" className="font-semibold text-[#7a6841] underline underline-offset-4">Read Mini&rsquo;s full story →</Link>
+              </p>
+            </article>
+
+            <article className="rounded-2xl border border-[#e6dfd5] bg-[#faf8f5] p-8">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#7a6841]">On-site execution in Mexico</p>
+              <h3 className="mt-3 font-serif text-3xl font-semibold">Contracted On-Site Mexico Execution Team</h3>
+              <p className="mt-5 leading-7 text-[#4d403a]">
+                The contracted local team that handles the agreed local planning and runs your events on site in
+                Mexico under CeremonyVerse&rsquo;s written scope. This team&rsquo;s company identity, photographs, and
+                portfolio are not published here until written permission is confirmed; your private written proposal
+                defines exactly which on-site responsibilities are contracted for your wedding.
+              </p>
+              <ul className="mt-5 space-y-3 leading-7 text-[#4d403a]">
+                <li>• Local vendor coordination within the contracted scope</li>
+                <li>• On-site event execution and day-of problem handling within that scope</li>
+                <li>• Resort liaison on the ground for the agreed event-day logistics</li>
+              </ul>
+            </article>
+          </div>
+
+          <div className="mt-12 grid gap-6 lg:grid-cols-2">
+            <div className="rounded-2xl border border-[#e6dfd5] bg-white p-8">
+              <h3 className="font-serif text-2xl font-semibold">Responsibilities split</h3>
+              <ul className="mt-4 space-y-4 leading-7 text-[#4d403a]">
+                <li><strong className="text-[#1f1f1f]">Mini / CeremonyVerse (remote, Philadelphia):</strong> family-facing planning, resort-proposal and contract questions, cultural brief, timelines, guest and family coordination, approvals, and remote oversight during wedding week.</li>
+                <li><strong className="text-[#1f1f1f]">Contracted On-Site Mexico Execution Team:</strong> the local and on-site work assigned in your written proposal — local coordination and event-day execution in Mexico.</li>
+                <li><strong className="text-[#1f1f1f]">Resort &amp; vendors:</strong> their own contracts, rooms and event delivery, staffing, safety, and terms. CeremonyVerse coordinates questions and documentation; it does not override their decisions.</li>
+                <li><strong className="text-[#1f1f1f]">Your family:</strong> approvals, guest information, and payments owed directly to providers under their terms.</li>
+              </ul>
+            </div>
+            <div className="rounded-2xl border border-[#e6dfd5] bg-white p-8">
+              <h3 className="font-serif text-2xl font-semibold">Communication cadence &amp; attendance model</h3>
+              <ul className="mt-4 space-y-4 leading-7 text-[#4d403a]">
+                <li><strong className="text-[#1f1f1f]">One contact, written record:</strong> all planning decisions and approvals are consolidated through Mini, with replies within 24 hours.</li>
+                <li><strong className="text-[#1f1f1f]">Cadence by package:</strong> meeting and update rhythm follows your selected package and is written into your proposal — for example, Full Planning &amp; Design includes structured weekly progress meetings and updates.</li>
+                <li><strong className="text-[#1f1f1f]">Standard attendance:</strong> the Mexico team is on site for your contracted events; Bhamini oversees remotely as your family-facing planner.</li>
+                <li><strong className="text-[#1f1f1f]">Optional travel add-on:</strong> Mini traveling on site is available only as an add-on defined in writing before signing, with its scope and travel/lodging cost stated separately — never assumed or included silently.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div className="mt-6 rounded-2xl bg-[#1f1f1f] p-8 text-white sm:p-10">
+            <h3 className="font-serif text-2xl font-semibold !text-white">If something goes wrong: the 3-tier escalation path</h3>
+            <ol className="mt-5 grid gap-5 leading-7 text-white/80 lg:grid-cols-3">
+              <li><strong className="block text-[#e8cf9d]">Tier 1 — On site, immediate</strong>The Contracted On-Site Mexico Execution Team handles event-day issues within the contracted scope, in the room, as they happen.</li>
+              <li><strong className="block text-[#e8cf9d]">Tier 2 — Mini, remote oversight</strong>Family decisions, scope changes, and resort/vendor questions that need a documented answer go to Mini, who confirms them in writing with the responsible provider.</li>
+              <li><strong className="block text-[#e8cf9d]">Tier 3 — The responsible provider</strong>Matters under a resort, vendor, carrier, or authority&rsquo;s own contract and control stay with that provider; CeremonyVerse documents the issue and follows up, without claiming authority over their decisions.</li>
+            </ol>
+            <Link href="/schedule/?from=about-team" className="mt-8 inline-flex rounded-full bg-[#c5a059] px-7 py-3.5 text-sm font-semibold !text-[#1f1f1f]">Book Your Free 30-Minute Consultation</Link>
+          </div>
+        </div>
+      </section>
+
       <section className="bg-[#1f1f1f] px-6 py-20 text-center text-white sm:py-24">
         <div className="mx-auto max-w-3xl">
           <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#c5a059]">Before you sign</p>
