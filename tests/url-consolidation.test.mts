@@ -35,6 +35,7 @@ const mappings = [
   ["/gujarati-wedding-outfits-usa", "/blog/gujarati-wedding-outfit-guide/"],
   ["/buy-sherwani-from-india-usa", "/blog/how-to-buy-sherwani-from-india-usa/"],
   ["/kanchipuram-silk-sarees-usa", "/blog/how-to-buy-authentic-kanchipuram-silk-sarees-online-usa/"],
+  ["/destinations/resorts", "/resorts/"],
 ] as const
 
 const aliases = [
@@ -42,7 +43,7 @@ const aliases = [
   ["/groom", "/blog/how-to-buy-sherwani-from-india-usa/"],
 ] as const
 
-test("all 16 consolidations have unique permanent slash and non-slash rules without redirect loops", async () => {
+test("all consolidations have unique permanent slash and non-slash rules without redirect loops", async () => {
   assert.equal(config.trailingSlash, true)
   // Legacy consolidations are now handled by proxy.ts LEGACY_MAP (single-hop host+slash+legacy)
   // to avoid multi-hop chains (non-www → www → slash → new-slug). next.config retains only
@@ -172,4 +173,21 @@ test("the Gujarati landing preserves the former article, dated source note and v
   assert.match(html, /August 21, 2026/)
   for (const faq of gujaratiMexicoGuideFaqs) assert.ok(html.includes(faq.question), `Missing FAQ: ${faq.question}`)
   assert.equal(html.includes('href="/blog/how-to-plan-gujarati-hindu-destination-wedding-mexico/"'), false)
+})
+
+test("the sitemap explicitly includes the Hard Rock vs Generations blog post and /reels/, and excludes the retired /destinations/resorts/ URL", () => {
+  const entries = new Set(sitemap().map((entry) => entry.url))
+  assert.equal(
+    entries.has(`${SITE_URL}/blog/hard-rock-cancun-vs-generations-riviera-maya-gujarati-wedding/`),
+    true,
+    "Hard Rock vs Generations blog post is missing from the sitemap",
+  )
+  assert.equal(entries.has(`${SITE_URL}/reels/`), true, "/reels/ is missing from the sitemap")
+  assert.equal(
+    entries.has(`${SITE_URL}/destinations/resorts/`),
+    false,
+    "retired /destinations/resorts/ must not be in the sitemap (it 308-redirects to /resorts/)",
+  )
+  const source = readFileSync(path.join(process.cwd(), "app/sitemap.ts"), "utf8")
+  assert.match(source, /path: "\/reels\/"/)
 })

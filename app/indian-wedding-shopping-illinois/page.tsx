@@ -196,7 +196,7 @@ export default function IndianWeddingShoppingIllinoisPage() {
             <div style={{ background: "#f9f6f3", borderRadius: "14px", padding: "24px", border: "1px solid #e6dfd5" }}>
               <h3 style={{ fontWeight: 600, fontSize: "17px", color: "#1f1f1f", marginBottom: "8px" }}>How Illinois markups compare to a documented India estimate</h3>
               <p style={{ fontSize: "17px", lineHeight: 1.6, color: "#4d403a" }}>
-                Illinois boutiques factor in showroom overhead along Devon Avenue and suburban carrying costs for imported inventory. India sourcing shifts that cost structure to vendor price plus CeremonyVerse’s flat service tier ($150 Groom Outfit Sourcing, $200 Bridal Lehenga Sourcing, $799 Guided Sourcing, or $2,499 Full Bridal Concierge), plus shipment, insurance, customs duties, taxes, brokerage, and local alterations. Both paths vary by item and season, and neither is uniformly cheaper. The comparison is organized as line items with written terms, not a savings guarantee.
+                Illinois boutiques factor in showroom overhead along Devon Avenue and suburban carrying costs for imported inventory. India sourcing shifts that cost structure to vendor price plus CeremonyVerse’s flat service tier ($150 Groom Outfit Sourcing, $200 Bridal Lehenga Sourcing, $799 Guided Family Sourcing, or $2,499 Full Bridal Concierge), plus shipment, insurance, customs duties, taxes, brokerage, and local alterations. Both paths vary by item and season, and neither is uniformly cheaper. The comparison is organized as line items with written terms, not a savings guarantee.
               </p>
             </div>
           </div>
@@ -352,7 +352,7 @@ export default function IndianWeddingShoppingIllinoisPage() {
                 desc: "One bridal lehenga with free jewelry recommendations — lehenga cost, stitching, and shipping are client responsibility.",
               },
               {
-                tier: "Guided Sourcing",
+                tier: "Guided Family Sourcing",
                 price: "$799",
                 desc: "Live shopping and order coordination for bride, groom, parents, and two siblings.",
               },

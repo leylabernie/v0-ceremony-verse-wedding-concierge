@@ -116,7 +116,7 @@ export async function GET(request: NextRequest) {
                 ? "By paying, you accept the Bridal Lehenga Sourcing scope. One bridal lehenga shopping, with free jewelry recommendations included. Lehenga cost, stitching, and shipping are the client's responsibility. Garments, shipping, customs, taxes, brokerage, and alterations are separate unless agreed in writing."
                 : offerId === "f2499"
                   ? "By paying, you accept the Full Bridal Concierge scope. Bride, groom, bridal party, and family for three events. Garments, shipping, customs, taxes, brokerage, and alterations are separate unless agreed in writing."
-                  : "By paying, you accept the Guided India Sourcing scope. Bride, groom, parents, and two siblings. Garments, shipping, customs, taxes, brokerage, and alterations are separate unless agreed in writing.",
+                  : "By paying, you accept the Guided Family Sourcing scope. Bride, groom, parents, and two siblings. Garments, shipping, customs, taxes, brokerage, and alterations are separate unless agreed in writing.",
       },
       after_submit: {
         message: "Payment received. This confirms your checkout. Mini will follow up about the details submitted."

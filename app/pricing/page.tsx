@@ -70,11 +70,11 @@ const tiers = [
     external: true,
   },
   {
-    name: "Guided Sourcing",
+    name: "Guided Family Sourcing",
     price: "$799",
     numericPrice: 799,
     bestFor: "Best for: bride, groom, parents, and two siblings",
-    description: "Bride, groom, parents, and two siblings.",
+    description: "Bride, groom, parents, and two siblings. Flat service fee only — garment cost is separate, paid direct to India at India prices; stitching, shipping, customs, taxes, brokerage, and alterations are itemized outside the fee.",
     includes: [
       "Written style, ceremony, and budget brief",
       "Two to four live video shopping sessions",
@@ -91,9 +91,9 @@ const tiers = [
     price: "$2,499",
     numericPrice: 2499,
     bestFor: "Best for: bride, groom, bridal party, and family for three events",
-    description: "Bride, groom, bridal party, and family for three events.",
+    description: "Bride, groom, bridal party, and family for three events. Flat service fee only — garment cost is separate, paid direct to India at India prices; stitching, shipping, customs, taxes, brokerage, and alterations are itemized outside the fee.",
     includes: [
-      "Everything in Guided Sourcing",
+      "Everything in Guided Family Sourcing",
       "Bride and groom wardrobe coordination",
       "Bridal party and family coordination for three events",
       "Centralized measurements and approvals",
@@ -154,7 +154,7 @@ const faqItems = [
   {
     question: "Does CeremonyVerse charge a percentage of the outfit price?",
     answer:
-      "No. The four standard sourcing tiers use the USD flat service fees shown on this page for U.S. and Canadian clients — $150 Groom Outfit Sourcing, $200 Bridal Lehenga Sourcing, $799 Guided Sourcing, and $2,499 Full Bridal Concierge. Product costs, shipping, insurance, customs charges, taxes, brokerage, and alterations are separately itemized before approval.",
+      "No. The four standard sourcing tiers use the USD flat service fees shown on this page for U.S. and Canadian clients — $150 Groom Outfit Sourcing, $200 Bridal Lehenga Sourcing, $799 Guided Family Sourcing, and $2,499 Full Bridal Concierge. Product costs, shipping, insurance, customs charges, taxes, brokerage, and alterations are separately itemized before approval.",
   },
   {
     question: "Do the same sourcing plans apply in Canada?",
@@ -290,6 +290,30 @@ export default function PricingPage() {
         </div>
       </section>
 
+      <section aria-label="Planning packages versus India outfit sourcing" className="bg-white px-6 py-10">
+        <div className="mx-auto grid max-w-6xl gap-5 md:grid-cols-2">
+          <article className="rounded-2xl border border-[#e6dfd5] bg-[#faf8f5] p-6">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#7a6841]">Destination wedding planning packages</p>
+            <p className="mt-3 leading-7 text-[#4d403a]">
+              Planning packages start at $4,000+ Event Coordination, $5,500+ Partial Planning, and $8,000+ Full
+              Planning &amp; Design — resort, travel &amp; vendor costs are separate. Your written proposal confirms
+              the exact planning fee for your dates, events, guest count, and scope before you sign.
+            </p>
+            <Link href="#mexico-concierge" className="mt-4 inline-block font-semibold text-[#7a6841] underline underline-offset-4">Compare planning packages ↓</Link>
+          </article>
+          <article className="rounded-2xl border border-[#e6dfd5] bg-[#faf8f5] p-6">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#7a6841]">India outfit sourcing</p>
+            <p className="mt-3 leading-7 text-[#4d403a]">
+              India outfit sourcing is a flat sourcing/styling service fee only — garment cost is separate, paid
+              direct to India at India prices. The four tiers are $150 Groom Outfit Sourcing, $200 Bridal Lehenga
+              Sourcing (with free jewelry recommendations), $799 Guided Family Sourcing, and $2,499 Full Bridal
+              Concierge; stitching, shipping, customs, taxes, brokerage, and alterations are itemized outside the fee.
+            </p>
+            <Link href="#sourcing" className="mt-4 inline-block font-semibold text-[#7a6841] underline underline-offset-4">Compare sourcing tiers ↓</Link>
+          </article>
+        </div>
+      </section>
+
       <section className="bg-white px-6 py-6">
         <div className="mx-auto max-w-6xl rounded-2xl border border-[#e6dfd5] bg-[#faf8f5] p-6 sm:p-7">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
@@ -310,10 +334,18 @@ export default function PricingPage() {
 
       <section id="founding-families" className="scroll-mt-40 bg-[#f4eee4] px-6 py-14">
         <div className="mx-auto max-w-6xl">
-          <h2 className="font-serif text-3xl">Founding Families: a written offer, not a mystery rate</h2>
-          <p className="mt-5 max-w-3xl leading-7">The program is for the first five planning contracts. Work directly with Mini, with planning responsibilities, service inclusions, payment milestones, and any Founding Family fee adjustment confirmed in your written agreement.</p>
-          <p className="mt-4 max-w-3xl leading-7">The package prices below are our published planning fees—not an advertised Founding Family discount. Ask Mini to confirm availability and the exact offer before signing. Participation terms, including any media and review consent, are part of the written agreement; event photography is shared only with written permission.</p>
-          <Link href="/schedule/?from=pricing-founding-families" className="mt-6 inline-block font-semibold underline">Ask about availability and your written offer</Link>
+          <h2 className="font-serif text-3xl">Founding Families Program: the first five planning contracts, in writing</h2>
+          <p className="mt-5 max-w-3xl leading-7"><strong>Eligibility:</strong> the first five families who sign a CeremonyVerse destination-planning contract (Event Coordination, Partial Planning, or Full Planning). A consultation call alone does not reserve a place — Founding Family status exists only when it is stated in your signed written agreement.</p>
+          <ul className="mt-5 grid max-w-5xl gap-4 leading-7 text-[#4d403a] sm:grid-cols-2">
+            <li className="rounded-xl bg-white p-5"><strong className="text-[#1f1f1f]">You plan directly with Mini.</strong> Bhamini (Mini) Patel is your single family-facing contact for the full planning scope — no call-center handoff between you and the person accountable for your written plan.</li>
+            <li className="rounded-xl bg-white p-5"><strong className="text-[#1f1f1f]">Written line-item resort audit included.</strong> Before you sign a resort contract, your current resort proposal is reviewed line by line in writing — package inclusions, mandap/Baraat terms, sound limits, weather backup, catering path, room-night obligations, and outside-vendor fees — so missing costs surface before a deposit, not after.</li>
+            <li className="rounded-xl bg-white p-5"><strong className="text-[#1f1f1f]">The $300 credit, in dollars.</strong> If you buy the $300 Feasibility &amp; Action Plan first and sign an eligible planning contract within 30 days after the written plan is delivered, the full $300 is credited toward your CeremonyVerse planning fee. It does not pay resort, travel, or vendor charges.</li>
+            <li className="rounded-xl bg-white p-5"><strong className="text-[#1f1f1f]">Responsibilities named before you pay.</strong> Your written proposal states who does what — CeremonyVerse/Mini, the Contracted On-Site Mexico Execution Team, the resort, each vendor, and your family — plus inclusions, exclusions, and payment milestones.</li>
+            <li className="rounded-xl bg-white p-5"><strong className="text-[#1f1f1f]">No mystery rate.</strong> Published starting fees still apply ($4,000+ / $5,500+ / $8,000+; resort, travel &amp; vendor costs separate). Any Founding Family fee adjustment is either stated as an exact dollar amount in your written agreement before signing, or there is none — nothing is promised vaguely on a call.</li>
+            <li className="rounded-xl bg-white p-5"><strong className="text-[#1f1f1f]">Media and reviews only with written permission.</strong> Your wedding, photographs, and reviews are featured only with your written consent, as stated in the agreement.</li>
+          </ul>
+          
+          <Link href="/schedule/?from=pricing-founding-families" className="mt-6 inline-block font-semibold underline">Ask Mini to confirm whether a Founding Family place remains, and get the exact written offer</Link>
         </div>
       </section>
 
@@ -451,8 +483,9 @@ export default function PricingPage() {
             </h2>
             <p className="text-lg leading-8 text-[#4d403a]">
               Select the level of research, live shopping, and order coordination your family needs.
-              The same USD service tiers apply across the United States and Canada. Products, carrier charges,
-              insurance, import charges, brokerage, and alterations remain separate.
+              The same USD service tiers apply across the United States and Canada. Every tier is a flat
+              sourcing/styling service fee only — garment cost is separate, paid direct to India at India prices.
+              Products, stitching, carrier charges, insurance, import charges, brokerage, and alterations remain separate.
             </p>
           </div>
           <div className="mx-auto grid max-w-4xl gap-6 lg:grid-cols-2">
@@ -460,7 +493,7 @@ export default function PricingPage() {
               const isQuickStartTier = tier.numericPrice === 150 || tier.numericPrice === 200
               const href =
                 (tier as { href?: string }).href ??
-                (tier.name === "Guided Sourcing"
+                (tier.name === "Guided Family Sourcing"
                   ? buildCheckoutHref("f799", "pricing-guided-sourcing")
                   : tier.name === "Full Bridal Concierge"
                     ? buildCheckoutHref("f2499", "pricing-full-bridal-concierge")
@@ -470,8 +503,8 @@ export default function PricingPage() {
               const label = isQuickStartTier
                 ? `Start Now — Reserve Spot (${tier.price})`
                 : ((tier as { cta?: string }).cta ??
-                  (tier.name === "Guided Sourcing"
-                    ? "Get Guided India Sourcing — $799"
+                  (tier.name === "Guided Family Sourcing"
+                    ? "Get Guided Family Sourcing — $799"
                     : "Get Full Bridal Concierge — $2,499"))
               const isExternal = (tier as { external?: boolean }).external || href.startsWith("https://")
               const consultationHref =
@@ -523,7 +556,7 @@ export default function PricingPage() {
                     <p className="mt-1 text-sm leading-6 text-[#4d403a]">
                       {tier.name === "Groom Outfit Sourcing" ? "Choose $150 for one groom outfit when outfit cost, stitching, and shipping will be handled separately."
                         : tier.name === "Bridal Lehenga Sourcing" ? "Choose $200 for one bridal lehenga with free jewelry recommendations; lehenga cost, stitching, and shipping are separate."
-                        : tier.name === "Guided Sourcing" ? "Choose $799 for bride, groom, parents, and two siblings with live video review, measurements, and written approvals."
+                        : tier.name === "Guided Family Sourcing" ? "Choose $799 for bride, groom, parents, and two siblings with live video review, measurements, and written approvals."
                         : "Choose $2,499 for bride, groom, bridal party, and family for three events with one organized process."}
                     </p>
                   </div>
@@ -587,7 +620,7 @@ export default function PricingPage() {
               </ul>
             </article>
             <article className="rounded-2xl border border-[#d9cfbf] bg-white p-6">
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#7a6841]">After $799 Guided</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#7a6841]">After $799 Guided Family Sourcing</p>
               <h3 className="mt-2 font-semibold">Bride, groom, parents, and two siblings</h3>
               <ul className="mt-3 space-y-2 text-sm leading-6 text-[#4d403a]">
                 <li>• Written brief + 2–4 live video sessions</li>
@@ -607,7 +640,7 @@ export default function PricingPage() {
               </ul>
             </article>
           </div>
-          <p className="mt-6 text-center text-xs leading-5 text-[#6a5b52]">Resorts, vendors, carriers, and customs retain responsibility for what they quote and deliver — your proposal defines the scope explicitly. <a href="https://www.trustpilot.com/review/ceremonyverse.com" target="_blank" rel="noopener noreferrer" className="font-semibold text-[#7a6841] underline">Independent reviews</a> will show approved client outcomes when available.</p>
+          <p className="mt-6 text-center text-xs leading-5 text-[#6a5b52]">Resorts, vendors, carriers, and customs retain responsibility for what they quote and deliver — your proposal defines the scope explicitly. <a href="https://www.trustpilot.com/review/ceremonyverse.com" target="_blank" rel="noopener noreferrer" className="font-semibold text-[#7a6841] underline">Independent reviews</a> are published on our claimed Trustpilot profile.</p>
         </div>
       </section>
 
@@ -695,12 +728,12 @@ export default function PricingPage() {
                   <tr className="bg-white">
                     <th className="p-4 font-semibold text-[#1f1f1f]">Custom India outfit sourcing &amp; US shipping</th>
                     <td className="p-4 text-center text-[#4d403a]">Not included</td>
-                    <td className="p-4 text-center font-medium text-[#1f1f1f] bg-[#f4eee4]">Included via $150 Groom Outfit Sourcing, $200 Bridal Lehenga Sourcing, $799 Guided Sourcing, or $2,499 Full Bridal Concierge</td>
+                    <td className="p-4 text-center font-medium text-[#1f1f1f] bg-[#f4eee4]">Included via $150 Groom Outfit Sourcing, $200 Bridal Lehenga Sourcing, $799 Guided Family Sourcing, or $2,499 Full Bridal Concierge</td>
                   </tr>
                   <tr className="bg-[#faf8f5]">
-                    <th className="p-4 font-semibold text-[#1f1f1f]">On-site Mexico partner execution</th>
+                    <th className="p-4 font-semibold text-[#1f1f1f]">Contracted On-Site Mexico Execution Team</th>
                     <td className="p-4 text-center text-[#4d403a]">Separate external planner required</td>
-                    <td className="p-4 text-center font-medium text-[#1f1f1f] bg-[#f4eee4]">Coordinated directly with our Mexico planning partner</td>
+                    <td className="p-4 text-center font-medium text-[#1f1f1f] bg-[#f4eee4]">On-site in Mexico under your written scope, coordinated with Mini</td>
                   </tr>
                 </tbody>
               </table>

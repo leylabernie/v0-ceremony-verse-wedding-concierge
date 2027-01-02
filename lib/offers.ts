@@ -27,7 +27,7 @@ export const OFFERS = {
   },
   f799: {
     id: "f799",
-    name: "Guided Sourcing",
+    name: "Guided Family Sourcing",
     amount: 79_900,
     priceLabel: "$799",
     description:

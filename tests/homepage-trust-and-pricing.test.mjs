@@ -17,11 +17,13 @@ test("homepage describes the three Mexico family weddings accurately and states 
 })
 
 test("homepage makes the free paths, starting offers, credit terms, and first steps visible", () => {
-  assert.match(homepage, /Gujarati &amp; Hindu Destination Weddings—Without Resort Contract Traps or Catering Guesswork\./)
-  assert.match(homepage, /Book Free 30-Minute Consultation/)
-  assert.match(homepage, /See Pricing/)
-  assert.ok(homepage.indexOf("See Pricing") < homepage.indexOf("Mini planned three multi-day family destination weddings"))
-  assert.match(homepage, /href="\/pricing\/"/)
+  assert.match(homepage, /Your Dream Indian Destination Wedding, Thoughtfully Planned\./)
+  assert.match(homepage, /Book Your Free 30-Minute Consultation/)
+  assert.match(homepage, /See Real Wedding Experiences/)
+  assert.ok(homepage.indexOf("See Real Wedding Experiences") < homepage.indexOf("Mini planned three multi-day family destination weddings"))
+  assert.match(homepage, /href="\/real-weddings\/"/)
+  assert.match(homepage, /optional.*\$300 Feasibility &amp; Action Plan/is)
+  assert.match(homepage, /Meet Your Wedding Planning Team/)
   assert.match(homepage, /Founding Families Program \(5 Couples Only\)/)
   assert.match(homepage, /India Sourcing From \$150/)
   assert.match(homepage, /\$150 Groom Outfit Sourcing/)

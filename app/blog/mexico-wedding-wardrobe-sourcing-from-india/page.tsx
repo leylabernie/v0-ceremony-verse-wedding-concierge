@@ -49,7 +49,7 @@ const faqSchema = buildFaqSchema([
   {
     question: "How does live video shopping work?",
     answer:
-      "When the vendor and item allow it, Guided Sourcing and Full Bridal Concierge can include a scheduled video review of available pieces. The selected item, measurements, price, and next approval step are documented before purchase or production.",
+      "When the vendor and item allow it, Guided Family Sourcing and Full Bridal Concierge can include a scheduled video review of available pieces. The selected item, measurements, price, and next approval step are documented before purchase or production.",
   },
   {
     question: "How should a family compare India sourcing with US options?",

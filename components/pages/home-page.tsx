@@ -80,7 +80,7 @@ const servicePillars = [
     label: "Optional India wedding-outfit sourcing",
     title: "India Sourcing From $150",
     description:
-      "Groom Outfit Sourcing $150 (one groom outfit), Bridal Lehenga Sourcing $200 (one lehenga + free jewelry recommendations), Guided Sourcing $799 (bride, groom, parents + two siblings), and Full Bridal Concierge $2,499 (bride, groom, bridal party + family for three events); products, stitching, shipping, and import charges are separate.",
+      "Groom Outfit Sourcing $150 (one groom outfit), Bridal Lehenga Sourcing $200 (one lehenga + free jewelry recommendations), Guided Family Sourcing $799 (bride, groom, parents + two siblings), and Full Bridal Concierge $2,499 (bride, groom, bridal party + family for three events); products, stitching, shipping, and import charges are separate.",
     features: [
       "A written style, ceremony, and budget brief",
       "Two to four live video shopping sessions",
@@ -115,7 +115,7 @@ const faqs = [
   {
     question: "Can India wedding-outfit sourcing be added?",
     answer:
-      "Yes. India sourcing is an optional separate service—$150 Groom Outfit Sourcing, $200 Bridal Lehenga Sourcing (+ free jewelry recommendations), $799 Guided Family Sourcing, or $2,499 Full Bridal Concierge (details at /pricing/#sourcing)—for bridalwear, groomwear, wedding-party outfits, and approved accessories. Destination planning stands on its own, and any sourcing scope and outside product or shipping costs are shown separately in writing.",
+      "Yes. India sourcing is an optional separate service—$150 Groom Outfit Sourcing, $200 Bridal Lehenga Sourcing (+ free jewelry recommendations), $799 Guided Family Sourcing, or $2,499 Full Bridal Concierge (details at /pricing/#sourcing)—for bridalwear, groomwear, wedding-party outfits, and approved accessories. Each tier is a flat sourcing/styling service fee only — garment cost is separate, paid direct to India at India prices. Destination planning stands on its own: planning starts at $4,000+ Event Coordination, $5,500+ Partial Planning, and $8,000+ Full Planning & Design, with resort, travel & vendor costs separate, and any sourcing scope shown separately in writing.",
   },
   {
     question: "What can I expect when planning with CeremonyVerse?",
@@ -241,7 +241,7 @@ const homeServiceSchema = buildServiceSchema({
       url: "/pricing/#sourcing",
     },
     {
-      name: "Guided Sourcing",
+      name: "Guided Family Sourcing",
       price: 799,
       description:
         "India wedding-outfit sourcing for bride, groom, parents, and two siblings with live video review, measurements, approvals, and delivery support. Products, stitching, shipping, and import charges are separate.",
@@ -279,26 +279,31 @@ export function HomePage() {
               Mexico, Jamaica &amp; Punta Cana · Serving families across the United States &amp; Canada
             </p>
             <h1 className="mb-3 font-serif text-[28px] font-semibold leading-[1.04] min-[375px]:mb-5 min-[375px]:text-4xl sm:text-5xl lg:text-6xl">
-              Gujarati &amp; Hindu Destination Weddings—Without Resort Contract Traps or Catering Guesswork.
+              Your Dream Indian Destination Wedding, Thoughtfully Planned.
             </h1>
+            <p className="mb-6 max-w-2xl text-base leading-7 text-white/85 min-[375px]:mb-7 sm:text-lg sm:leading-8">
+              Personalized Gujarati &amp; Hindu celebrations in Mexico &amp; the Caribbean, planned with cultural
+              understanding and a trusted local execution team — so your family can celebrate without decoding
+              resort contracts alone.
+            </p>
             <div className="grid grid-cols-2 gap-3 sm:flex sm:flex-row">
               <Link
                 href="/schedule/?from=homepage-hero"
                 className="inline-flex items-center justify-center rounded-full bg-[#c5a059] px-2 py-2.5 text-center text-sm font-semibold leading-5 text-[#1f1f1f] transition hover:bg-[#d6bb7d] min-[375px]:px-4 min-[375px]:py-3 sm:px-7 sm:py-4"
               >
-                Book Free 30-Minute Consultation
+                Book Your Free 30-Minute Consultation
               </Link>
               <Link
-                href="/pricing/"
+                href="/real-weddings/"
                 className="inline-flex items-center justify-center rounded-full border border-white/60 px-2 py-2.5 text-center text-sm font-semibold leading-5 text-white transition hover:bg-white/10 min-[375px]:px-4 min-[375px]:py-3 sm:px-7 sm:py-4"
               >
-                See Pricing
+                See Real Wedding Experiences
               </Link>
             </div>
             <div className="mt-4 grid gap-2 rounded-2xl border border-white/15 bg-black/35 p-3.5 text-xs leading-5 text-white/85 backdrop-blur-sm sm:grid-cols-3 sm:gap-4">
               <p><span className="font-semibold text-[#e8cf9d]">3 Documented Mexico Family Weddings:</span> Hard Rock Cancún 2019 · Generations Riviera Maya 2023 · Royalton 2024</p>
               <p><span className="font-semibold text-[#e8cf9d]">Registered Seller of Travel:</span> FL FST ST15578 · CA 2090937-50 · WA 603189022</p>
-              <p><span className="font-semibold text-[#e8cf9d]">Zero-Risk $300 Entry:</span> 100% credited toward planning within 30 days</p>
+              <p><span className="font-semibold text-[#e8cf9d]">Optional $300 Deep-Dive:</span> written proposal review — 100% credited toward planning if you sign within 30 days</p>
             </div>
             <p className="mt-4 max-w-2xl text-sm leading-6 text-white/85 sm:text-base sm:leading-7">
               Mini planned three multi-day family destination weddings in Mexico — at Hard Rock Hotel Cancún, Generations Riviera Maya, and Royalton — with written satvik &amp; Jain catering confirmations. That founder experience informs every written question we ask your resort, while a contracted local team runs the events on site under your written scope.
@@ -312,6 +317,56 @@ export function HomePage() {
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section className="bg-white px-6 py-10" aria-label="Optional $300 feasibility deep-dive">
+        <div className="mx-auto max-w-6xl rounded-2xl border border-[#e6dfd5] bg-[#faf8f5] p-6 sm:p-7">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#7a6841]">Optional deep-dive — not required to start</p>
+          <div className="mt-3 flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+            <div className="flex-1">
+              <h2 className="font-serif text-2xl font-semibold">Already have a resort proposal? Add the $300 Feasibility &amp; Action Plan when you want a written second look.</h2>
+              <p className="mt-3 max-w-3xl leading-7 text-[#4d403a]">
+                Starting here is free: book your 30-minute consultation first, with no payment or contract. The optional
+                $300 plan is a deep-dive proposal review — up to two current resort proposals checked line by line for
+                hidden fees, room-block exposure, and missing catering terms, delivered as a written action brief. The
+                full $300 is credited toward an eligible CeremonyVerse planning contract signed within 30 days after the
+                written plan is delivered.
+              </p>
+            </div>
+            <div className="flex shrink-0 flex-col gap-3">
+              <Link href="/schedule/?from=homepage-300-optional" className="inline-flex items-center justify-center rounded-full bg-[#7a6841] px-6 py-3 text-sm font-semibold text-white">Book Your Free 30-Minute Consultation</Link>
+              <Link href={destinationFeasibilityPlan.href} className="inline-flex items-center justify-center rounded-full border border-[#7a6841] bg-white px-6 py-3 text-sm font-semibold text-[#7a6841]">See the Optional $300 Plan</Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-white px-6 pb-10" aria-label="Proof of competence: contracts, room blocks, and catering">
+        <div className="mx-auto max-w-6xl">
+          <p className="mb-1 text-center text-xs font-semibold uppercase tracking-[0.22em] text-[#7a6841]">Proof of competence, before you sign</p>
+          <h2 className="mb-6 text-center font-serif text-2xl font-semibold">Resort contracts, room blocks &amp; Jain/Satvik catering — confirmed in writing</h2>
+          <div className="grid gap-4 md:grid-cols-3">
+            <Link href="/resort-contract-checklist/" className="rounded-2xl border border-[#e6dfd5] bg-[#faf8f5] p-6 transition hover:border-[#7a6841]">
+              <h3 className="font-serif text-xl font-semibold">Resort contract, line by line</h3>
+              <p className="mt-3 text-sm leading-6 text-[#4d403a]">Package inclusions, mandap &amp; Baraat terms, sound limits, weather backup, and outside-vendor fees — the terms to get in writing before a deposit.</p>
+              <span className="mt-4 inline-block text-sm font-semibold text-[#7a6841] underline underline-offset-4">Review the contract checklist →</span>
+            </Link>
+            <Link href="/indian-wedding-room-block-mexico/" className="rounded-2xl border border-[#e6dfd5] bg-[#faf8f5] p-6 transition hover:border-[#7a6841]">
+              <h3 className="font-serif text-xl font-semibold">Room blocks without surprises</h3>
+              <p className="mt-3 text-sm leading-6 text-[#4d403a]">Room-night obligations, attrition exposure, guest-count tiers, and cutoff dates checked against your actual guest list before you commit.</p>
+              <span className="mt-4 inline-block text-sm font-semibold text-[#7a6841] underline underline-offset-4">See how room blocks are checked →</span>
+            </Link>
+            <Link href="/blog/jain-satvik-indian-wedding-food-mexico-resorts-checklist/" className="rounded-2xl border border-[#e6dfd5] bg-[#faf8f5] p-6 transition hover:border-[#7a6841]">
+              <h3 className="font-serif text-xl font-semibold">Jain &amp; Satvik catering, dish by dish</h3>
+              <p className="mt-3 text-sm leading-6 text-[#4d403a]">Written confirmation of Jain (no root vegetables), satvik (no onion or garlic), prasad, and cookware requirements — agreed before signing, not assumed at the tasting.</p>
+              <span className="mt-4 inline-block text-sm font-semibold text-[#7a6841] underline underline-offset-4">Read the catering checklist →</span>
+            </Link>
+          </div>
+          <p className="mt-6 text-center text-sm leading-6 text-[#4d403a]">
+            Who does this work?{" "}
+            <Link href="/about/#wedding-planning-team" className="font-semibold text-[#7a6841] underline underline-offset-4">Meet Your Wedding Planning Team →</Link>
+          </p>
         </div>
       </section>
 
@@ -335,7 +390,7 @@ export function HomePage() {
             <Link href="/pricing/#sourcing" className="rounded-2xl border border-[#e6dfd5] bg-[#faf8f5] p-6 transition hover:border-[#7a6841]">
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#7a6841]">Route 3</p>
               <h3 className="mt-2 font-serif text-xl font-semibold">We need India outfits</h3>
-              <p className="mt-3 text-sm leading-6 text-[#4d403a]">4-tier India sourcing starting at $150 — $150 Groom Outfit, $200 Bridal Lehenga + free jewelry recommendations, $799 Guided Family (bride, groom, parents + two siblings), and $2,499 Full Bridal Concierge (bride, groom, bridal party + family for three events).</p>
+              <p className="mt-3 text-sm leading-6 text-[#4d403a]">4-tier India sourcing starting at $150 — $150 Groom Outfit, $200 Bridal Lehenga + free jewelry recommendations, $799 Guided Family Sourcing (bride, groom, parents + two siblings), and $2,499 Full Bridal Concierge (bride, groom, bridal party + family for three events).</p>
               <span className="mt-4 inline-block text-sm font-semibold text-[#7a6841] underline underline-offset-4">Explore India sourcing →</span>
             </Link>
           </div>
@@ -383,8 +438,19 @@ export function HomePage() {
       <section id="founding-families" className="bg-[#f4eee4] px-6 py-12"><div className="mx-auto max-w-6xl">
         <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#7a6841]">Plan directly with Mini</p>
         <h2 className="mt-3 font-serif text-3xl">Founding Families Program (5 Couples Only)</h2>
-        <p className="my-4">Founding Families get direct access to Mini, a written line-item resort audit, and locked founding-tier terms confirmed in a private written proposal—naming who runs each event on site and locally.</p>
-        <Link href="/schedule/" className="underline">Ask about availability and written planning fees</Link>
+        <p className="my-4 max-w-4xl leading-7 text-[#4d403a]">
+          <strong>Eligibility:</strong> the first five families who sign a destination-planning contract — Founding
+          status is confirmed only in the signed written agreement. <strong>What is included:</strong> you work directly
+          with Mini as your single family-facing contact; a written line-item audit of your resort proposal before you
+          sign a resort contract; the full $300 Feasibility fee credited toward planning if you sign within 30 days of
+          the written plan; and a written responsibility split naming who runs each event on site and locally. Any fee
+          adjustment is stated as an exact amount in the agreement before signing — published starting fees are
+          $4,000+ / $5,500+ / $8,000+, with resort, travel &amp; vendor costs separate.
+        </p>
+        <div className="flex flex-wrap gap-x-6 gap-y-2">
+          <Link href="/pricing/#founding-families" className="font-semibold text-[#7a6841] underline underline-offset-4">Read the exact Founding Families terms</Link>
+          <Link href="/schedule/" className="font-semibold text-[#7a6841] underline underline-offset-4">Ask Mini if a place remains</Link>
+        </div>
       </div></section>
       <section className="border-b border-[#e6dfd5] bg-[#f4eee4] px-6 py-16 sm:py-20">
         <div className="mx-auto max-w-6xl">

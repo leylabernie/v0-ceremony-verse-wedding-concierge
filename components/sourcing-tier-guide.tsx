@@ -27,10 +27,10 @@ const tierDetails: Record<
     note: "One bridal lehenga with free jewelry recommendations. Lehenga cost, stitching, and shipping are the client\'s responsibility; item costs, shipping, customs, insurance, and local alterations remain separate.",
   },
   "guided-sourcing": {
-    name: "Guided Sourcing",
+    name: "Guided Family Sourcing",
     price: "$799",
     explanation:
-      "Guided Sourcing fits bride, groom, parents, and two siblings with live shopping, measurement support, written approvals, and an available pre-shipping review.",
+      "Guided Family Sourcing fits bride, groom, parents, and two siblings with live shopping, measurement support, written approvals, and an available pre-shipping review.",
     note: "Covers bride, groom, parents, and two siblings. Includes two to four live video shopping sessions plus selection, measurement, order, and applicable quality-review coordination; item costs, shipping, customs, insurance, and local alterations remain separate.",
   },
   "full-concierge": {

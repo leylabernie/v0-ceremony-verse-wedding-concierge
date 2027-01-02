@@ -108,7 +108,7 @@ const sampleGuests: GuestRow[] = [
 type Vendor = { name: string; category: string; price: string; outsideFee: string; note: string }
 
 const vendors: Vendor[] = [
-  { name: "Casa Catrina – Mexico Planning Partner", category: "Mexico Planners", price: "$4,000–$8,000+", outsideFee: "Included in CeremonyVerse planning", note: "On-site execution, bilingual coordination, resort liaison" },
+  { name: "Contracted On-Site Mexico Execution Team", category: "Mexico Planners", price: "$4,000–$8,000+", outsideFee: "Included in CeremonyVerse planning", note: "On-site execution, bilingual coordination, resort liaison" },
   { name: "Mandap & Co. — Riviera Maya", category: "Mandap/Decor", price: "$6,500–$18,000", outsideFee: "$1,200 + 3-night min", note: "Mandap, stage, florals, lighting — in-house AV audit required" },
   { name: "Dhol & Beats México", category: "DJ & Baraat", price: "$1,800–$4,500", outsideFee: "$900 + 3-night", note: "Baraat dhol, DJ, Garba sound — confirm curfew" },
   { name: "Mehndi by Maya — Cancún", category: "Mehndi", price: "$25–$55 per hand", outsideFee: "$800 day-pass", note: "Bridal + family, natural henna, Taj grouping" },

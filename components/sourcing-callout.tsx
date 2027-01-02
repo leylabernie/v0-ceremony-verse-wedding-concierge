@@ -27,7 +27,7 @@ export function SourcingCallout() {
         India Sourcing From $150
       </h4>
       <p style={{ color: "#555" }}>
-        Groom Outfit $150 (one groom outfit), Bridal Lehenga $200 (one lehenga + free jewelry), Guided Sourcing $799 (bride, groom, parents + two siblings), Full Bridal Concierge $2,499 (bride, groom, bridal party + family for three events). Products, stitching, shipping, and import costs are separate.
+        Groom Outfit $150 (one groom outfit), Bridal Lehenga $200 (one lehenga + free jewelry), Guided Family Sourcing $799 (bride, groom, parents + two siblings), Full Bridal Concierge $2,499 (bride, groom, bridal party + family for three events). Products, stitching, shipping, and import costs are separate.
       </p>
       <a
         href="/pricing/#india-sourcing"

@@ -96,6 +96,7 @@ const pages: Entry[] = [
   { path: "/indian-wedding-shopping-washington-dc/", changeFrequency: "monthly", priority: 0.7 },
   { path: "/indian-wedding-shopping-illinois/", changeFrequency: "monthly", priority: 0.7 },
   { path: "/vendors/", changeFrequency: "monthly", priority: 0.6, lastModified: new Date("2026-09-08T12:00:00-04:00") },
+  { path: "/blog/hard-rock-cancun-vs-generations-riviera-maya-gujarati-wedding/", changeFrequency: "monthly", priority: 0.85, lastModified: new Date("2026-12-27T12:00:00Z") },
   { path: "/blog/hidden-resort-fees-4-day-indian-wedding-cancun/", changeFrequency: "monthly", priority: 0.8, lastModified: new Date("2026-09-13T12:00:00Z") },
   { path: "/blog/cancun-indian-wedding-hidden-fees-av-decor-vendor-passes/", changeFrequency: "monthly", priority: 0.8, lastModified: new Date("2026-12-20T00:00:00Z") },
   { path: "/blog/jain-satvik-indian-wedding-food-mexico-resorts-checklist/", changeFrequency: "monthly", priority: 0.8, lastModified: new Date("2026-12-22T00:00:00Z") },

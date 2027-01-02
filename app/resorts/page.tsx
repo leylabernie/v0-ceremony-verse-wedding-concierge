@@ -25,7 +25,7 @@ const faqItems = [
   {
     question: "What should be compared before signing a resort contract?",
     answer:
-      "Compare written proposals using the same assumptions: published package prices and what they include, Mandap and Baraat terms, sound limits and curfews, weather backup, in-house Indian catering or external-kitchen rules, room-night obligations and room-block terms, guest-count tiers, and outside-vendor fees. Use the Resort Comparison Calculator to compare side by side.",
+      "Compare written proposals using the same assumptions: published package prices and what they include, Mandap and Baraat terms, sound limits and curfews, weather backup, in-house Indian catering or external-kitchen rules, room-night obligations and room-block terms, guest-count tiers, and outside-vendor fees. Use the Resort Strategy Matcher to compare side by side.",
   },
   {
     question: "Does CeremonyVerse plan the wedding at these resorts?",
@@ -76,7 +76,7 @@ export default function ResortsPage() {
           </p>
           <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
             <Link href="/schedule/?from=resorts-hero" className="rounded-full bg-[#c5a059] px-7 py-4 text-sm font-semibold !text-[#1f1f1f]">Schedule Free Consultation</Link>
-            <Link href="/planning-tools/" className="rounded-full border border-white/55 px-7 py-4 text-sm font-semibold !text-white">Open Resort Comparison Calculator</Link>
+            <Link href="/planning-tools/strategy-matcher/" className="rounded-full border border-white/55 px-7 py-4 text-sm font-semibold !text-white">Open Resort Strategy Matcher</Link>
           </div>
           <p className="mx-auto mt-8 max-w-3xl rounded-xl border border-white/15 bg-white/5 p-4 text-sm leading-6 !text-white/75">
             <strong className="!text-white">Evaluation list — not endorsements.</strong> These are independent profiles
@@ -147,9 +147,8 @@ export default function ResortsPage() {
               <h2 className="mt-3 font-serif text-4xl font-semibold sm:text-5xl">What every resort proposal must answer</h2>
               <p className="mt-5 leading-7 text-[#4d403a]">
                 These are the terms families most often miss — and the ones that derail an Indian wedding if left verbal.
-                Run proposals side by side in the{" "}
-                <Link href="/planning-tools/" className="font-semibold text-[#7a6841] underline underline-offset-4">Resort Comparison Calculator</Link>,
-                use the <Link href="/planning-tools/strategy-matcher/" className="font-semibold text-[#7a6841] underline underline-offset-4">Resort Strategy Matcher</Link>{" "}
+                Run proposals side by side with the{" "}
+                <Link href="/planning-tools/strategy-matcher/" className="font-semibold text-[#7a6841] underline underline-offset-4">Resort Strategy Matcher</Link>{" "}
                 or <Link href="/destination-decision-map/" className="font-semibold text-[#7a6841] underline underline-offset-4">Destination Decision Map</Link>,
                 and review the <Link href="/indian-destination-wedding-cost/" className="font-semibold text-[#7a6841] underline underline-offset-4">complete wedding cost breakdown</Link>{" "}
                 and <Link href="/costs/" className="font-semibold text-[#7a6841] underline underline-offset-4">2026 costs &amp; logistics guide</Link>.

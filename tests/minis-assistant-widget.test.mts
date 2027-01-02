@@ -108,12 +108,14 @@ test("guided assistant answers all 4 core questions deterministically", () => {
   assert.match(feasibilityRes.reply, /30 days/i);
 
   const sourcingRes = buildGuidedAssistantResponse(
-    "How does $799 Guided India Sourcing work for outfits?",
+    "How does $799 Guided Family Sourcing work for outfits?",
   );
   assert.equal(sourcingRes.mode, "guided");
   assert.equal(sourcingRes.topicId, "india-sourcing");
   assert.match(sourcingRes.reply, /\$799/);
-  assert.match(sourcingRes.reply, /Guided Sourcing/i);
+  assert.match(sourcingRes.reply, /Guided Family Sourcing/i);
+  assert.match(sourcingRes.reply, /flat sourcing\/styling service fee only/i);
+  assert.match(sourcingRes.reply, /garment cost is separate, paid direct to India at India prices/i);
   assert.match(sourcingRes.reply, /\$2,499/);
 
   const cateringRes = buildGuidedAssistantResponse(
@@ -124,6 +126,45 @@ test("guided assistant answers all 4 core questions deterministically", () => {
   assert.match(cateringRes.reply, /Jain/i);
   assert.match(cateringRes.reply, /satvik/i);
   assert.match(cateringRes.reply, /three paths/i);
+});
+
+test("guided assistant routes Indian destination weddings to planning and lehenga sourcing to India sourcing", () => {
+  const destinationRes = buildGuidedAssistantResponse(
+    "Do you help with Indian destination weddings in Mexico?",
+  );
+  assert.equal(destinationRes.topicId, "destination-planning");
+  assert.match(destinationRes.reply, /\$4,000\+/);
+  assert.match(destinationRes.reply, /\$5,500\+/);
+  assert.match(destinationRes.reply, /\$8,000\+/);
+  assert.match(destinationRes.reply, /resort, travel & vendor costs are separate/i);
+
+  const sourcingRes = buildGuidedAssistantResponse(
+    "Can you help me source a bridal lehenga from India?",
+  );
+  assert.equal(sourcingRes.topicId, "india-sourcing");
+  assert.match(sourcingRes.reply, /\$150/);
+  assert.match(sourcingRes.reply, /\$200/);
+  assert.match(sourcingRes.reply, /free jewelry recommendations/i);
+  assert.match(sourcingRes.reply, /Guided Family Sourcing \(\$799\)/);
+  assert.match(sourcingRes.reply, /\$2,499/);
+  assert.match(
+    sourcingRes.reply,
+    /flat sourcing\/styling service fee only — garment cost is separate, paid direct to India at India prices/i,
+  );
+
+  // Bare "india"/"indian" without an attire term must not trigger sourcing.
+  assert.equal(
+    buildGuidedAssistantResponse("Do you help with Indian weddings?").topicId,
+    "overview",
+  );
+  assert.equal(buildGuidedAssistantResponse("india").topicId, "overview");
+
+  // Both destination and outfit signals together return the general overview.
+  const bothRes = buildGuidedAssistantResponse(
+    "We are planning a destination wedding in Mexico and want to source a bridal lehenga from India",
+  );
+  assert.equal(bothRes.topicId, "overview");
+  assert.match(bothRes.reply, /Mexico, Jamaica & Punta Cana Planning/);
 });
 
 test("guided assistant quick-reply actions route to Book Free 30-Min Call, WhatsApp Mini, and View Pricing", () => {
@@ -212,7 +253,7 @@ test("POST /api/chat switches to guided assistant when API keys are missing or u
       },
       {
         status: 429,
-        prompt: "$799 Guided India Sourcing",
+        prompt: "$799 Guided Family Sourcing",
         expectedTopic: "india-sourcing",
         expectedPattern: /\$799/,
       },
