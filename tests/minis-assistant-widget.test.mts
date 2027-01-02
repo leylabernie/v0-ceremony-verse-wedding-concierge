@@ -167,6 +167,121 @@ test("guided assistant routes Indian destination weddings to planning and leheng
   assert.match(bothRes.reply, /Mexico, Jamaica & Punta Cana Planning/);
 });
 
+test("guided assistant handles Copilot review regressions for coordination, resources, catering, and feasibility routing", () => {
+  // 1. Bare "coordination" must not trigger destination intent; outfit
+  // coordination is a sourcing question.
+  assert.equal(
+    buildGuidedAssistantResponse("Can you help with outfit coordination?")
+      .topicId,
+    "india-sourcing",
+  );
+  // Qualified coordination still routes to destination planning.
+  assert.equal(
+    buildGuidedAssistantResponse(
+      "Do you offer wedding coordination in Mexico?",
+    ).topicId,
+    "destination-planning",
+  );
+  assert.equal(
+    buildGuidedAssistantResponse("Can you help with event coordination?")
+      .topicId,
+    "destination-planning",
+  );
+  assert.equal(
+    buildGuidedAssistantResponse("Can you help with day-of coordination?")
+      .topicId,
+    "destination-planning",
+  );
+
+  // 2. "resources" must not trigger sourcing intent.
+  assert.equal(
+    buildGuidedAssistantResponse(
+      "Do you have resources for a destination wedding in Mexico?",
+    ).topicId,
+    "destination-planning",
+  );
+  assert.equal(
+    buildGuidedAssistantResponse("Do you have resources?").topicId,
+    "overview",
+  );
+
+  // 3. Dietary / outside-chef signals win over generic destination matching.
+  assert.equal(
+    buildGuidedAssistantResponse(
+      "Can the Mexico resort accommodate a vegetarian menu?",
+    ).topicId,
+    "jain-catering",
+  );
+  assert.equal(
+    buildGuidedAssistantResponse("Does the resort allow an outside chef?")
+      .topicId,
+    "jain-catering",
+  );
+  assert.equal(
+    buildGuidedAssistantResponse("Can the resort provide food for our guests?")
+      .topicId,
+    "jain-catering",
+  );
+  assert.equal(
+    buildGuidedAssistantResponse("Does the kitchen handle onion and garlic?")
+      .topicId,
+    "jain-catering",
+  );
+  assert.equal(
+    buildGuidedAssistantResponse(
+      "Can you confirm prasad and cookware requirements?",
+    ).topicId,
+    "jain-catering",
+  );
+
+  // 4. Feasibility / proposal terms win over generic destination matching.
+  assert.equal(
+    buildGuidedAssistantResponse("Can you explain the feasibility plan?")
+      .topicId,
+    "feasibility-plan",
+  );
+  assert.equal(
+    buildGuidedAssistantResponse(
+      "Can you review our resort proposals before we sign?",
+    ).topicId,
+    "feasibility-plan",
+  );
+  assert.equal(
+    buildGuidedAssistantResponse(
+      "Can you review our resort proposal before we sign?",
+    ).topicId,
+    "feasibility-plan",
+  );
+  assert.equal(
+    buildGuidedAssistantResponse("What is the quote for the feasibility review?")
+      .topicId,
+    "feasibility-plan",
+  );
+  assert.equal(
+    buildGuidedAssistantResponse("How does the 30-day credit work?").topicId,
+    "feasibility-plan",
+  );
+  assert.equal(
+    buildGuidedAssistantResponse("Can I pay by Venmo?").topicId,
+    "feasibility-plan",
+  );
+
+  // Mixed destination + attire intent still returns the overview, even when
+  // feasibility terms are present.
+  assert.equal(
+    buildGuidedAssistantResponse(
+      "We are planning a destination wedding in Mexico and want to source a bridal lehenga from India",
+    ).topicId,
+    "overview",
+  );
+  assert.equal(
+    buildGuidedAssistantResponse(
+      "Can you explain the feasibility plan for sourcing a lehenga for our Mexico destination wedding?",
+    ).topicId,
+    "overview",
+  );
+});
+
 test("guided assistant quick-reply actions route to Book Free 30-Min Call, WhatsApp Mini, and View Pricing", () => {
   assert.equal(GUIDED_ASSISTANT_ACTIONS.length, 3);
 
