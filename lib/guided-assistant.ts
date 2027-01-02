@@ -112,12 +112,12 @@ export function matchGuidedAssistantTopic(
   // explicit attire/sourcing term. When both intents appear in one message,
   // return null so the caller answers with the general services overview.
   const hasDestinationSignal =
-    /mexico|cancun|cancún|riviera maya|punta cana|jamaica|los cabos|cabo|puerto vallarta|caribbean|destination wedding|resort|room[\s-]*block|feasibility|wedding planner|venue|\$4,?000|\$5,?500|\$8,?000|coordination|full planning|partial planning/.test(
+    /mexico|cancun|cancún|riviera maya|punta cana|jamaica|los cabos|cabo|puerto vallarta|caribbean|destination wedding|resort|room[\s-]*block|feasibility|wedding planner|venue|\$4,?000|\$5,?500|\$8,?000|(?:wedding|event|day-of|day of)\s+coordination|full planning|partial planning/.test(
       normalized,
     );
 
   const hasSourcingSignal =
-    /\$799|\b799\b|\$2,?499|\b2499\b|lehenga|sherwani|saree|sari|kurta|outfits?|attire|wardrobe|clothing|shopping|sourc\w+|jewel\w*|favors?|bridal wear|family outfits|bridal concierge/.test(
+    /\$799|\b799\b|\$2,?499|\b2499\b|lehenga|sherwani|saree|sari|kurta|outfits?|attire|wardrobe|clothing|shopping|\bsourc\w*|jewel\w*|favors?|bridal wear|family outfits|bridal concierge/.test(
       normalized,
     );
 
@@ -127,13 +127,21 @@ export function matchGuidedAssistantTopic(
 
   // Jain/satvik catering questions often mention resorts, so check the
   // explicit dietary terms before the generic destination signal.
-  if (/\bjain\b|satvik|sattvik|catering|caterer/.test(normalized)) {
+  if (
+    /\bjain\b|satvik|sattvik|catering|caterer|\bfood\b|\bmenu\b|chef|kitchen|vegetarian|onion|garlic|prasad|cookware/.test(
+      normalized,
+    )
+  ) {
     return byId("jain-catering");
   }
 
   // The paid $300 plan is a strong feasibility signal: it must win over the
   // generic destination signal that the word "feasibility" also triggers.
-  if (/\$300|\b300\b|action plan/.test(normalized)) {
+  if (
+    /\$300|\b300\b|feasibility|action plan|proposal|proposals|quote|quotes|30[\s-]*day|credit|venmo/.test(
+      normalized,
+    )
+  ) {
     return byId("feasibility-plan");
   }
 
@@ -143,22 +151,6 @@ export function matchGuidedAssistantTopic(
 
   if (hasSourcingSignal) {
     return byId("india-sourcing");
-  }
-
-  if (
-    /\bfood\b|\bmenu\b|chef|kitchen|vegetarian|onion|garlic|prasad|cookware/.test(
-      normalized,
-    )
-  ) {
-    return byId("jain-catering");
-  }
-
-  if (
-    /feasibility|venmo|proposal|proposals|quote|quotes|30[\s-]*day|credit/.test(
-      normalized,
-    )
-  ) {
-    return byId("feasibility-plan");
   }
 
   return null;
